@@ -1,0 +1,7 @@
+# claude-seo Python runtime (rebuilt by: .claude/skills/seo/scripts/claude-seo setup)
+skills/seo/.venv/
+skills/seo/.venv.*
+__pycache__/
+*.pyc
+skills/seo/ms-playwright/
+skills/seo/runtime-state.json
