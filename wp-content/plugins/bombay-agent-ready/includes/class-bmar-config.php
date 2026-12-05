@@ -33,7 +33,7 @@ class BMAR_Config {
 
 		$config = array(
 			'name'           => 'Bombay Marketing',
-			'summary'        => 'Bombay Marketing is an ecommerce growth agency in Mumbai and Navi Mumbai. We build, launch and scale ecommerce brands: Shopify and WooCommerce stores, Amazon, Flipkart, Myntra, Blinkit, Zepto and Instamart seller onboarding, SEO, performance marketing and packaging design. We also sell a bundle of five WordPress and WooCommerce plugins.',
+			'summary'        => 'Bombay Marketing is an ecommerce growth agency and digital agency headquartered in Andheri West, Mumbai, serving Mumbai and Navi Mumbai in person and brands in the UK, US and UAE remotely. We build, launch and scale ecommerce brands: Shopify and WooCommerce stores, Amazon, Flipkart, Myntra, Blinkit, Zepto and Instamart seller onboarding, ecommerce SEO, performance marketing and packaging design. Prices are published in INR, GBP and USD: store launches from INR 75,000 (GBP 1,500 / USD 1,900) one-time and growth retainers from INR 50,000 (GBP 900 / USD 1,100) a month. We also sell a bundle of five WordPress and WooCommerce plugins.',
 
 			// Content-Signal directive (https://contentsignals.org/).
 			'content_signal' => 'search=yes, ai-input=yes, ai-train=no',
@@ -66,6 +66,11 @@ class BMAR_Config {
 
 			// Services are quoted per project; listed so agents know where to ask.
 			'services'       => array(
+				array( 'Ecommerce agency in Mumbai', home_url( '/ecommerce-agency-mumbai/' ) ),
+				array( 'Ecommerce agency in Navi Mumbai', home_url( '/ecommerce-agency-navi-mumbai/' ) ),
+				array( 'Digital marketing agency in Mumbai', home_url( '/services/digital-marketing-mumbai/' ) ),
+				array( 'Digital marketing agency in Navi Mumbai', home_url( '/services/digital-marketing-navi-mumbai/' ) ),
+				array( 'Quick commerce agency (Blinkit, Zepto, Instamart)', home_url( '/quick-commerce-agency-mumbai/' ) ),
 				array( 'Ecommerce website development', home_url( '/ecommerce-website-development-mumbai/' ) ),
 				array( 'Shopify store setup', home_url( '/shopify-store-setup/' ) ),
 				array( 'Amazon seller onboarding', home_url( '/amazon-seller-onboarding/' ) ),
@@ -79,6 +84,12 @@ class BMAR_Config {
 				array( 'Home', $home, 'Overview of the agency and its services' ),
 				array( 'Services', home_url( '/services/' ), 'All ecommerce services' ),
 				array( 'Plugins and pricing', home_url( '/plugins/' ), 'WordPress plugin bundle: 5 plugins for INR 5,000 (USD 50)' ),
+				array( 'Pricing', home_url( '/pricing/' ), 'Published prices for every service, in INR' ),
+				array( 'Ecommerce agency in Mumbai', home_url( '/ecommerce-agency-mumbai/' ), 'Packages, prices and FAQs for Mumbai ecommerce brands' ),
+				array( 'Ecommerce agency in Navi Mumbai', home_url( '/ecommerce-agency-navi-mumbai/' ), 'Packages, prices and FAQs for Navi Mumbai manufacturers, traders and D2C brands' ),
+				array( 'Digital agency worldwide', home_url( '/digital-agency/' ), 'What a digital agency does, where we work, prices in INR, GBP and USD' ),
+				array( 'London', home_url( '/london/' ), 'Ecommerce and digital agency services for London and UK brands, prices in GBP' ),
+				array( 'New York', home_url( '/new-york/' ), 'Ecommerce and digital agency services for New York and US brands, prices in USD' ),
 				array( 'Our work', home_url( '/our-work/' ), 'Case studies and portfolio' ),
 				array( 'About us', home_url( '/about-us/' ), 'Team and company background' ),
 				array( 'Guides', home_url( '/guides/' ), 'Ecommerce guides' ),

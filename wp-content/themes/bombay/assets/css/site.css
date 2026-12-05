@@ -397,3 +397,22 @@ body:has(.bm-mbar){padding-bottom:84px}
 @media(max-width:960px){.bm-foot-top{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.bm-foot-top{grid-template-columns:1fr;gap:34px}
 .bm-foot-bot a{margin:0 18px 0 0}}
+
+/* Landing pages (.bm-lp): table of contents box, packages, FAQ. Mirrors the inline styles on the live pages. */
+.bm-aside .bm-box{background:#fffdf8}
+.bm-aside .bm-box b{color:#141414;font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.bm-aside .bm-box ol{padding-left:20px;font-size:15px;line-height:1.5}
+.bm-aside .bm-box ol a{color:#141414!important;font-weight:600}
+.bm-aside .bm-box.cta{background:#ffc72c}
+.bm-lp .bm-faq details{margin-bottom:12px}
+.bm-lp .bm-faq summary{font-size:17.5px}
+.bm-lp .bm-faq details p{padding:16px 24px 4px;margin:0 0 12px}
+.bm-lp .bm-pk3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 26px}
+.bm-lp .bm-pk3 .bm-card{box-shadow:4px 4px 0 #141414;padding:22px}
+.bm-lp .bm-pk3 .bm-card:nth-child(2){background:#ffc72c}
+.bm-lp .bm-pk3 b{margin:0 0 6px;font-size:21px}
+.bm-lp .bm-pk3 .amt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;display:block;margin:4px 0 10px;color:#141414}
+.bm-lp .bm-pk3 ul{padding-left:18px;margin:0;font-size:14.5px;line-height:1.55}
+.bm-lp .bm-pk3 li{margin:0 0 5px}
+.bm-lp .bm-tldr ul{padding-left:20px}
+@media(max-width:960px){.bm-lp .bm-pk3{grid-template-columns:1fr}.bm-lp .bm-hero-grid .bm-stack{display:none}}
