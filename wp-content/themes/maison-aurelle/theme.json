@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1320px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "ivory", "name": "Ivory", "color": "#f7f3ec" },
+				{ "slug": "parchment", "name": "Parchment", "color": "#efe8dc" },
+				{ "slug": "sand", "name": "Sand", "color": "#e3d8c6" },
+				{ "slug": "champagne", "name": "Champagne", "color": "#c9b48a" },
+				{ "slug": "gold", "name": "Muted gold", "color": "#a8895a" },
+				{ "slug": "taupe", "name": "Taupe", "color": "#6b635a" },
+				{ "slug": "charcoal", "name": "Charcoal", "color": "#1f1d1b" },
+				{ "slug": "night", "name": "Night", "color": "#191817" },
+				{ "slug": "white", "name": "White", "color": "#ffffff" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{ "slug": "display", "name": "Cormorant Garamond (display)", "fontFamily": "\"Cormorant Garamond\", \"Cormorant\", Garamond, \"Times New Roman\", serif" },
+				{ "slug": "body", "name": "Jost (body)", "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.8125rem" },
+				{ "slug": "medium", "name": "Body", "size": "1rem" },
+				{ "slug": "large", "name": "Lead", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.375rem" } },
+				{ "slug": "x-large", "name": "Heading", "size": "2.5rem", "fluid": { "min": "1.875rem", "max": "3rem" } },
+				{ "slug": "xx-large", "name": "Display", "size": "4.5rem", "fluid": { "min": "2.75rem", "max": "5.5rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "%", "vw" ]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--ivory)",
+			"text": "var(--wp--preset--color--charcoal)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"lineHeight": "1.7"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "400",
+					"lineHeight": "1.1"
+				}
+			},
+			"link": {
+				"color": { "text": "var(--wp--preset--color--charcoal)" }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--charcoal)",
+					"text": "var(--wp--preset--color--ivory)"
+				},
+				"border": { "radius": "0" },
+				"typography": {
+					"fontSize": "0.75rem",
+					"letterSpacing": "0.16em",
+					"textTransform": "uppercase"
+				}
+			}
+		}
+	}
+}

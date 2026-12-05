@@ -1,0 +1,1814 @@
+# Copyright (C) 2026 Maison Aurelle Studio
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-05T18:46:25+00:00\n"
+"Project-Id-Version: Maison Aurelle 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/maison-aurelle\n"
+"X-Domain: maison-aurelle\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+#: inc/customizer.php:248
+#: inc/setup.php:126
+#: template-parts/homepage/collections.php:18
+msgid "Maison Aurelle"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://example.com/maison-aurelle"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Contemporary luxury jewellery eCommerce theme. An editorial, WooCommerce-ready classic theme with a mini-cart drawer, AJAX add to cart, wishlist, recently viewed products, refined product galleries with zoom, native product filtering, Customizer-driven homepage and a non-destructive demo importer."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Maison Aurelle Studio"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://example.com"
+msgstr ""
+
+#: 404.php:14
+msgid "Error 404"
+msgstr ""
+
+#: 404.php:15
+msgid "This page has slipped away"
+msgstr ""
+
+#: 404.php:16
+msgid "The page you were looking for may have moved or no longer exists. Try a search, or return to the collections."
+msgstr ""
+
+#: 404.php:19
+#: woocommerce/cart/mini-cart.php:96
+msgid "Discover the collections"
+msgstr ""
+
+#: 404.php:20
+msgid "Back to the homepage"
+msgstr ""
+
+#: archive.php:15
+#: inc/template-functions.php:309
+#: index.php:12
+msgid "Journal"
+msgstr ""
+
+#. translators: %d: number of comments.
+#: comments.php:20
+#, php-format
+msgid "%d response"
+msgid_plural "%d responses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:38
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:11
+#: inc/template-functions.php:376
+msgid "Shop"
+msgstr ""
+
+#: footer.php:12
+#: page-templates/template-about.php:21
+msgid "The Maison"
+msgstr ""
+
+#: footer.php:13
+#: page-templates/template-contact.php:20
+#: page-templates/template-faq.php:20
+msgid "Client care"
+msgstr ""
+
+#: footer.php:75
+msgid "All rights reserved."
+msgstr ""
+
+#: footer.php:84
+msgid "Legal"
+msgstr ""
+
+#: footer.php:93
+msgid "Secure payments · Insured delivery"
+msgstr ""
+
+#: header.php:20
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:29
+#: inc/enqueue.php:58
+msgid "Open menu"
+msgstr ""
+
+#: header.php:48
+#: search.php:15
+#: searchform.php:15
+#: template-parts/header/search.php:12
+msgid "Search"
+msgstr ""
+
+#: header.php:53
+#: template-parts/header/mobile-menu.php:33
+msgid "My account"
+msgstr ""
+
+#: header.php:53
+msgid "Sign in"
+msgstr ""
+
+#: header.php:58
+#: inc/wishlist.php:163
+#: template-parts/header/mobile-menu.php:34
+msgid "Wishlist"
+msgstr ""
+
+#: header.php:64
+#: template-parts/components/cart-drawer.php:14
+msgid "Shopping bag"
+msgstr ""
+
+#: header.php:70
+msgid "Primary"
+msgstr ""
+
+#. translators: %s: menu item title.
+#: inc/class-maison-aurelle-walker-nav.php:86
+#, php-format
+msgid "Show %s submenu"
+msgstr ""
+
+#: inc/class-maison-aurelle-walker-nav.php:108
+#: template-parts/homepage/collections.php:35
+msgid "Discover"
+msgstr ""
+
+#: inc/customizer.php:34
+msgid "Complimentary insured delivery and returns | Every piece arrives in the Aurelle coffret | Book a private appointment at the Paris atelier"
+msgstr ""
+
+#: inc/customizer.php:39
+msgid "Book an appointment"
+msgstr ""
+
+#: inc/customizer.php:42
+msgid "The Lumière Collection"
+msgstr ""
+
+#: inc/customizer.php:46
+msgid "Autumn — Winter 2026"
+msgstr ""
+
+#: inc/customizer.php:47
+msgid "Jewels that hold the light"
+msgstr ""
+
+#: inc/customizer.php:48
+msgid "Lumière: diamonds set in the Paris atelier so finely that the metal all but disappears."
+msgstr ""
+
+#: inc/customizer.php:49
+msgid "Discover Lumière"
+msgstr ""
+
+#: inc/customizer.php:51
+msgid "Shop engagement"
+msgstr ""
+
+#: inc/customizer.php:58
+msgid "Maison Aurelle, Paris — since 1994"
+msgstr ""
+
+#: inc/customizer.php:59
+msgid "We make fewer jewels, more slowly. Each one is drawn by hand, set by a single artisan and finished until the light does the rest."
+msgstr ""
+
+#: inc/customizer.php:60
+msgid "Our story"
+msgstr ""
+
+#: inc/customizer.php:65
+msgid "The collections"
+msgstr ""
+
+#: inc/customizer.php:66
+#: inc/customizer.php:115
+msgid "Lumière"
+msgstr ""
+
+#: inc/customizer.php:67
+msgid "Diamonds, weightless"
+msgstr ""
+
+#: inc/customizer.php:70
+msgid "Sillage"
+msgstr ""
+
+#: inc/customizer.php:71
+msgid "Gold that moves like silk"
+msgstr ""
+
+#: inc/customizer.php:74
+msgid "Aube"
+msgstr ""
+
+#: inc/customizer.php:75
+msgid "For the bride, and after"
+msgstr ""
+
+#: inc/customizer.php:81
+msgid "Most desired"
+msgstr ""
+
+#: inc/customizer.php:84
+msgid "New arrivals"
+msgstr ""
+
+#: inc/customizer.php:85
+msgid "The latest pieces from the atelier bench, released in small numbers."
+msgstr ""
+
+#: inc/customizer.php:88
+msgid "Shop by category"
+msgstr ""
+
+#: inc/customizer.php:92
+msgid "The edit"
+msgstr ""
+
+#: inc/customizer.php:93
+msgid "Worn close, worn often"
+msgstr ""
+
+#: inc/customizer.php:94
+msgid "Fine jewellery was never meant for the safe. Layer Sillage chains with a single Lumière drop and wear them from morning to midnight."
+msgstr ""
+
+#: inc/customizer.php:95
+msgid "Shop necklaces"
+msgstr ""
+
+#: inc/customizer.php:102
+#: page-templates/template-craftsmanship.php:29
+msgid "Savoir-faire"
+msgstr ""
+
+#: inc/customizer.php:103
+msgid "One jewel, one pair of hands"
+msgstr ""
+
+#: inc/customizer.php:104
+msgid "Every Maison Aurelle piece is drawn, carved, cast and set in our atelier by a single master jeweller, who signs the inside of the shank when the work is done."
+msgstr ""
+
+#: inc/customizer.php:105
+msgid "120|hours to set a rivière"
+msgstr ""
+
+#: inc/customizer.php:106
+msgid "100%|recycled gold and platinum"
+msgstr ""
+
+#: inc/customizer.php:107
+msgid "32|years at the bench"
+msgstr ""
+
+#: inc/customizer.php:108
+msgid "Inside the atelier"
+msgstr ""
+
+#: inc/customizer.php:114
+msgid "Signature collection"
+msgstr ""
+
+#: inc/customizer.php:116
+msgid "A claw drawn to a single point, a gallery cut away beneath the stone: Lumière lets the diamond float, and lets the light in from every side."
+msgstr ""
+
+#: inc/customizer.php:118
+msgid "Explore the collection"
+msgstr ""
+
+#: inc/customizer.php:123
+msgid "The art of gifting"
+msgstr ""
+
+#: inc/customizer.php:124
+msgid "Given once, kept forever"
+msgstr ""
+
+#: inc/customizer.php:125
+msgid "Every order is wrapped by hand in our ivory coffret with a handwritten card, and can be exchanged for 60 days."
+msgstr ""
+
+#: inc/customizer.php:131
+msgid "In their words"
+msgstr ""
+
+#: inc/customizer.php:132
+msgid "The ring is even finer in person. The fitting at the atelier felt like being let in on a secret.|Camille R., Paris"
+msgstr ""
+
+#: inc/customizer.php:133
+msgid "I wear my Sillage chain every single day. It has the weight of something that will outlive me.|Amara O., London"
+msgstr ""
+
+#: inc/customizer.php:134
+msgid "From the first sketch to the coffret, the whole team made our engagement feel personal.|Julien & Théo, Lyon"
+msgstr ""
+
+#: inc/customizer.php:138
+msgid "Aurelle, worn"
+msgstr ""
+
+#: inc/customizer.php:144
+msgid "Letters from the atelier"
+msgstr ""
+
+#: inc/customizer.php:145
+msgid "New collections, private previews and stories from the bench — a few times a season, never more."
+msgstr ""
+
+#: inc/customizer.php:149
+msgid "Maison Aurelle is a Paris jewellery house creating fine jewellery in recycled gold, platinum and responsibly sourced diamonds since 1994."
+msgstr ""
+
+#: inc/customizer.php:150
+msgid "Atelier & Salon — 14 rue des Orfèvres, 75001 Paris"
+msgstr ""
+
+#: inc/customizer.php:160
+msgid "Complimentary insured delivery in 2–4 working days. Made-to-order and resized pieces ship within 3–4 weeks."
+msgstr ""
+
+#: inc/customizer.php:161
+msgid "Return or exchange unworn pieces within 30 days. Engraved and made-to-order pieces are final sale."
+msgstr ""
+
+#: inc/customizer.php:162
+msgid "Every piece comes with a certificate of authenticity, a lifetime complimentary clean and a two-year guarantee."
+msgstr ""
+
+#: inc/customizer.php:239
+msgid "Background (ivory)"
+msgstr ""
+
+#: inc/customizer.php:240
+msgid "Surface (parchment)"
+msgstr ""
+
+#: inc/customizer.php:241
+msgid "Text (charcoal)"
+msgstr ""
+
+#: inc/customizer.php:242
+msgid "Accent (champagne gold)"
+msgstr ""
+
+#: inc/customizer.php:243
+msgid "Dark sections"
+msgstr ""
+
+#: inc/customizer.php:254
+msgid "Header & announcement"
+msgstr ""
+
+#: inc/customizer.php:255
+msgid "Homepage: Hero"
+msgstr ""
+
+#: inc/customizer.php:256
+msgid "Homepage: Brand statement"
+msgstr ""
+
+#: inc/customizer.php:257
+msgid "Homepage: Collections"
+msgstr ""
+
+#: inc/customizer.php:258
+msgid "Homepage: Product rows"
+msgstr ""
+
+#: inc/customizer.php:259
+msgid "Homepage: Editorial"
+msgstr ""
+
+#: inc/customizer.php:260
+msgid "Homepage: Craftsmanship"
+msgstr ""
+
+#: inc/customizer.php:261
+msgid "Homepage: Signature collection"
+msgstr ""
+
+#: inc/customizer.php:262
+msgid "Homepage: Gifting"
+msgstr ""
+
+#: inc/customizer.php:263
+msgid "Homepage: Testimonials"
+msgstr ""
+
+#: inc/customizer.php:264
+msgid "Homepage: Gallery & newsletter"
+msgstr ""
+
+#: inc/customizer.php:265
+msgid "Product pages"
+msgstr ""
+
+#: inc/customizer.php:266
+msgid "Footer & social"
+msgstr ""
+
+#: inc/customizer.php:281
+msgid "Leave empty to use the automatic link."
+msgstr ""
+
+#: inc/customizer.php:284
+msgid "Show announcement bar"
+msgstr ""
+
+#: inc/customizer.php:285
+msgid "Announcement messages"
+msgstr ""
+
+#: inc/customizer.php:285
+msgid "Separate rotating messages with a | character."
+msgstr ""
+
+#: inc/customizer.php:286
+msgid "Announcement link"
+msgstr ""
+
+#: inc/customizer.php:287
+msgid "Transparent header over the homepage hero"
+msgstr ""
+
+#: inc/customizer.php:288
+msgid "Appointment link label"
+msgstr ""
+
+#: inc/customizer.php:289
+msgid "Appointment link URL"
+msgstr ""
+
+#: inc/customizer.php:290
+msgid "Mega menu feature image"
+msgstr ""
+
+#: inc/customizer.php:291
+msgid "Mega menu feature title"
+msgstr ""
+
+#: inc/customizer.php:292
+msgid "Mega menu feature link"
+msgstr ""
+
+#: inc/customizer.php:295
+#: inc/customizer.php:307
+#: inc/customizer.php:337
+#: inc/customizer.php:347
+#: inc/customizer.php:360
+#: inc/customizer.php:369
+msgid "Eyebrow"
+msgstr ""
+
+#: inc/customizer.php:296
+#: inc/customizer.php:338
+#: inc/customizer.php:348
+#: inc/customizer.php:361
+#: inc/customizer.php:370
+#: inc/customizer.php:377
+msgid "Heading"
+msgstr ""
+
+#: inc/customizer.php:297
+#: inc/customizer.php:339
+#: inc/customizer.php:349
+#: inc/customizer.php:362
+#: inc/customizer.php:371
+msgid "Text"
+msgstr ""
+
+#: inc/customizer.php:298
+msgid "Primary button label"
+msgstr ""
+
+#: inc/customizer.php:299
+msgid "Primary button URL"
+msgstr ""
+
+#: inc/customizer.php:300
+msgid "Secondary link label"
+msgstr ""
+
+#: inc/customizer.php:301
+msgid "Secondary link URL"
+msgstr ""
+
+#: inc/customizer.php:302
+msgid "Hero image (landscape, 2400×1350)"
+msgstr ""
+
+#: inc/customizer.php:303
+msgid "Hero image for phones (portrait, 1080×1440)"
+msgstr ""
+
+#: inc/customizer.php:306
+#: inc/customizer.php:313
+#: inc/customizer.php:336
+#: inc/customizer.php:346
+#: inc/customizer.php:359
+#: inc/customizer.php:368
+#: inc/customizer.php:376
+msgid "Show section"
+msgstr ""
+
+#: inc/customizer.php:308
+msgid "Statement"
+msgstr ""
+
+#: inc/customizer.php:309
+#: inc/customizer.php:340
+#: inc/customizer.php:354
+#: inc/customizer.php:364
+msgid "Link label"
+msgstr ""
+
+#: inc/customizer.php:310
+#: inc/customizer.php:341
+#: inc/customizer.php:355
+msgid "Link URL"
+msgstr ""
+
+#: inc/customizer.php:314
+msgid "Section heading"
+msgstr ""
+
+#. translators: %d: card number.
+#: inc/customizer.php:317
+#, php-format
+msgid "Card %d"
+msgstr ""
+
+#: inc/customizer.php:318
+msgid "title"
+msgstr ""
+
+#: inc/customizer.php:319
+msgid "caption"
+msgstr ""
+
+#: inc/customizer.php:320
+msgid "link"
+msgstr ""
+
+#: inc/customizer.php:321
+msgid "image (1200×1500)"
+msgstr ""
+
+#: inc/customizer.php:325
+msgid "Show best sellers"
+msgstr ""
+
+#: inc/customizer.php:326
+msgid "Best sellers heading"
+msgstr ""
+
+#: inc/customizer.php:327
+msgid "Number of best sellers"
+msgstr ""
+
+#: inc/customizer.php:328
+msgid "Show new arrivals"
+msgstr ""
+
+#: inc/customizer.php:329
+msgid "New arrivals heading"
+msgstr ""
+
+#: inc/customizer.php:330
+msgid "New arrivals text"
+msgstr ""
+
+#: inc/customizer.php:331
+msgid "New arrivals image (1200×1500)"
+msgstr ""
+
+#: inc/customizer.php:332
+msgid "Show shop by category"
+msgstr ""
+
+#: inc/customizer.php:333
+msgid "Shop by category heading"
+msgstr ""
+
+#: inc/customizer.php:342
+msgid "Large image (1200×1500)"
+msgstr ""
+
+#: inc/customizer.php:343
+msgid "Small image (800×1000)"
+msgstr ""
+
+#. translators: %d: figure number.
+#: inc/customizer.php:352
+#, php-format
+msgid "Key figure %d (number|label)"
+msgstr ""
+
+#: inc/customizer.php:356
+msgid "Image (1200×1500)"
+msgstr ""
+
+#: inc/customizer.php:363
+msgid "Collection slug"
+msgstr ""
+
+#: inc/customizer.php:363
+msgid "Slug of a \"Collection\" attribute term, product category or product tag."
+msgstr ""
+
+#: inc/customizer.php:365
+#: inc/customizer.php:373
+msgid "Image (1600×1067)"
+msgstr ""
+
+#: inc/customizer.php:372
+msgid "Gift price ceilings"
+msgstr ""
+
+#: inc/customizer.php:372
+msgid "Comma separated, e.g. 1000,2500,5000"
+msgstr ""
+
+#. translators: %d: testimonial number.
+#: inc/customizer.php:380
+#, php-format
+msgid "Testimonial %d (quote|name)"
+msgstr ""
+
+#: inc/customizer.php:384
+msgid "Show gallery"
+msgstr ""
+
+#: inc/customizer.php:385
+msgid "Gallery heading"
+msgstr ""
+
+#: inc/customizer.php:386
+msgid "Social handle"
+msgstr ""
+
+#: inc/customizer.php:387
+msgid "Social profile URL"
+msgstr ""
+
+#. translators: %d: image number.
+#: inc/customizer.php:390
+#, php-format
+msgid "Gallery image %d (800×800)"
+msgstr ""
+
+#: inc/customizer.php:392
+msgid "Show newsletter"
+msgstr ""
+
+#: inc/customizer.php:393
+msgid "Newsletter heading"
+msgstr ""
+
+#: inc/customizer.php:394
+msgid "Newsletter text"
+msgstr ""
+
+#: inc/customizer.php:395
+msgid "Newsletter form shortcode (optional)"
+msgstr ""
+
+#: inc/customizer.php:395
+msgid "Paste a Mailchimp, Klaviyo or MailPoet shortcode to replace the built-in form, which saves subscribers under Subscribers in the dashboard."
+msgstr ""
+
+#: inc/customizer.php:398
+msgid "Delivery information"
+msgstr ""
+
+#: inc/customizer.php:399
+msgid "Returns information"
+msgstr ""
+
+#: inc/customizer.php:400
+#: inc/woocommerce.php:509
+msgid "Care & guarantee"
+msgstr ""
+
+#: inc/customizer.php:401
+msgid "Sticky add-to-bag bar on phones"
+msgstr ""
+
+#: inc/customizer.php:404
+msgid "About text"
+msgstr ""
+
+#: inc/customizer.php:405
+msgid "Address"
+msgstr ""
+
+#: inc/customizer.php:406
+msgid "Phone"
+msgstr ""
+
+#: inc/customizer.php:407
+#: inc/forms.php:279
+msgid "Email"
+msgstr ""
+
+#: inc/customizer.php:408
+msgid "Copyright line"
+msgstr ""
+
+#: inc/customizer.php:408
+msgid "Leave empty for the automatic line."
+msgstr ""
+
+#: inc/demo-importer.php:79
+msgid "WooCommerce is not active: products, categories and shop menus were skipped. Activate WooCommerce and run the importer again."
+msgstr ""
+
+#: inc/demo-importer.php:96
+msgid "Done."
+msgstr ""
+
+#. translators: %s: file name.
+#: inc/demo-importer.php:173
+#, php-format
+msgid "Image not found: %s"
+msgstr ""
+
+#. translators: %d: number of images.
+#: inc/demo-importer.php:227
+#, php-format
+msgid "Editorial images ready: %d"
+msgstr ""
+
+#. translators: %d: number of images.
+#: inc/demo-importer.php:309
+#, php-format
+msgid "Images replaced: %d"
+msgstr ""
+
+#: inc/demo-importer.php:364
+msgid "Created missing WooCommerce pages (shop, cart, checkout, account)."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: inc/demo-importer.php:401
+#, php-format
+msgid "Created attribute: %s"
+msgstr ""
+
+#. translators: %d: number of categories.
+#: inc/demo-importer.php:464
+#, php-format
+msgid "Product categories created: %d"
+msgstr ""
+
+#: inc/demo-importer.php:482
+msgid "front view"
+msgstr ""
+
+#: inc/demo-importer.php:482
+msgid "side view"
+msgstr ""
+
+#: inc/demo-importer.php:482
+msgid "detail"
+msgstr ""
+
+#. translators: 1: created, 2: skipped.
+#: inc/demo-importer.php:612
+#, php-format
+msgid "Products created: %1$d (already present: %2$d)"
+msgstr ""
+
+#: inc/demo-importer.php:625
+msgid "Maison Aurelle demo: 10% welcome offer."
+msgstr ""
+
+#. translators: %s: coupon code.
+#: inc/demo-importer.php:632
+#, php-format
+msgid "Demo coupon created: %s"
+msgstr ""
+
+#. translators: %d: number of pages.
+#: inc/demo-importer.php:771
+#, php-format
+msgid "Pages created: %d"
+msgstr ""
+
+#. translators: %d: number of posts.
+#: inc/demo-importer.php:813
+#, php-format
+msgid "Journal articles created: %d"
+msgstr ""
+
+#. translators: %d: number of menus.
+#: inc/demo-importer.php:995
+#, php-format
+msgid "Menus created: %d"
+msgstr ""
+
+#. translators: %d: number of locations.
+#: inc/demo-importer.php:1036
+#, php-format
+msgid "Menu locations assigned (empty ones only): %d"
+msgstr ""
+
+#: inc/demo-importer.php:1051
+msgid "Homepage and Journal set as the front page and posts page."
+msgstr ""
+
+#: inc/demo-importer.php:1053
+msgid "A static front page is already configured — left unchanged."
+msgstr ""
+
+#: inc/demo-importer.php:1084
+#: inc/demo-importer.php:1085
+#: inc/demo-importer.php:1131
+msgid "Maison Aurelle Setup"
+msgstr ""
+
+#: inc/demo-importer.php:1098
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: inc/demo-importer.php:1132
+msgid "Install the Maison Aurelle demo: product categories and attributes, 22 jewellery products with variations and reviews, editorial pages, Journal articles, menus and images. The importer never deletes or edits existing content and can be run again safely — anything already imported is skipped."
+msgstr ""
+
+#: inc/demo-importer.php:1135
+msgid "WooCommerce is not active. Install and activate WooCommerce first to import the shop."
+msgstr ""
+
+#: inc/demo-importer.php:1150
+msgid "Use the demo Home and Journal pages as the front page and posts page (only if no static front page is set yet)."
+msgstr ""
+
+#: inc/demo-importer.php:1151
+msgid "Assign the demo menus to menu locations that are still empty."
+msgstr ""
+
+#: inc/demo-importer.php:1152
+msgid "Run import again (adds only what is missing)"
+msgstr ""
+
+#: inc/demo-importer.php:1152
+msgid "Import demo content"
+msgstr ""
+
+#: inc/demo-importer.php:1153
+msgid "Processing images can take a minute or two. If your server stops early, simply run the import again — it continues where it stopped."
+msgstr ""
+
+#: inc/demo-importer.php:1157
+msgid "Use your own photography"
+msgstr ""
+
+#. translators: %s: folder path.
+#: inc/demo-importer.php:1162
+#, php-format
+msgid "Upload images with the same file names as the demo images (see IMAGE-BRIEF.md in the theme) to %s — WebP, AVIF, JPG or PNG. Files in this folder are never touched by theme updates. Then click the button below: every demo image that has a new file is replaced in the Media Library, so products, pages and the homepage update automatically."
+msgstr ""
+
+#: inc/demo-importer.php:1171
+msgid "Refresh images"
+msgstr ""
+
+#: inc/demo-importer.php:1173
+msgid "You can also replace any image directly: edit the product, page or Customizer setting and choose a new image."
+msgstr ""
+
+#. translators: %s: setup page URL.
+#: inc/demo-importer.php:1192
+#, php-format
+msgid "Welcome to Maison Aurelle. <a href=\"%s\">Import the demo content</a> to start from the complete boutique."
+msgstr ""
+
+#: inc/enqueue.php:59
+#: template-parts/header/mobile-menu.php:15
+msgid "Close menu"
+msgstr ""
+
+#: inc/enqueue.php:60
+msgid "Show submenu"
+msgstr ""
+
+#: inc/enqueue.php:90
+msgid "Added to your bag"
+msgstr ""
+
+#: inc/enqueue.php:91
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: inc/enqueue.php:92
+msgid "Saved to your wishlist"
+msgstr ""
+
+#: inc/enqueue.php:93
+msgid "Removed from your wishlist"
+msgstr ""
+
+#: inc/enqueue.php:94
+msgid "No pieces match your search."
+msgstr ""
+
+#: inc/enqueue.php:95
+msgid "View all results"
+msgstr ""
+
+#: inc/enqueue.php:96
+msgid "Please choose your options first."
+msgstr ""
+
+#: inc/forms.php:24
+#: inc/forms.php:26
+msgid "Subscribers"
+msgstr ""
+
+#: inc/forms.php:25
+msgid "Subscriber"
+msgstr ""
+
+#: inc/forms.php:27
+msgid "Newsletter subscribers"
+msgstr ""
+
+#: inc/forms.php:45
+#: inc/forms.php:47
+msgid "Enquiries"
+msgstr ""
+
+#: inc/forms.php:46
+msgid "Enquiry"
+msgstr ""
+
+#: inc/forms.php:48
+msgid "Client enquiries"
+msgstr ""
+
+#: inc/forms.php:117
+msgid "Email address"
+msgstr ""
+
+#: inc/forms.php:119
+msgid "Your email address"
+msgstr ""
+
+#: inc/forms.php:120
+msgid "Subscribe"
+msgstr ""
+
+#: inc/forms.php:122
+#: inc/forms.php:301
+msgid "Leave empty"
+msgstr ""
+
+#. translators: %s: privacy policy link.
+#: inc/forms.php:129
+#, php-format
+msgid "By subscribing you agree to our %s. Unsubscribe at any time."
+msgstr ""
+
+#: inc/forms.php:130
+msgid "privacy policy"
+msgstr ""
+
+#: inc/forms.php:133
+msgid "Unsubscribe at any time."
+msgstr ""
+
+#: inc/forms.php:142
+msgid "Thank you — you are now on the list."
+msgstr ""
+
+#: inc/forms.php:143
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: inc/forms.php:144
+msgid "Please wait a few minutes before trying again."
+msgstr ""
+
+#: inc/forms.php:145
+msgid "We could not subscribe you just now. Please try again later."
+msgstr ""
+
+#: inc/forms.php:211
+msgid "Export CSV"
+msgstr ""
+
+#: inc/forms.php:220
+msgid "Sorry, you are not allowed to export subscribers."
+msgstr ""
+
+#: inc/forms.php:262
+msgid "Thank you. A member of our client care team will reply within one working day."
+msgstr ""
+
+#: inc/forms.php:263
+msgid "Please complete your name, a valid email address and your message."
+msgstr ""
+
+#: inc/forms.php:264
+msgid "You have sent several messages in a short time. Please try again in a few minutes."
+msgstr ""
+
+#: inc/forms.php:265
+msgid "Your message could not be sent. Please email us directly."
+msgstr ""
+
+#: inc/forms.php:275
+msgid "Name"
+msgstr ""
+
+#: inc/forms.php:285
+msgid "Telephone"
+msgstr ""
+
+#: inc/forms.php:289
+msgid "How can we help?"
+msgstr ""
+
+#: inc/forms.php:298
+msgid "Message"
+msgstr ""
+
+#: inc/forms.php:302
+msgid "Send message"
+msgstr ""
+
+#: inc/forms.php:316
+msgid "Book a private appointment"
+msgstr ""
+
+#: inc/forms.php:317
+msgid "Bespoke & engagement commissions"
+msgstr ""
+
+#: inc/forms.php:318
+msgid "An existing order"
+msgstr ""
+
+#: inc/forms.php:319
+msgid "Aftercare, resizing & repairs"
+msgstr ""
+
+#: inc/forms.php:320
+msgid "Something else"
+msgstr ""
+
+#: inc/recently-viewed.php:56
+msgid "Recently viewed"
+msgstr ""
+
+#: inc/security.php:32
+msgid "The login details you entered are incorrect."
+msgstr ""
+
+#: inc/setup.php:59
+msgid "Primary navigation"
+msgstr ""
+
+#: inc/setup.php:60
+msgid "Header utility links"
+msgstr ""
+
+#: inc/setup.php:61
+msgid "Footer: Shop"
+msgstr ""
+
+#: inc/setup.php:62
+msgid "Footer: The Maison"
+msgstr ""
+
+#: inc/setup.php:63
+msgid "Footer: Client Care"
+msgstr ""
+
+#: inc/setup.php:64
+msgid "Footer: Legal"
+msgstr ""
+
+#: inc/setup.php:99
+msgid "Shop filters (extra)"
+msgstr ""
+
+#: inc/setup.php:101
+msgid "Optional widgets shown under the built-in filters in the shop filter drawer."
+msgstr ""
+
+#: inc/setup.php:109
+#: single.php:46
+msgid "Journal sidebar"
+msgstr ""
+
+#: inc/setup.php:111
+msgid "Shown beside single Journal articles."
+msgstr ""
+
+#: inc/setup.php:131
+msgid "Editorial split: image and story"
+msgstr ""
+
+#: inc/setup.php:133
+msgid "From the atelier"
+msgstr ""
+
+#: inc/setup.php:133
+msgid "A story told in light"
+msgstr ""
+
+#: inc/setup.php:133
+msgid "Write the story behind the piece here."
+msgstr ""
+
+#: inc/setup.php:140
+#: inc/setup.php:146
+msgid "Editorial pull quote"
+msgstr ""
+
+#: inc/setup.php:142
+msgid "A jewel is finished only when it disappears into the person who wears it."
+msgstr ""
+
+#: inc/setup.php:142
+msgid "Head of Atelier"
+msgstr ""
+
+#: inc/setup.php:147
+msgid "Underlined link"
+msgstr ""
+
+#: inc/setup.php:148
+msgid "Editorial spacing"
+msgstr ""
+
+#: inc/template-functions.php:296
+#: inc/template-functions.php:300
+#: inc/template-functions.php:330
+#: inc/woocommerce.php:73
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/template-functions.php:306
+msgid "Home"
+msgstr ""
+
+#. translators: %s: search query.
+#: inc/template-functions.php:323
+#, php-format
+msgid "Search: %s"
+msgstr ""
+
+#: inc/template-functions.php:327
+msgid "Page not found"
+msgstr ""
+
+#. translators: %d: minutes.
+#: inc/template-tags.php:27
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php:50
+msgid "View all"
+msgstr ""
+
+#: inc/template-tags.php:62
+#: single.php:57
+msgid "Previous"
+msgstr ""
+
+#: inc/template-tags.php:63
+#: single.php:58
+msgid "Next"
+msgstr ""
+
+#: inc/wishlist.php:92
+msgid "Unknown product."
+msgstr ""
+
+#. translators: %s: product name.
+#: inc/wishlist.php:161
+#, php-format
+msgid "Save %s to wishlist"
+msgstr ""
+
+#: inc/wishlist.php:176
+msgid "Your wishlist is empty"
+msgstr ""
+
+#: inc/wishlist.php:177
+msgid "Tap the heart on any piece to keep it here for later."
+msgstr ""
+
+#: inc/wishlist.php:178
+msgid "Explore the collections"
+msgstr ""
+
+#. translators: %d: number of pieces.
+#: inc/wishlist.php:181
+#, php-format
+msgid "%d piece saved"
+msgid_plural "%d pieces saved"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: account link.
+#: inc/wishlist.php:194
+#, php-format
+msgid "Your wishlist is saved in this browser. <a href=\"%s\">Sign in</a> to keep it on every device."
+msgstr ""
+
+#: inc/woocommerce.php:75
+msgctxt "breadcrumb"
+msgid "Home"
+msgstr ""
+
+#: inc/woocommerce.php:85
+#: inc/woocommerce.php:200
+msgid "Sale"
+msgstr ""
+
+#: inc/woocommerce.php:96
+#: inc/woocommerce.php:101
+#: inc/woocommerce.php:561
+msgid "Add to bag"
+msgstr ""
+
+#: inc/woocommerce.php:197
+msgid "Made to order"
+msgstr ""
+
+#: inc/woocommerce.php:203
+msgid "Signature"
+msgstr ""
+
+#: inc/woocommerce.php:206
+msgid "New"
+msgstr ""
+
+#: inc/woocommerce.php:264
+msgid "Metal"
+msgstr ""
+
+#: inc/woocommerce.php:265
+msgid "Stone"
+msgstr ""
+
+#: inc/woocommerce.php:266
+msgid "Collection"
+msgstr ""
+
+#. translators: %s: price.
+#: inc/woocommerce.php:348
+#, php-format
+msgid "Under %s"
+msgstr ""
+
+#. translators: %s: price.
+#: inc/woocommerce.php:352
+#, php-format
+msgid "%s and above"
+msgstr ""
+
+#: inc/woocommerce.php:414
+msgid "Buy now"
+msgstr ""
+
+#: inc/woocommerce.php:466
+msgid "Complimentary insured delivery"
+msgstr ""
+
+#: inc/woocommerce.php:467
+msgid "30-day returns & exchanges"
+msgstr ""
+
+#: inc/woocommerce.php:468
+msgid "Gift-wrapped in the Aurelle coffret"
+msgstr ""
+
+#: inc/woocommerce.php:477
+msgid "Try it on at the atelier or by video — book an appointment"
+msgstr ""
+
+#: inc/woocommerce.php:495
+msgid "Reference"
+msgstr ""
+
+#: inc/woocommerce.php:499
+#: template-parts/product/filters.php:40
+msgid "Category"
+msgstr ""
+
+#: inc/woocommerce.php:504
+msgid "Details & specifications"
+msgstr ""
+
+#: inc/woocommerce.php:507
+msgid "Delivery"
+msgstr ""
+
+#: inc/woocommerce.php:508
+msgid "Returns & exchanges"
+msgstr ""
+
+#: inc/woocommerce.php:534
+msgid "The piece"
+msgstr ""
+
+#: inc/woocommerce.php:534
+msgid "About this jewel"
+msgstr ""
+
+#: inc/woocommerce.php:561
+msgid "Select options"
+msgstr ""
+
+#: inc/woocommerce.php:660
+msgid "Complete the look"
+msgstr ""
+
+#: inc/woocommerce.php:661
+msgid "You may also admire"
+msgstr ""
+
+#: inc/woocommerce.php:662
+msgid "Also in this collection"
+msgstr ""
+
+#: inc/woocommerce.php:692
+msgid "Clear options"
+msgstr ""
+
+#: inc/woocommerce.php:692
+#: template-parts/product/filters.php:111
+msgid "Clear"
+msgstr ""
+
+#: index.php:17
+msgid "Stories from the atelier"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-about.php:3
+msgid "Editorial — About"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-collection.php:3
+msgid "Product collection"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-contact.php:3
+msgid "Contact"
+msgstr ""
+
+#: page-templates/template-contact.php:35
+msgid "Contact details"
+msgstr ""
+
+#: page-templates/template-contact.php:46
+msgid "The Paris salon"
+msgstr ""
+
+#: page-templates/template-contact.php:48
+msgid "Tuesday to Saturday, 10:00 – 19:00, by appointment."
+msgstr ""
+
+#: page-templates/template-contact.php:57
+msgid "Virtual appointments are available worldwide — our jewellers will present pieces to you by video."
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-craftsmanship.php:3
+msgid "Editorial — Craftsmanship"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-faq.php:3
+msgid "FAQ"
+msgstr ""
+
+#: page-templates/template-faq.php:32
+msgid "Still have a question?"
+msgstr ""
+
+#: page-templates/template-faq.php:33
+msgid "Our client care team replies within one working day, and our jewellers are available by appointment."
+msgstr ""
+
+#: page-templates/template-faq.php:34
+msgid "Contact us"
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-legal.php:3
+msgid "Policy / Legal"
+msgstr ""
+
+#. translators: %s: date.
+#: page-templates/template-legal.php:41
+#, php-format
+msgid "Last updated %s"
+msgstr ""
+
+#: page-templates/template-legal.php:47
+#: page-templates/template-legal.php:48
+msgid "On this page"
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:19
+#, php-format
+msgid "Results for “%s”"
+msgstr ""
+
+#: searchform.php:13
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:14
+msgid "Search…"
+msgstr ""
+
+#: single.php:90
+msgid "Continue reading"
+msgstr ""
+
+#: template-parts/components/cart-drawer.php:16
+msgid "Your bag"
+msgstr ""
+
+#: template-parts/components/cart-drawer.php:19
+msgid "Close bag"
+msgstr ""
+
+#. translators: %s: title.
+#: template-parts/content/card-post.php:24
+#, php-format
+msgid "Read: %s"
+msgstr ""
+
+#. translators: %s: title.
+#: template-parts/content/card-post.php:24
+msgid "Read the story"
+msgstr ""
+
+#: template-parts/content/none.php:11
+msgid "Nothing found"
+msgstr ""
+
+#: template-parts/content/none.php:12
+msgid "Try a different search, or explore the collections."
+msgstr ""
+
+#: template-parts/header/announcement.php:20
+msgid "Announcements"
+msgstr ""
+
+#: template-parts/header/mobile-menu.php:10
+#: template-parts/header/mobile-menu.php:12
+msgid "Menu"
+msgstr ""
+
+#: template-parts/header/mobile-menu.php:18
+msgid "Mobile"
+msgstr ""
+
+#: template-parts/header/mobile-menu.php:33
+msgid "Sign in / Register"
+msgstr ""
+
+#: template-parts/header/search.php:15
+msgid "Search the boutique"
+msgstr ""
+
+#: template-parts/header/search.php:17
+msgid "Search rings, necklaces, collections…"
+msgstr ""
+
+#: template-parts/header/search.php:23
+msgid "Close search"
+msgstr ""
+
+#: template-parts/header/search.php:31
+msgid "Popular searches"
+msgstr ""
+
+#: template-parts/homepage/bestsellers.php:16
+msgid "Best sellers"
+msgstr ""
+
+#: template-parts/homepage/bestsellers.php:16
+msgid "Shop best sellers"
+msgstr ""
+
+#: template-parts/homepage/bestsellers.php:32
+msgid "Previous products"
+msgstr ""
+
+#: template-parts/homepage/bestsellers.php:33
+msgid "Next products"
+msgstr ""
+
+#: template-parts/homepage/categories.php:30
+msgid "The boutique"
+msgstr ""
+
+#: template-parts/homepage/categories.php:30
+msgid "Shop all"
+msgstr ""
+
+#. translators: %d: number of pieces.
+#. translators: %d: number of products.
+#: template-parts/homepage/categories.php:49
+#: template-parts/product/toolbar.php:26
+#, php-format
+msgid "%d piece"
+msgid_plural "%d pieces"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/homepage/gallery.php:33
+msgid "View on Instagram"
+msgstr ""
+
+#. translators: %s: price.
+#: template-parts/homepage/gifting.php:33
+#, php-format
+msgid "Gifts under %s"
+msgstr ""
+
+#: template-parts/homepage/hero.php:60
+msgid "Scroll to content"
+msgstr ""
+
+#: template-parts/homepage/new-arrivals.php:22
+msgid "Just arrived"
+msgstr ""
+
+#: template-parts/homepage/new-arrivals.php:25
+msgid "Shop new arrivals"
+msgstr ""
+
+#: template-parts/homepage/newsletter.php:16
+msgid "The Aurelle letters"
+msgstr ""
+
+#: template-parts/homepage/statement.php:15
+msgid "About Maison Aurelle"
+msgstr ""
+
+#: template-parts/homepage/testimonials.php:29
+msgid "Client stories"
+msgstr ""
+
+#: template-parts/homepage/testimonials.php:36
+msgid "Rated 5 out of 5"
+msgstr ""
+
+#: template-parts/product/archive-header.php:56
+msgid "The collection"
+msgstr ""
+
+#: template-parts/product/archive-header.php:70
+msgid "Categories"
+msgstr ""
+
+#: template-parts/product/filters.php:30
+msgid "Filter products"
+msgstr ""
+
+#: template-parts/product/filters.php:33
+#: template-parts/product/toolbar.php:16
+msgid "Filter"
+msgstr ""
+
+#: template-parts/product/filters.php:34
+msgid "Close filters"
+msgstr ""
+
+#: template-parts/product/filters.php:42
+msgid "All jewellery"
+msgstr ""
+
+#: template-parts/product/filters.php:81
+#: template-parts/product/filters.php:83
+msgid "Price"
+msgstr ""
+
+#: template-parts/product/filters.php:86
+msgid "Any price"
+msgstr ""
+
+#: template-parts/product/filters.php:112
+msgid "Show results"
+msgstr ""
+
+#: template-parts/product/toolbar.php:33
+msgid "Active filters"
+msgstr ""
+
+#: template-parts/product/toolbar.php:35
+msgid "Remove filter"
+msgstr ""
+
+#: template-parts/product/toolbar.php:37
+msgid "Clear all"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:55
+msgid "Qty 1"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:58
+msgid "Decrease quantity"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:60
+msgid "Increase quantity"
+msgstr ""
+
+#. translators: %s: product name.
+#: woocommerce/cart/mini-cart.php:65
+#, php-format
+msgid "Remove %s from your bag"
+msgstr ""
+
+#. translators: %s: product name.
+#: woocommerce/cart/mini-cart.php:65
+msgid "Remove"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:79
+msgid "Complimentary insured delivery and gift wrapping on every order."
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:84
+msgid "Secure checkout"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:85
+msgid "View bag"
+msgstr ""
+
+#: woocommerce/cart/mini-cart.php:95
+msgid "Your bag is empty."
+msgstr ""
+
+#: woocommerce/content-product.php:87
+msgid "Available metals"
+msgstr ""
+
+#. translators: %s: product name.
+#: woocommerce/single-product/product-image.php:26
+#, php-format
+msgid "%s images"
+msgstr ""
+
+#. translators: 1: image number, 2: product name.
+#: woocommerce/single-product/product-image.php:49
+#, php-format
+msgid "Enlarge image %1$d of %2$s"
+msgstr ""
+
+#: woocommerce/single-product/product-image.php:62
+msgid "Product images"
+msgstr ""
+
+#. translators: %d: image number.
+#: woocommerce/single-product/product-image.php:66
+#, php-format
+msgid "Show image %d"
+msgstr ""
+
+#: woocommerce/single-product/product-image.php:77
+msgid "View images full screen"
+msgstr ""
+
+#: woocommerce/single-product/product-image.php:81
+msgid "Close"
+msgstr ""
+
+#: woocommerce/single-product/product-image.php:82
+msgid "Previous image"
+msgstr ""
+
+#: woocommerce/single-product/product-image.php:84
+msgid "Next image"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ivory"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Parchment"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Sand"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Champagne"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted gold"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Taupe"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Charcoal"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Night"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Cormorant Garamond (display)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Jost (body)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Body"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Lead"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Display"
+msgstr ""
