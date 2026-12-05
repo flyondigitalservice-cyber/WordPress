@@ -1,0 +1,21 @@
+# Zobo
+
+> Zobo is a Mumbai-based D2C launch partner for founders in India. One team takes a brand from idea to shelf to sales: strategy, naming and branding, trademark, company and category licences (FSSAI, CDSCO, AYUSH, BIS), manufacturing and lab testing, marketplaces and quick commerce, D2C website, performance and influencer marketing, and OTT/TV ads.
+
+Zobo works with first-time founders, D2C brands ready to scale, and makers or family businesses. Plans: Spark, Launch and Scale. Contact: hello@zobo.co.in, +91 87676 97389 (WhatsApp).
+
+## Core pages
+- [Home](https://zobo.co.in/): What Zobo does, the 13-stage launch journey, FAQ
+- [Services](https://zobo.co.in/services/): Branding, legal and licences, manufacturing and testing, marketplaces, marketing
+- [Industries](https://zobo.co.in/industries/): Food & beverage, nutraceuticals, skincare & cosmetics, medical devices, Ayurveda, pet nutrition
+- [Pricing](https://zobo.co.in/pricing/): Spark, Launch and Scale plans
+- [Case studies](https://zobo.co.in/work/): Evermore Skincare, Biovixa, One Love Energy
+
+## Guides
+- [Licences to launch a skincare brand in India](https://zobo.co.in/licences-you-need-to-launch-a-small-skincare-brand-in-india-2026-checklist/)
+- [Starting a pet care brand in India](https://zobo.co.in/starting-a-pet-care-brand-in-india-licences-standards-and-the-grey-areas-nobody-explains/)
+- [Getting on Blinkit, Zepto and Swiggy Instamart](https://zobo.co.in/how-to-get-your-d2c-brand-on-blinkit-zepto-and-swiggy-instamart/)
+- [Payment gateway setup for a D2C website](https://zobo.co.in/payment-gateway-setup-for-a-new-d2c-website-in-india-documents-website-pages-and-common-rejections/)
+- [Food testing labs in Mumbai](https://zobo.co.in/food-testing-labs-in-mumbai-how-to-choose-the-right-nabl-lab-for-your-food-brand-2026/)
+- [Cutting RTO and shipping losses](https://zobo.co.in/high-logistics-costs-and-return-rates-how-indian-d2c-brands-cut-rto-and-shipping-losses/)
+- [All insights](https://zobo.co.in/insights/)

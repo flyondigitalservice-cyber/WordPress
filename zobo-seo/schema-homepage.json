@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zobo.co.in/#org",
+      "name": "Zobo",
+      "url": "https://zobo.co.in/",
+      "email": "hello@zobo.co.in",
+      "telephone": "+91-8767697389",
+      "description": "Mumbai-based D2C launch partner taking founders from idea to shelf to sales: branding, trademark, FSSAI/CDSCO/AYUSH licences, manufacturing, marketplaces, website and performance marketing.",
+      "sameAs": ["https://wa.me/918767697389"]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://zobo.co.in/#service",
+      "name": "Zobo – D2C Brand Launch Agency",
+      "url": "https://zobo.co.in/",
+      "parentOrganization": {"@id": "https://zobo.co.in/#org"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN"},
+      "areaServed": "IN",
+      "telephone": "+91-8767697389",
+      "knowsAbout": ["D2C brand launch", "FSSAI licence", "CDSCO cosmetic licence", "AYUSH licence", "Trademark registration", "Private label manufacturing", "Quick commerce onboarding", "Performance marketing", "Influencer marketing"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "D2C launch services",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding & packaging"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Trademark, company & category licences"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Manufacturing, lab testing & certification"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marketplace & quick-commerce onboarding"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "D2C website development"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Performance, influencer & OTT/TV marketing"}}
+        ]
+      }
+    }
+  ]
+}
