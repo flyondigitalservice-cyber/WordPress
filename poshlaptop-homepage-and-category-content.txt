@@ -1,0 +1,254 @@
+POSH LAPTOP: HOMEPAGE AND CATEGORY CONTENT
+Written around the searches T-Comp ranks for (Moz export, Dec 2026)
+
+How to use this file
+- SEO title and meta description go in Rank Math (edit the page or category, Rank Math box, Edit Snippet).
+- Category text goes in Products > Categories > edit > Description.
+- Category descriptions only keep simple formatting. Lines in <strong>...</strong> show as bold subheadings; a blank line starts a new paragraph. Tables and H2 tags get stripped, so this text avoids them.
+
+
+============================================================
+HOMEPAGE
+============================================================
+
+SEO title (57 characters):
+Used & Refurbished Laptops in Dubai & UAE | Posh Laptop
+
+Meta description (154 characters):
+Renewed Dell, HP, Lenovo, MacBook and Surface laptops, tested with 6-month warranty. Free delivery to all 7 emirates in 1-2 days. Try before you buy in Sharjah.
+
+H1:
+Used and refurbished laptops in Dubai and the UAE, tested and ready to work
+
+Intro (under the hero banner):
+Posh Laptop sells renewed business laptops that were built to last: Dell Latitude, HP EliteBook, Lenovo ThinkPad, Apple MacBook and Microsoft Surface. Every machine is tested in our Sharjah showroom before it is listed, comes with a 6-month warranty, and ships free to all seven emirates in 1 to 2 days. You can pay cash on delivery, or come in and try the laptop before you buy.
+
+Section heading: Why buy a renewed laptop from Posh Laptop?
+
+Tested before it is listed
+Battery, screen, keyboard, trackpad, ports, speakers and Wi-Fi are checked on every unit. If something isn't right, it doesn't go on sale.
+
+6-month warranty on every laptop
+If a fault appears, message us on WhatsApp and we sort it out from our Sharjah showroom. No sending laptops abroad.
+
+Free delivery across the UAE in 1 to 2 days
+Dubai, Sharjah, Ajman, Abu Dhabi, Umm Al Quwain, Ras Al Khaimah and Fujairah.
+
+Cash on delivery and try before you buy
+Pay when the laptop arrives, or visit the showroom and test the exact unit first.
+
+Business laptops at used laptop prices
+A renewed Latitude, EliteBook or ThinkPad costs a fraction of its original price and usually outlasts a new budget laptop.
+
+Section heading: Shop by budget
+Under AED 500: Chromebooks and starter laptops for school and browsing.
+AED 500 to 1,000: 7th to 10th Gen Core i5 and i7 business laptops for office work and study.
+AED 1,000 to 2,000: 11th and 12th Gen laptops, 2-in-1 touchscreens and lightweight ultrabooks.
+AED 2,000 and above: MacBook Pro, Dell XPS, HP ZBook and Precision workstations for design, video and engineering.
+
+Section heading: Shop by need
+Students: light laptops with long battery life, and Chromebooks for younger children.
+Office and business: Latitude, EliteBook, ProBook and ThinkPad, with bulk pricing for companies.
+Designers and creators: MacBook Pro, Dell XPS, Surface Book and workstation laptops with dedicated graphics.
+Windows 11: 8th Gen Intel and newer, which officially supports Windows 11.
+
+Section heading: Used, refurbished or renewed: what's the difference?
+A used laptop is sold as it is. A refurbished or renewed laptop has been inspected, cleaned, repaired where needed and tested before sale. Every laptop at Posh Laptop is renewed, which is why each one carries a warranty.
+
+Section heading: Questions people ask us
+
+Are refurbished laptops reliable?
+Business models like Latitude, EliteBook and ThinkPad are built for years of daily office use. After testing, most give several more years of reliable service, and every unit has a 6-month warranty.
+
+Do you deliver outside Dubai?
+Yes. Delivery is free to all seven emirates and usually takes 1 to 2 days.
+
+Can I see the laptop before I buy?
+Yes. Visit our Sharjah showroom, or message us on WhatsApp at +971 52 292 0920 and we will have the unit ready.
+
+Can I pay cash on delivery?
+Yes, for UAE addresses and UAE phone numbers.
+
+Do you sell laptops in bulk to companies?
+Yes. We supply matching laptops for offices, schools and startups, and also offer laptop rental and repair.
+
+Closing line (above footer):
+Looking for a specific model or specification? Message us on WhatsApp at +971 52 292 0920 and we will tell you what is in stock today.
+
+
+============================================================
+DELL CATEGORY  (/product-category/dell/)
+============================================================
+
+SEO title (55 characters):
+Refurbished Dell Laptop Price in UAE | Latitude & XPS
+
+Meta description (153 characters):
+Renewed Dell Latitude, XPS, Precision and Vostro laptops from AED 499. Tested, 6-month warranty, free delivery across the UAE in 1-2 days, cash on delivery.
+
+Description:
+<strong>Renewed Dell laptops in Dubai and the UAE</strong>
+Dell Latitude is one of the most popular office laptops in the world, and that is exactly why it makes such a good renewed buy: tough build, comfortable keyboard and parts that are easy to replace. Every Dell here is tested in our Sharjah showroom, comes with a 6-month warranty and ships free to all seven emirates in 1 to 2 days. Prices start from around AED 499.
+
+<strong>Which Dell is right for you?</strong>
+Latitude 3000 series (3410, 3420, 3510, 3520): affordable everyday laptops for students, home and office.
+Latitude 5000 series (5300 to 5550): the best all-rounder, with 14 and 15.6 inch screens and up to 16GB RAM.
+Latitude 7000 series (7400 to 7490, 7410, 7420): slimmer, lighter and better built, ideal if you carry your laptop every day.
+Latitude 2-in-1 (5285, 5290, 5310, 7200, 7210, 7320, 7390, 9420): touchscreen laptops that fold or detach for notes and presentations.
+Dell XPS (XPS 13, XPS 15): premium design and high-quality screens for creators and executives.
+Dell Precision (3550, 3560, 7530 to 7560): workstation laptops for AutoCAD, engineering and 3D work.
+Dell Chromebooks: simple, low-cost laptops for school children.
+
+<strong>Windows 11: check the processor generation</strong>
+Windows 11 officially supports 8th Gen Intel processors and newer. If you need it, choose a Latitude 5300, 5400, 7400 or newer. 6th and 7th Gen models such as the E7470, 5480 and 7480 run Windows 10 well and cost less. More in <a href="/windows-11-compatible-refurbished-laptops/">Windows 11 compatible refurbished laptops</a>.
+
+Comparing brands? Read <a href="/thinkpad-vs-elitebook-vs-latitude/">ThinkPad vs EliteBook vs Latitude</a>.
+
+<strong>Dell laptop questions</strong>
+Which Dell laptop is best for students? A Latitude 5410 or 5420 gives the best balance of price, speed and battery. On a tight budget, a Latitude 7480 or 5490 is excellent for documents and online classes.
+
+Which Dell is best for AutoCAD or design? A Precision 7550 or 7560, or an XPS 15 with dedicated graphics.
+
+Do you sell Dell laptops in bulk? Yes. See <a href="/bulk-refurbished-laptops-for-business-uae/">bulk laptops for business</a> or message us on +971 52 292 0920.
+
+
+============================================================
+HP CATEGORY  (/product-category/hp/)
+============================================================
+
+SEO title (57 characters):
+Refurbished HP Laptop Price in UAE | EliteBook & ProBook
+
+Meta description (154 characters):
+Renewed HP EliteBook, ProBook and ZBook laptops in Dubai and the UAE. Tested, 6-month warranty, free delivery to all emirates in 1-2 days, cash on delivery.
+
+Description:
+<strong>Renewed HP laptops in Dubai and the UAE</strong>
+HP's business laptops are built for long days in the office: aluminium bodies on the EliteBook range, strong keyboards and good security features. Every HP here is tested in our Sharjah showroom, sold with a 6-month warranty and delivered free across the UAE in 1 to 2 days. Prices start from around AED 439.
+
+<strong>Which HP series should you buy?</strong>
+HP 240 (G4, G5, G6): the lowest-cost option for browsing, email and documents.
+ProBook 400 series (430, 440, 450): reliable everyday business laptops, up to 13th Gen Intel on the G10.
+ProBook 600 series (640, 650): sturdier business laptops with more ports, great value from 8th Gen up.
+EliteBook 830 and 840: HP's premium 13 and 14 inch business laptops, light and well built.
+EliteBook 850: the same quality with a bigger 15.6 inch screen.
+EliteBook 1040 and x360 1030 / 1040: top-of-the-range thin and light laptops, including 2-in-1 touchscreens.
+ZBook (14 G7, Firefly 14, Fury 15, Studio 16): mobile workstations for design, video and engineering.
+HP Chromebooks (11 G5 to G8): low-cost laptops for school children.
+
+<strong>EliteBook or ProBook?</strong>
+Choose an EliteBook if you carry your laptop every day and want a lighter, better-finished machine. Choose a ProBook if you want the most performance for your money and the laptop mostly stays on a desk.
+
+Windows 11 needs 8th Gen Intel or newer. More in <a href="/windows-11-compatible-refurbished-laptops/">Windows 11 compatible refurbished laptops</a>, or compare brands in <a href="/thinkpad-vs-elitebook-vs-latitude/">ThinkPad vs EliteBook vs Latitude</a>.
+
+<strong>HP laptop questions</strong>
+Which HP laptop is best for office work? An EliteBook 840 G7 or G8, or a ProBook 440 G8, gives a fast, reliable machine at a sensible price.
+
+Which HP is best for design and video? A ZBook Fury 15 G8 or ZBook Studio 16 G9 with dedicated graphics. See <a href="/laptops-for-designers/">laptops for designers</a>.
+
+Do HP laptops come with a charger? Ask us on WhatsApp at +971 52 292 0920 to confirm, and spare HP chargers are available in our accessories.
+
+
+============================================================
+MICROSOFT SURFACE CATEGORY  (/product-category/microsoft/)
+============================================================
+
+SEO title (52 characters):
+Refurbished Microsoft Surface Price in UAE | Renewed
+
+Meta description (150 characters):
+Renewed Surface Laptop, Surface Laptop Go and Surface Book in the UAE. Tested, 6-month warranty, free delivery in 1-2 days, try before you buy in Sharjah.
+
+Description:
+<strong>Renewed Microsoft Surface laptops in the UAE</strong>
+Surface laptops combine a beautiful PixelSense touchscreen with a slim, premium design. Every Surface here is tested in our Sharjah showroom, covered by a 6-month warranty and delivered free across the UAE in 1 to 2 days.
+
+<strong>Which Surface is right for you?</strong>
+Surface Laptop 2, 3, 4 and 5: a classic 13.5 inch touchscreen laptop for work, study and travel. The Laptop 4 and 5 run Windows 11 and are the fastest.
+Surface Laptop Go 3: smaller, lighter and easy to carry, ideal for students.
+Surface Book 1, 2 and 3: the screen detaches and works as a tablet. The Book 2 and 3 have NVIDIA graphics for design, video and light gaming.
+
+<strong>Surface questions</strong>
+Is a renewed Surface worth it? Yes, if it has been tested properly. We check the screen, touch, battery, keyboard and hinge on every unit.
+
+Do you sell Surface chargers? Yes, Surface Connect chargers are available in our accessories.
+
+
+============================================================
+CHROMEBOOK CATEGORY  (/product-category/chromebook/)
+============================================================
+
+SEO title (51 characters):
+Refurbished Chromebook Price in UAE | From AED 219
+
+Meta description (149 characters):
+Renewed Dell, HP, Lenovo and Acer Chromebooks for school and home, from AED 219. Tested, warranty included, free delivery across the UAE in 1-2 days.
+
+Description:
+<strong>Renewed Chromebooks for students in the UAE</strong>
+Chromebooks are simple, fast to start and hard to break, which makes them ideal for school children, online classes and browsing. Every Chromebook here is tested in our Sharjah showroom, comes with a 6-month warranty and ships free across the UAE in 1 to 2 days. Prices start from around AED 219.
+
+<strong>Models in our range</strong>
+Dell Chromebook 11 (3100, 3120, 3180) and the 3189 2-in-1 touchscreen.
+HP Chromebook 11 G5, G6, G7 and G8.
+Lenovo Chromebook N22 and N23.
+Acer Chromebook C740 and the R11 2-in-1 touchscreen.
+
+<strong>Is a Chromebook right for you?</strong>
+Choose a Chromebook for Google Classroom, Google Docs, browsing and video calls. If you need Microsoft Office desktop apps, Zoom with heavy features, or school software that only runs on Windows, choose a Windows laptop instead. Our Dell Latitude and HP ProBook ranges start from around AED 439.
+
+<strong>Chromebook questions</strong>
+Can schools buy Chromebooks in bulk? Yes. See <a href="/bulk-refurbished-laptops-for-business-uae/">bulk laptops</a> or message us on +971 52 292 0920.
+
+
+============================================================
+TABS CATEGORY  (/product-category/tabs/)
+============================================================
+
+Suggestion: this category mostly holds 2-in-1 laptops, detachables and Chromebooks, not tablets. Renaming it "2-in-1 & Touchscreen Laptops" would match what people search for.
+
+SEO title (55 characters):
+2-in-1 Touchscreen Laptops in UAE | Refurbished Tablets
+
+Meta description (150 characters):
+Renewed 2-in-1 and detachable touchscreen laptops from Dell, HP and Surface in the UAE. Tested, 6-month warranty, free delivery to all emirates in 1-2 days.
+
+Description:
+<strong>Renewed 2-in-1 and touchscreen laptops in the UAE</strong>
+A 2-in-1 laptop works as a normal laptop for typing and as a tablet for notes, drawing and presentations. Every unit here is tested in our Sharjah showroom, covered by a 6-month warranty and delivered free across the UAE in 1 to 2 days.
+
+<strong>Detachable or convertible?</strong>
+Detachable: the screen comes off completely and works as a tablet. Examples: Dell Latitude 5285, 5290, 7200, 7210 and 7320, and HP Elite x2 1012.
+Convertible: the screen folds all the way back. Examples: Dell Latitude 7390 and 9420 2-in-1, HP EliteBook x360, and Chromebook 2-in-1s.
+
+Good for students who take handwritten notes, sales teams who present to clients, and anyone who wants a tablet and a laptop in one device.
+
+
+============================================================
+ACER CATEGORY  (/product-category/acer/)
+============================================================
+
+SEO title (46 characters):
+Refurbished Acer Laptops in UAE | Posh Laptop
+
+Meta description (141 characters):
+Renewed Acer Aspire laptops and Chromebooks in the UAE. Tested, 6-month warranty, free delivery to all seven emirates in 1-2 days.
+
+Description:
+<strong>Renewed Acer laptops in the UAE</strong>
+Acer laptops give you strong performance for the price. Our range includes the Acer Aspire 5 with a 12th Gen Core i7 and 16GB RAM for demanding work, and Acer Chromebooks for school and browsing. Every unit is tested in our Sharjah showroom, sold with a 6-month warranty and delivered free across the UAE in 1 to 2 days.
+
+
+============================================================
+ACCESSORIES CATEGORY  (/product-category/accessories/)
+============================================================
+
+SEO title (52 characters):
+Laptop Chargers & Accessories in UAE | Posh Laptop
+
+Meta description (139 characters):
+Replacement chargers for Dell, HP and Surface laptops, plus wireless mice. Fast delivery across the UAE in 1-2 days, cash on delivery.
+
+Description:
+<strong>Laptop chargers and accessories in the UAE</strong>
+Lost your charger or need a spare for the office? We stock replacement chargers for Dell, HP and Microsoft Surface laptops, including USB-C, 4.5mm and 7.4mm pin types, plus wireless mice. Not sure which charger fits your laptop? Send us the model on WhatsApp at +971 52 292 0920 and we will confirm before you order.
