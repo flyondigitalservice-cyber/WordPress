@@ -11,10 +11,10 @@ How to use this file
 HOMEPAGE
 ============================================================
 
-SEO title (57 characters):
+SEO title (55 characters):
 Used & Refurbished Laptops in Dubai & UAE | Posh Laptop
 
-Meta description (154 characters):
+Meta description (160 characters):
 Renewed Dell, HP, Lenovo, MacBook and Surface laptops, tested with 6-month warranty. Free delivery to all 7 emirates in 1-2 days. Try before you buy in Sharjah.
 
 H1:
@@ -80,10 +80,10 @@ Looking for a specific model or specification? Message us on WhatsApp at +971 52
 DELL CATEGORY  (/product-category/dell/)
 ============================================================
 
-SEO title (55 characters):
+SEO title (53 characters):
 Refurbished Dell Laptop Price in UAE | Latitude & XPS
 
-Meta description (153 characters):
+Meta description (156 characters):
 Renewed Dell Latitude, XPS, Precision and Vostro laptops from AED 499. Tested, 6-month warranty, free delivery across the UAE in 1-2 days, cash on delivery.
 
 Description:
@@ -116,10 +116,10 @@ Do you sell Dell laptops in bulk? Yes. See <a href="/bulk-refurbished-laptops-fo
 HP CATEGORY  (/product-category/hp/)
 ============================================================
 
-SEO title (57 characters):
+SEO title (56 characters):
 Refurbished HP Laptop Price in UAE | EliteBook & ProBook
 
-Meta description (154 characters):
+Meta description (156 characters):
 Renewed HP EliteBook, ProBook and ZBook laptops in Dubai and the UAE. Tested, 6-month warranty, free delivery to all emirates in 1-2 days, cash on delivery.
 
 Description:
@@ -156,7 +156,7 @@ MICROSOFT SURFACE CATEGORY  (/product-category/microsoft/)
 SEO title (52 characters):
 Refurbished Microsoft Surface Price in UAE | Renewed
 
-Meta description (150 characters):
+Meta description (154 characters):
 Renewed Surface Laptop, Surface Laptop Go and Surface Book in the UAE. Tested, 6-month warranty, free delivery in 1-2 days, try before you buy in Sharjah.
 
 Description:
@@ -178,7 +178,7 @@ Do you sell Surface chargers? Yes, Surface Connect chargers are available in our
 CHROMEBOOK CATEGORY  (/product-category/chromebook/)
 ============================================================
 
-SEO title (51 characters):
+SEO title (50 characters):
 Refurbished Chromebook Price in UAE | From AED 219
 
 Meta description (149 characters):
@@ -210,7 +210,7 @@ Suggestion: this category mostly holds 2-in-1 laptops, detachables and Chromeboo
 SEO title (55 characters):
 2-in-1 Touchscreen Laptops in UAE | Refurbished Tablets
 
-Meta description (150 characters):
+Meta description (156 characters):
 Renewed 2-in-1 and detachable touchscreen laptops from Dell, HP and Surface in the UAE. Tested, 6-month warranty, free delivery to all emirates in 1-2 days.
 
 Description:
@@ -228,10 +228,10 @@ Good for students who take handwritten notes, sales teams who present to clients
 ACER CATEGORY  (/product-category/acer/)
 ============================================================
 
-SEO title (46 characters):
+SEO title (45 characters):
 Refurbished Acer Laptops in UAE | Posh Laptop
 
-Meta description (141 characters):
+Meta description (130 characters):
 Renewed Acer Aspire laptops and Chromebooks in the UAE. Tested, 6-month warranty, free delivery to all seven emirates in 1-2 days.
 
 Description:
@@ -243,10 +243,10 @@ Acer laptops give you strong performance for the price. Our range includes the A
 ACCESSORIES CATEGORY  (/product-category/accessories/)
 ============================================================
 
-SEO title (52 characters):
+SEO title (50 characters):
 Laptop Chargers & Accessories in UAE | Posh Laptop
 
-Meta description (139 characters):
+Meta description (134 characters):
 Replacement chargers for Dell, HP and Surface laptops, plus wireless mice. Fast delivery across the UAE in 1-2 days, cash on delivery.
 
 Description:
