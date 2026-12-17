@@ -6,7 +6,7 @@
  * Description: Take credit card payments on your store. (Features : All In One - Popup, Redirect
  * Author: Waqas Zeeshan
  * Author URI: https://tap.company/
- * Version: 2.1.1-flyon.1
+ * Version: 2.1.1-flyon.2
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -184,6 +184,48 @@ function tap_restore_order_items_to_cart( $order ) {
 	}
 	$order->update_meta_data( '_tap_cart_restored', '1' );
 	$order->save();
+}
+
+/**
+ * Local patch: Tap wants the national number as digits only, with the country
+ * calling code sent separately. Shoppers type "+971 50 123 4567", "050 1234567",
+ * "00971501234567" etc. Strip formatting, a leading international prefix /
+ * calling code, and the national trunk 0.
+ *
+ * @param string $phone        Phone as entered.
+ * @param string $calling_code Country calling code without "+", e.g. "971".
+ * @return string
+ */
+function tap_normalize_phone( $phone, $calling_code ) {
+	$digits = preg_replace( '/\D+/', '', (string) $phone );
+	$cc     = preg_replace( '/\D+/', '', (string) $calling_code );
+	if ( 0 === strpos( $digits, '00' ) ) {
+		$digits = substr( $digits, 2 );
+	}
+	if ( '' !== $cc && 0 === strpos( $digits, $cc ) && strlen( $digits ) - strlen( $cc ) >= 7 ) {
+		$digits = substr( $digits, strlen( $cc ) );
+	}
+	return ltrim( $digits, '0' );
+}
+
+/**
+ * Local patch: turn a Tap API error response ({"errors":[{"code","description"}]})
+ * into a readable string, or '' if there is none.
+ *
+ * @param mixed $response Decoded Tap response.
+ * @return string
+ */
+function tap_describe_api_error( $response ) {
+	$parts = array();
+	$errors = ( is_object( $response ) && isset( $response->errors ) ) ? $response->errors : array();
+	foreach ( (array) $errors as $error ) {
+		$code = isset( $error->code ) ? $error->code : '';
+		$desc = isset( $error->description ) ? $error->description : '';
+		if ( '' !== $code || '' !== $desc ) {
+			$parts[] = trim( $desc . ( '' !== $code ? ' (code ' . $code . ')' : '' ) );
+		}
+	}
+	return sanitize_text_field( implode( '; ', $parts ) );
 }
 
 /**
@@ -1035,7 +1077,7 @@ function tap_init_gateway_class() {
  		echo '<input type="hidden" id="billing_first_name" value="' . $first_name . '" />';
  		echo '<input type="hidden" id="billing_last_name" value="' . $last_name . '" />';
  		echo '<input type="hidden" id="billing_email" value="' . $order->billing_email . '" />';
- 		echo '<input type="hidden" id="billing_phone" value="' . $order->billing_phone . '" />';
+ 		echo '<input type="hidden" id="billing_phone" value="' . esc_attr( tap_normalize_phone( $order->get_billing_phone(), $country_code ) ) . '" />'; // local patch
  		echo '<input type="hidden" id="customer_user_id" value="' . absint( $order->get_user_id() ) . '" />';
  		echo '<input type="hidden" id="merchant_id" value="'. $merchant_id .'"/>';
 
@@ -1593,7 +1635,7 @@ function tap_init_gateway_class() {
 				$trans_object["customer"]["last_name"]    = $last_name;
 				$trans_object["customer"]["email"]        = $billing_email;
 				$trans_object["customer"]["phone"]["country_code"]  = $country_code;
-				$trans_object["customer"]["phone"]["number"] = $biliing_fone;
+				$trans_object["customer"]["phone"]["number"] = tap_normalize_phone( $biliing_fone, $country_code ); // local patch
 				if ( '' !== $saved_customer_id ) {
 					$trans_object["customer"]["id"] = $saved_customer_id;
 				}
@@ -1624,8 +1666,14 @@ function tap_init_gateway_class() {
 				$redirct_Url = isset( $obj->transaction->url ) ? $obj->transaction->url : '';
 
 				if ( empty( $charge_id ) || empty( $redirct_Url ) ) {
-					tap_log( 'Redirect charge creation failed for order #' . $orderid );
-					wc_add_notice( __( 'Payment could not be initiated. Please try again.', 'woothemes' ), 'error' );
+					// Local patch: record and show Tap's own reason instead of discarding it.
+					$tap_error = tap_describe_api_error( $obj );
+					if ( '' === $tap_error ) {
+						$tap_error = empty( $obj ) ? 'No response from Tap (network error, see previous log line)' : 'Unexpected response from Tap';
+					}
+					tap_log( 'Redirect charge creation failed for order #' . $orderid . ': ' . $tap_error . ' | mode=' . ( $this->testmode ? 'test' : 'live' ) . ' currency=' . $currencyCode . ' amount=' . $order_amount );
+					$order->add_order_note( 'Tap could not start the payment: ' . $tap_error );
+					wc_add_notice( sprintf( __( 'Payment could not be initiated: %s. Please try again or contact us.', 'woothemes' ), esc_html( $tap_error ) ), 'error' );
 					return array( 'result' => 'fail' );
 				}
 
