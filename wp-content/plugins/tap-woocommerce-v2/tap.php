@@ -6,9 +6,33 @@
  * Description: Take credit card payments on your store. (Features : All In One - Popup, Redirect
  * Author: Waqas Zeeshan
  * Author URI: https://tap.company/
- * Version: 2.1.1
+ * Version: 2.1.1-flyon.1
+ * Requires at least: 6.2
+ * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
+ * WC requires at least: 7.6
  */
- 
+
+/*
+ * Local patches on top of upstream Tap-Payments/Tap-WooCommerce-V2 v2.1.1
+ * (see FLYON-PATCHES.md):
+ *  - Webhook no longer trusts the posted body: the charge/authorization is
+ *    re-fetched from the Tap API with the secret key before any order change.
+ *  - Webhook and thank-you page check that the Tap transaction belongs to the
+ *    order being updated (reference.order), so one payment cannot pay two orders.
+ *  - Declares HPOS (custom order tables) and checkout-block compatibility.
+ *  - Removes calls that fatal or misbehave on some hosts / under HPOS.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'before_woocommerce_init', function () {
+	if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+	}
+} );
+
  /* This action hook registers our PHP class as a WooCommerce payment gateway */
 require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
 require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
@@ -160,6 +184,24 @@ function tap_restore_order_items_to_cart( $order ) {
 	}
 	$order->update_meta_data( '_tap_cart_restored', '1' );
 	$order->save();
+}
+
+/**
+ * Local patch: true when a Tap charge/authorization response (object or array)
+ * was created for the given order (Tap's reference.order equals the order id).
+ *
+ * @param mixed    $response Tap API response.
+ * @param WC_Order $order    Order.
+ * @return bool
+ */
+function tap_response_references_order( $response, $order ) {
+	$ref = 0;
+	if ( is_object( $response ) && isset( $response->reference->order ) ) {
+		$ref = absint( $response->reference->order );
+	} elseif ( is_array( $response ) && isset( $response['reference']['order'] ) ) {
+		$ref = absint( $response['reference']['order'] );
+	}
+	return $ref > 0 && $order instanceof WC_Order && $ref === (int) $order->get_id();
 }
 
 /**
@@ -564,19 +606,43 @@ function tap_init_gateway_class() {
 		}
 
 		public function webhook($order_id) {
-			$data = json_decode(file_get_contents("php://input"), true);
-        	$headers = apache_request_headers();
-        	$header = getallheaders();
-        	$active_sk = '';	
+			$posted = json_decode( file_get_contents( 'php://input' ), true );
+        	$active_sk = '';
 			if($this->testmode == '1') {
 	 			$active_sk = $this->test_secret_key;
 			}else {
 	 			$active_sk = $this->live_secret_key;
 			}
-         	$orderid = $data['reference']['order'];
+
+			// SECURITY (local patch): the posted body is unauthenticated — anyone
+			// can POST to /wc-api/tap_webhook. Use it only for the transaction id,
+			// then load the real transaction from the Tap API with our secret key
+			// and act solely on that response.
+			$posted_id = ( is_array( $posted ) && isset( $posted['id'] ) ) ? sanitize_text_field( (string) $posted['id'] ) : '';
+			if ( ! preg_match( '/^(chg|auth)_[A-Za-z0-9]+$/', $posted_id ) ) {
+				tap_log( 'Webhook ignored: missing or malformed transaction id.', 'warning' );
+				status_header( 400 );
+				return;
+			}
+			$lookup_url = ( 0 === strpos( $posted_id, 'auth_' ) )
+				? 'https://api.tap.company/v2/authorize/'
+				: 'https://api.tap.company/v2/charges/';
+			$data = tap_api_request( $lookup_url . rawurlencode( $posted_id ), $active_sk, array( 'method' => 'GET', 'assoc' => true ) );
+			if ( ! is_array( $data ) || ! isset( $data['id'], $data['status'], $data['amount'], $data['currency'] ) || $data['id'] !== $posted_id ) {
+				tap_log( 'Webhook ignored: could not verify transaction ' . $posted_id . ' with the Tap API.', 'warning' );
+				status_header( 400 );
+				return;
+			}
+
+         	$orderid = isset( $data['reference']['order'] ) ? absint( $data['reference']['order'] ) : 0;
          	$status = $data['status'];
          	$charge_id = $data['id'];
-        	$order = wc_get_order($orderid);
+        	$order = $orderid ? wc_get_order( $orderid ) : false;
+
+        	if ( ! $order || $order->get_payment_method() !== $this->id ) {
+				tap_log( 'Webhook ignored: transaction ' . $charge_id . ' does not reference a Tap order on this store.', 'warning' );
+				return;
+			}
 
         	if($order->get_status() != 'pending'){
 				return;
@@ -608,7 +674,6 @@ function tap_init_gateway_class() {
 		         	$order->update_status('processing');
 		         	$order->add_order_note(sanitize_text_field('Payment successful..').("<br>").('ID').(':'). ($charge_id.("<br>").('Payment Type :') . ($data['source']['payment_method']).("<br>").('Payment Ref:'). ($data['reference']['payment'])));
 		         	$order->reduce_order_stock();
-		         	update_option('webhook_debug', $_GET);
 	         }
 	         else if ($status == 'AUTHORIZED'){
 	         	tap_maybe_save_customer_id( $order, $data, $this->save_card, $this->testmode );
@@ -782,6 +847,15 @@ function tap_init_gateway_class() {
 			: 'https://api.tap.company/v2/charges/';
 		$response = tap_api_request( $url . $tap_id, $active_sk, array( 'method' => 'GET' ) );
 
+		// SECURITY (local patch): tap_id comes from the URL. Make sure the Tap
+		// transaction was created for THIS order, so a payment made for one
+		// order cannot be replayed on another order with the same total.
+		$response_order_id = ( is_object( $response ) && isset( $response->reference->order ) ) ? absint( $response->reference->order ) : 0;
+		if ( ! empty( $response ) && $response_order_id !== (int) $order->get_id() ) {
+			tap_log( 'Thank-you callback ignored: transaction ' . $tap_id . ' references order #' . $response_order_id . ', not #' . $order->get_id() . '.', 'warning' );
+			$this->tap_redirect_failure( __( 'Transaction could not be verified for this order.', 'woothemes' ) );
+		}
+
 
 
  		// Gateway response message (e.g. decline reason) to show on failure.
@@ -817,7 +891,6 @@ function tap_init_gateway_class() {
 					tap_maybe_save_customer_id( $order, $response, $this->save_card, $this->testmode );
 					$order->update_status('processing');
 					$order->payment_complete($_GET['tap_id']);
-						update_post_meta( $order->id, '_transaction_id', $_GET['tap_id']);
 					$order->set_transaction_id( $_GET['tap_id'] );
 				$order->add_order_note(sanitize_text_field('Payment successful').("<br>").('ID').(':'). ($_GET['tap_id'].("<br>").('Payment Type :') . ($response->source->payment_method).("<br>").('Payment Ref:'). ($response->reference->payment)));
 					$order->payment_complete($_GET['tap_id']);
@@ -912,12 +985,12 @@ function tap_init_gateway_class() {
  		}
  		$merchant_id = $this->merchant_id;
  		$ref = '';
- 		if ($order->currency=="KWD"){
+ 		if ($order->get_currency()=="KWD"){
 			$Total_price = number_format((float)$order->total, 3, '.', '');
 		} else {
 			$Total_price = number_format((float)$order->total, 2, '.', '');
 		}
-        $Hash = 'x_publickey'. $active_pk.'x_amount'.$Total_price.'x_currency'.$order->currency.'x_transaction'.$ref.'x_post'.get_site_url()."/wc-api/tap_webhook";
+        $Hash = 'x_publickey'. $active_pk.'x_amount'.$Total_price.'x_currency'.$order->get_currency().'x_transaction'.$ref.'x_post'.get_site_url()."/wc-api/tap_webhook";
         $hashstring = hash_hmac('sha256', $Hash, $active_sk);
  		$country_code = $this->getStorePhoneCountryCode($order->get_billing_country());
 
@@ -946,7 +1019,7 @@ function tap_init_gateway_class() {
         echo '<input type="hidden" id="testmode" value="' . $this->testmode . '" />';
         echo '<input type="hidden" id="post_url" value="' . get_site_url()."/wc-api/tap_webhook" . '" />';
  		echo '<input type="hidden" id="tap_end_url" value="' . $this->get_return_url($order) . '" />';
- 		echo '<input type="hidden" id="order_id" value="' . $order->id . '" />';
+ 		echo '<input type="hidden" id="order_id" value="' . $order->get_id() . '" />';
  		echo '<input type="hidden" id="tap_ajax_url" value="' . admin_url('admin-ajax.php') . '" />';
  		echo '<input type="hidden" id="tap_ajax_nonce" value="' . wp_create_nonce('tap_save_charge_id') . '" />';
  		echo '<input type="hidden" id="hashstring" value="' . $hashstring . '" />';
@@ -958,7 +1031,7 @@ function tap_init_gateway_class() {
  		echo '<input type="hidden" id="tap_customer_id" value="' . esc_attr( $saved_customer_id ) . '" />';
  		echo '<input type="hidden" id="payment_mode" value="' . $this->payment_mode . '" />';
  		echo '<input type="hidden" id="amount" value="' . $order->total . '" />';
- 		echo '<input type="hidden" id="currency" value="' . $order->currency . '" />';
+ 		echo '<input type="hidden" id="currency" value="' . $order->get_currency() . '" />';
  		echo '<input type="hidden" id="billing_first_name" value="' . $first_name . '" />';
  		echo '<input type="hidden" id="billing_last_name" value="' . $last_name . '" />';
  		echo '<input type="hidden" id="billing_email" value="' . $order->billing_email . '" />';
@@ -972,7 +1045,7 @@ function tap_init_gateway_class() {
  		$shipping_carrier = [];// Initialize a new empty object
 		foreach ($shipping_methods as $shipping_item_id => $shipping_item) {
 			$shipping_carrier['amount'] = floatval($shipping_item->get_total());
-		    $shipping_carrier['currency']  = $order->currency;
+		    $shipping_carrier['currency']  = $order->get_currency();
 		    $shipping_carrier['description']  = $shipping_item->get_name();
 		    $shipping_carrier['provider'] = $shipping_item->get_name();
 		    $shipping_carrier['service'] = $shipping_item->get_name();
@@ -1005,7 +1078,7 @@ function tap_init_gateway_class() {
 			    'name' => $name,
 			    'description' => $description,
 			    'quantity' => $quantity,
-			    'currency' => $order->currency,
+			    'currency' => $order->get_currency(),
 			    'amount' => $price
 			];
  			echo '<input type="hidden" name="items_bulk[]" data-name="'.esc_attr($name).'" data-quantity="'.esc_attr($quantity).'" data-sale-price="'.esc_attr($price).'" data-item-product-id="'.esc_attr($product_id).'" data-product-total-amount="'.esc_attr($quantity*$price).'" class="items_bulk">';
@@ -1842,6 +1915,13 @@ function tap_ajax_save_charge_id() {
 		wp_send_json_error( 'invalid_order' );
 	}
 
+	// Local patch: only accept well-formed Tap ids, for unpaid Tap orders.
+	if ( ! preg_match( '/^(chg|auth)_[A-Za-z0-9]+$/', $charge_id )
+		|| 'tap' !== $order->get_payment_method()
+		|| ! $order->has_status( array( 'pending', 'failed' ) ) ) {
+		wp_send_json_error( 'invalid_request' );
+	}
+
 	if ( $order->get_meta( '_tap_charge_id' ) !== $charge_id ) {
 		$order->update_meta_data( '_tap_charge_id', $charge_id );
 		$order->set_transaction_id( $charge_id );
@@ -1913,7 +1993,8 @@ function tap_maybe_prevent_unpaid_cancel( $should_cancel, $order ) {
 			$tap_amount    = isset( $response->amount ) ? $response->amount : null;
 			$tap_currency  = isset( $response->currency ) ? $response->currency : '';
 			$amounts_match = ( (float) $order->get_total() == (float) $tap_amount )
-				&& ( strtoupper( (string) $order->get_currency() ) === strtoupper( (string) $tap_currency ) );
+				&& ( strtoupper( (string) $order->get_currency() ) === strtoupper( (string) $tap_currency ) )
+				&& tap_response_references_order( $response, $order ); // local patch
 			if ( $amounts_match && 'pending' === $order->get_status() ) {
 				$order->payment_complete( $charge_id );
 				$order->update_status(
@@ -2189,6 +2270,14 @@ function tap_recheck_charge_on_cancel( $order ) {
 	$tap_currency   = isset( $response->currency ) ? $response->currency : '';
 	$amounts_match  = ( (float) $order->get_total() == (float) $tap_amount )
 		&& ( strtoupper( (string) $order->get_currency() ) === strtoupper( (string) $tap_currency ) );
+
+	// SECURITY (local patch): the stored charge id can be set through the public
+	// tap_save_charge_id AJAX action. Never act on a transaction that was not
+	// created for this order.
+	if ( ! tap_response_references_order( $response, $order ) ) {
+		tap_log( 'Cancel recheck skipped: charge ' . $charge_id . ' does not reference order #' . $order->get_id() . '.', 'warning' );
+		return;
+	}
 
 	tap_log( 'Cancel recheck for order #' . $order->get_id() . ' charge=' . $charge_id . ' status=' . $status, 'info' );
 
