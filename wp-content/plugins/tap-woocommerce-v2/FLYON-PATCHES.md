@@ -1,7 +1,7 @@
 # Local patches to Tap WooCommerce V2
 
 Upstream: https://github.com/Tap-Payments/Tap-WooCommerce-V2 at `dad5ed1` (v2.1.1, 2026-08-24).
-Patched version: `2.1.1-flyon.3`. The unmodified upstream import is its own commit, so
+Patched version: `2.1.1-flyon.4`. The unmodified upstream import is its own commit, so
 `git diff` against it shows exactly what changed.
 
 ## Why
@@ -36,7 +36,11 @@ and leaves the order pending.
    and logged with the mode, currency and amount (`tap_describe_api_error()`).
 7. **Phone numbers sent to Tap are digits only.** `+971 50 123 4567`, `050 1234567` and
    `00971501234567` all become `501234567`, and the country code is sent separately
-   (`tap_normalize_phone()`). Applies in both redirect and popup modes.
+   (`tap_normalize_phone()`). Applies in both redirect and popup modes. The calling code is
+   only stripped when the number is written internationally (`+`/`00`) or is longer than a
+   national number (> 10 digits), and Italian numbers keep their leading 0, so Italian mobiles
+   starting 39x and landlines starting 0 survive. Checked against typical formats for all 14
+   checkout countries (AE, SA, QA, KW, OM, JO, EG, TR, GB, FR, DE, IE, IT, US).
 8. **Charge request JSON is no longer corrupted.** Upstream ran `stripslashes()` over the JSON
    body (to undo `\/` in URLs), which broke the request whenever a value contained `"` or `\`.
    Now encoded once with `JSON_UNESCAPED_SLASHES`.

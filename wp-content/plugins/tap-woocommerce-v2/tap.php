@@ -6,7 +6,7 @@
  * Description: Take credit card payments on your store. (Features : All In One - Popup, Redirect
  * Author: Waqas Zeeshan
  * Author URI: https://tap.company/
- * Version: 2.1.1-flyon.3
+ * Version: 2.1.1-flyon.4
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -197,15 +197,21 @@ function tap_restore_order_items_to_cart( $order ) {
  * @return string
  */
 function tap_normalize_phone( $phone, $calling_code ) {
-	$digits = preg_replace( '/\D+/', '', (string) $phone );
+	$raw    = trim( (string) $phone );
+	$digits = preg_replace( '/\D+/', '', $raw );
 	$cc     = preg_replace( '/\D+/', '', (string) $calling_code );
+	$intl   = ( 0 === strpos( $raw, '+' ) || 0 === strpos( $digits, '00' ) );
 	if ( 0 === strpos( $digits, '00' ) ) {
 		$digits = substr( $digits, 2 );
 	}
-	if ( '' !== $cc && 0 === strpos( $digits, $cc ) && strlen( $digits ) - strlen( $cc ) >= 7 ) {
+	// Drop the calling code when the number was written internationally, or when it is
+	// too long to be a national number (> 10 digits) and starts with the calling code.
+	// Without the length check, an Italian mobile like 391 123 4567 would lose its "39".
+	if ( '' !== $cc && 0 === strpos( $digits, $cc ) && ( $intl || strlen( $digits ) > 10 ) && strlen( $digits ) - strlen( $cc ) >= 7 ) {
 		$digits = substr( $digits, strlen( $cc ) );
 	}
-	return ltrim( $digits, '0' );
+	// Drop the national trunk 0, except in Italy, where the 0 is part of landline numbers.
+	return ( '39' === $cc ) ? $digits : ltrim( $digits, '0' );
 }
 
 /**
