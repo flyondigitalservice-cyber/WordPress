@@ -6,7 +6,7 @@
  * Description: Take credit card payments on your store. (Features : All In One - Popup, Redirect
  * Author: Waqas Zeeshan
  * Author URI: https://tap.company/
- * Version: 2.1.1-flyon.2
+ * Version: 2.1.1-flyon.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -217,7 +217,12 @@ function tap_normalize_phone( $phone, $calling_code ) {
  */
 function tap_describe_api_error( $response ) {
 	$parts = array();
-	$errors = ( is_object( $response ) && isset( $response->errors ) ) ? $response->errors : array();
+	$errors = array();
+	if ( is_object( $response ) && isset( $response->errors ) ) {
+		$errors = $response->errors;
+	} elseif ( is_object( $response ) && isset( $response->error ) && is_object( $response->error ) ) {
+		$errors = array( $response->error );
+	}
 	foreach ( (array) $errors as $error ) {
 		$code = isset( $error->code ) ? $error->code : '';
 		$desc = isset( $error->description ) ? $error->description : '';
@@ -282,6 +287,7 @@ function tap_log( $message, $level = 'error' ) {
  * @return mixed|null Decoded JSON response, or null on failure.
  */
 function tap_api_request( $url, $secret_key, $args = array() ) {
+	$GLOBALS['tap_last_api_failure'] = ''; // local patch: reason of the last failed call
 	$args = array_merge( array(
 		'method'  => 'GET',
 		'body'    => null,
@@ -327,11 +333,13 @@ function tap_api_request( $url, $secret_key, $args = array() ) {
 		$http_code = curl_getinfo( $curl, CURLINFO_HTTP_CODE );
 
 		if ( $errno ) {
+			$GLOBALS['tap_last_api_failure'] = 'could not connect to Tap: ' . $error . ' (cURL ' . $errno . ')';
 			throw new Exception( sprintf( 'cURL error (%d): %s', $errno, $error ) );
 		}
 
 		$decoded = json_decode( $response, (bool) $args['assoc'] );
 		if ( JSON_ERROR_NONE !== json_last_error() ) {
+			$GLOBALS['tap_last_api_failure'] = 'Tap returned HTTP ' . $http_code . ' with ' . ( '' === trim( (string) $response ) ? 'an empty body' : 'a non-JSON body' );
 			throw new Exception( 'Invalid JSON response: ' . json_last_error_msg() . ' | HTTP ' . $http_code . ' | Body: ' . substr( (string) $response, 0, 500 ) );
 		}
 
@@ -1644,8 +1652,9 @@ function tap_init_gateway_class() {
 				$trans_object["redirect"]["url"] = $return_url;
 
 
-				$frequest = json_encode($trans_object, JSON_UNESCAPED_UNICODE);
-				$frequest = stripslashes($frequest);
+				// Local patch: upstream ran stripslashes() over the JSON to undo "\/" in URLs,
+				// which also broke any value containing a quote or backslash.
+				$frequest = wp_json_encode( $trans_object, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 
 
 				
@@ -1669,7 +1678,11 @@ function tap_init_gateway_class() {
 					// Local patch: record and show Tap's own reason instead of discarding it.
 					$tap_error = tap_describe_api_error( $obj );
 					if ( '' === $tap_error ) {
-						$tap_error = empty( $obj ) ? 'No response from Tap (network error, see previous log line)' : 'Unexpected response from Tap';
+						if ( empty( $obj ) ) {
+							$tap_error = ! empty( $GLOBALS['tap_last_api_failure'] ) ? $GLOBALS['tap_last_api_failure'] : 'No response from Tap';
+						} else {
+							$tap_error = 'Unexpected response from Tap: ' . substr( wp_json_encode( $obj ), 0, 200 );
+						}
 					}
 					tap_log( 'Redirect charge creation failed for order #' . $orderid . ': ' . $tap_error . ' | mode=' . ( $this->testmode ? 'test' : 'live' ) . ' currency=' . $currencyCode . ' amount=' . $order_amount );
 					$order->add_order_note( 'Tap could not start the payment: ' . $tap_error );
