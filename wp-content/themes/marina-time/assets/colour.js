@@ -12,11 +12,14 @@
 
 	function each(name, fn) { root.querySelectorAll('[data-c="' + name + '"]').forEach(fn); }
 
+	var phone = window.matchMedia('(max-width: 760px)');
+	function src(img) { return phone.matches && img.small ? img.small : img.url; }
+
 	function loadImage(img) {
 		return new Promise(function (resolve) {
 			var i = new Image();
 			i.onload = i.onerror = resolve;
-			i.src = img.url;
+			i.src = src(img);
 		});
 	}
 
@@ -47,6 +50,8 @@
 			if (latest !== key) { return; }
 			each('stage', function (stage) {
 				var img = stage.querySelector('img');
+				var source = stage.querySelector('source');
+				if (source) { source.srcset = c.img.small || c.img.url; }
 				img.src = c.img.url;
 				img.width = c.img.w;
 				img.height = c.img.h;

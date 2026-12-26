@@ -13,18 +13,18 @@ if (!defined('ABSPATH')) {
  * ---------------------------------------------------------------------- */
 function mt_colours() {
 	return array(
-		'red'       => array('label' => __('Red', 'marina-time'), 'bg' => '#b3201c', 'ink' => '#ffffff', 'lead' => 1116),
-		'orange'    => array('label' => __('Orange', 'marina-time'), 'bg' => '#f0571a', 'ink' => '#111111', 'lead' => 1728),
-		'yellow'    => array('label' => __('Yellow', 'marina-time'), 'bg' => '#f2d300', 'ink' => '#111111', 'lead' => 1464),
-		'gold'      => array('label' => __('Gold', 'marina-time'), 'bg' => '#d3ae5c', 'ink' => '#111111', 'lead' => 1898),
-		'green'     => array('label' => __('Green', 'marina-time'), 'bg' => '#0f7a47', 'ink' => '#ffffff', 'lead' => 1252),
-		'turquoise' => array('label' => __('Turquoise', 'marina-time'), 'bg' => '#4fc9b8', 'ink' => '#111111', 'lead' => 1077),
-		'blue'      => array('label' => __('Blue', 'marina-time'), 'bg' => '#1b3f8f', 'ink' => '#ffffff', 'lead' => 1522),
-		'purple'    => array('label' => __('Purple', 'marina-time'), 'bg' => '#5a2aa0', 'ink' => '#ffffff', 'lead' => 1941),
-		'pink'      => array('label' => __('Pink', 'marina-time'), 'bg' => '#efb4b4', 'ink' => '#111111', 'lead' => 755),
-		'brown'     => array('label' => __('Brown', 'marina-time'), 'bg' => '#6b3a1e', 'ink' => '#ffffff', 'lead' => 1705),
-		'black'     => array('label' => __('Black', 'marina-time'), 'bg' => '#1b1d20', 'ink' => '#ffffff', 'lead' => 1508),
-		'white'     => array('label' => __('White', 'marina-time'), 'bg' => '#dfe5ea', 'ink' => '#111111', 'lead' => 1602),
+		'red'       => array('label' => __('Red', 'marina-time'), 'ar' => 'أحمر', 'bg' => '#b3201c', 'ink' => '#ffffff', 'lead' => 1116),
+		'orange'    => array('label' => __('Orange', 'marina-time'), 'ar' => 'برتقالي', 'bg' => '#f0571a', 'ink' => '#111111', 'lead' => 1728),
+		'yellow'    => array('label' => __('Yellow', 'marina-time'), 'ar' => 'أصفر', 'bg' => '#f2d300', 'ink' => '#111111', 'lead' => 1464),
+		'gold'      => array('label' => __('Gold', 'marina-time'), 'ar' => 'ذهبي', 'bg' => '#d3ae5c', 'ink' => '#111111', 'lead' => 1898),
+		'green'     => array('label' => __('Green', 'marina-time'), 'ar' => 'أخضر', 'bg' => '#0f7a47', 'ink' => '#ffffff', 'lead' => 1252),
+		'turquoise' => array('label' => __('Turquoise', 'marina-time'), 'ar' => 'فيروزي', 'bg' => '#4fc9b8', 'ink' => '#111111', 'lead' => 1077),
+		'blue'      => array('label' => __('Blue', 'marina-time'), 'ar' => 'أزرق', 'bg' => '#1b3f8f', 'ink' => '#ffffff', 'lead' => 1522),
+		'purple'    => array('label' => __('Purple', 'marina-time'), 'ar' => 'بنفسجي', 'bg' => '#5a2aa0', 'ink' => '#ffffff', 'lead' => 1941),
+		'pink'      => array('label' => __('Pink', 'marina-time'), 'ar' => 'وردي', 'bg' => '#efb4b4', 'ink' => '#111111', 'lead' => 755),
+		'brown'     => array('label' => __('Brown', 'marina-time'), 'ar' => 'بني', 'bg' => '#6b3a1e', 'ink' => '#ffffff', 'lead' => 1705),
+		'black'     => array('label' => __('Black', 'marina-time'), 'ar' => 'أسود', 'bg' => '#1b1d20', 'ink' => '#ffffff', 'lead' => 1508),
+		'white'     => array('label' => __('White', 'marina-time'), 'ar' => 'أبيض', 'bg' => '#dfe5ea', 'ink' => '#111111', 'lead' => 1602),
 	);
 }
 
@@ -48,10 +48,20 @@ function mt_current_dial() {
 	return isset(mt_colours()[$dial]) ? $dial : '';
 }
 
-/** "men" or "women" asked for in the address, or an empty string. */
+/** Edits by wearer and style, asked for with ?for=. */
+function mt_edits() {
+	return array(
+		'men'     => array('label' => __('Watches for him', 'marina-time'), 'ar' => 'ساعات رجالية', 'bg' => '#2456c9', 'ink' => '#ffffff', 'lead' => 1522),
+		'women'   => array('label' => __('Watches for her', 'marina-time'), 'ar' => 'ساعات نسائية', 'bg' => '#efb4b4', 'ink' => '#111111', 'lead' => 1873),
+		'retro'   => array('label' => __('Retro and digital', 'marina-time'), 'ar' => 'ريترو', 'bg' => '#f2d300', 'ink' => '#111111', 'lead' => 334),
+		'classic' => array('label' => __('Automatic and dress', 'marina-time'), 'ar' => 'كلاسيك', 'bg' => '#0d3b2e', 'ink' => '#ffffff', 'lead' => 1705),
+	);
+}
+
+/** Edit asked for in the address, or an empty string. */
 function mt_current_for() {
 	$for = isset($_GET['for']) ? sanitize_key(wp_unslash($_GET['for'])) : '';
-	return in_array($for, array('men', 'women'), true) ? $for : '';
+	return isset(mt_edits()[$for]) ? $for : '';
 }
 
 /* -------------------------------------------------------------------------
@@ -79,6 +89,10 @@ function mt_for_where($where, $q) {
 		$where .= " AND {$wpdb->posts}.post_title REGEXP 'women|ladies|lady'";
 	} elseif ('men' === $for) {
 		$where .= " AND {$wpdb->posts}.post_title REGEXP '(^|[^o])men|gent' AND {$wpdb->posts}.post_title NOT REGEXP 'women|ladies|lady'";
+	} elseif ('retro' === $for) {
+		$where .= " AND {$wpdb->posts}.post_title REGEXP 'casio' AND {$wpdb->posts}.post_title REGEXP 'digital|vintage|retro'";
+	} elseif ('classic' === $for) {
+		$where .= " AND {$wpdb->posts}.post_title REGEXP 'automatic|mechanical|presage|dress|classic'";
 	}
 	return $where;
 }
@@ -92,7 +106,7 @@ function mt_colour_title() {
 		return sprintf(__('%s dials', 'marina-time'), mt_colours()[$dial]['label']);
 	}
 	if (mt_current_for()) {
-		return 'men' === mt_current_for() ? __('Watches for him', 'marina-time') : __('Watches for her', 'marina-time');
+		return mt_edits()[mt_current_for()]['label'];
 	}
 	return '';
 }
@@ -213,20 +227,43 @@ function mt_cutout($product_id) {
 		}
 	}
 	if (file_exists($file)) {
-		$size = getimagesize($file);
-		return array('url' => $dir['baseurl'] . '/mt-cutouts/' . $name . '?v=' . filemtime($file), 'w' => $size[0], 'h' => $size[1], 'cut' => true);
+		$size  = getimagesize($file);
+		$stamp = '?v=' . filemtime($file);
+		$small = substr($name, 0, -5) . '-s.webp';
+		$path  = $dir['basedir'] . '/mt-cutouts/' . $small;
+		if ($size[1] > 760 && !file_exists($path) && function_exists('imagecreatefromwebp') && ($im = @imagecreatefromwebp($file))) {
+			// Lighter copy for phones.
+			imagealphablending($im, false);
+			imagesavealpha($im, true);
+			$to = imagescale($im, (int) round($size[0] * 680 / $size[1]), 680, IMG_BICUBIC);
+			if ($to) {
+				imagealphablending($to, false);
+				imagesavealpha($to, true);
+				imagewebp($to, $path, 82);
+				imagedestroy($to);
+			}
+			imagedestroy($im);
+		}
+		return array(
+			'url'   => $dir['baseurl'] . '/mt-cutouts/' . $name . $stamp,
+			'small' => $size[1] > 760 && file_exists($path) ? $dir['baseurl'] . '/mt-cutouts/' . $small . $stamp : '',
+			'w'     => $size[0],
+			'h'     => $size[1],
+			'cut'   => true,
+		);
 	}
 	$s = wp_get_attachment_image_src($img, 'large');
 	return $s ? array('url' => $s[0], 'w' => $s[1], 'h' => $s[2], 'cut' => false) : null;
 }
 
-/** Cut-out <img>. */
+/** Cut-out <img>. Phones get the lighter copy. */
 function mt_cutout_img($product_id, $class, $lazy = true) {
 	$c = mt_cutout($product_id);
 	if (!$c) {
 		return '';
 	}
-	return sprintf(
+	$source = empty($c['small']) ? '' : '<source media="(max-width: 760px)" srcset="' . esc_url($c['small']) . '">';
+	return ($source ? '<picture>' . $source : '') . sprintf(
 		'<img class="%s%s" src="%s" width="%d" height="%d" alt="" decoding="async" %s>',
 		esc_attr($class),
 		$c['cut'] ? '' : ' is-photo',
@@ -234,7 +271,7 @@ function mt_cutout_img($product_id, $class, $lazy = true) {
 		$c['w'],
 		$c['h'],
 		$lazy ? 'loading="lazy"' : 'fetchpriority="high"'
-	);
+	) . ($source ? '</picture>' : '');
 }
 
 /** Short product name: brand and range without the long catalogue wording. */
@@ -297,8 +334,9 @@ function mt_colour_dots($active = '') {
  * ---------------------------------------------------------------------- */
 function mt_colour_assets() {
 	wp_dequeue_style('mt-fonts-v7');
-	wp_enqueue_style('ct-font', 'https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap', array(), null);
+	wp_enqueue_style('ct-font', 'https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=Figtree:wght@400..800&display=swap', array(), null);
 	wp_enqueue_style('ct-colour', get_template_directory_uri() . '/assets/colour.css', array('mt-theme'), mt_asset_ver('colour.css'));
+	wp_enqueue_style('ct-pages', get_template_directory_uri() . '/assets/pages.css', array('ct-colour'), mt_asset_ver('pages.css'));
 	if (is_front_page()) {
 		wp_enqueue_script('ct-colour', get_template_directory_uri() . '/assets/colour.js', array(), mt_asset_ver('colour.js'), true);
 		wp_enqueue_script('wc-add-to-cart');
@@ -337,7 +375,7 @@ if (!empty($_GET['wpvibe_preview'])) {
 		return false !== strpos($url, 'marina-time/v1') ? add_query_arg('wpvibe_preview', rawurlencode(sanitize_text_field(wp_unslash($_GET['wpvibe_preview']))), $url) : $url;
 	});
 	add_action('wp_head', function () {
-		echo '<style>@media (min-width:761px){.ct-hero__in{height:clamp(460px,calc(100svh - 170px),720px)}}@media (max-width:760px){#wpvibe-preview-banner{left:auto!important;right:10px!important;bottom:72px!important;width:auto!important;padding:4px!important;border-radius:99px!important}#wpvibe-preview-banner .wpvibe-badge,#wpvibe-preview-banner .wpvibe-info,#wpvibe-preview-banner .wpvibe-btn-live{display:none!important}#wpvibe-preview-banner .wpvibe-btn{border-radius:99px!important;white-space:nowrap}}</style>';
+		echo '<style>@media (min-width:761px){.ct-hero__in{height:clamp(460px,calc(100svh - 170px),720px)}}@media (max-width:760px){#wpvibe-preview-banner{position:static!important;padding:4px 16px!important}#wpvibe-preview-banner .wpvibe-badge,#wpvibe-preview-banner .wpvibe-info,#wpvibe-preview-banner .wpvibe-btn-live{display:none!important}#wpvibe-preview-banner .wpvibe-btn{border-radius:99px!important;white-space:nowrap}}</style>';
 	}, 99);
 	add_action('wp_footer', function () {
 		echo "<script>(function(){var k=new URLSearchParams(location.search).get('wpvibe_preview');addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.getAttribute('href').charAt(0)==='#'){return;}var u=new URL(a.href);u.searchParams.set('wpvibe_preview',k);a.href=u.href;},true);document.querySelectorAll('form[method=get]').forEach(function(f){if(f.elements.wpvibe_preview){return;}var i=document.createElement('input');i.type='hidden';i.name='wpvibe_preview';i.value=k;f.appendChild(i);});})();</script>";

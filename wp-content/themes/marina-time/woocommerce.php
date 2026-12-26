@@ -6,7 +6,7 @@
 get_header();
 
 if (is_product()) : ?>
-<main id="main" class="mt-product-main">
+<main id="main" class="mt-product-main" style="<?php echo esc_attr(mt_product_style(get_queried_object_id())); ?>">
 	<div class="mt-wrap"><?php woocommerce_content(); ?></div>
 </main>
 <?php
@@ -23,34 +23,34 @@ if ($is_search) {
 } elseif (mt_colour_title()) {
 	$title = mt_colour_title();
 } elseif ($is_offers) {
-	$title = __('The Offer Edit', 'marina-time');
+	$title = __('Offers', 'marina-time');
 } elseif ($term) {
 	$title = $term->name;
 } else {
 	$title = __('All watches', 'marina-time');
 }
-$intro = $term && $term->description ? $term->description : __('Fine and everyday watches from the houses we admire — compare, filter and find yours.', 'marina-time');
-$image = $term ? mt_brand_image($term, 'full') : null;
+$stage  = mt_catalogue_stage($term);
 $brands = mt_brands();
 global $wp_query;
 $total = (int) $wp_query->found_posts;
 ?>
 <main id="main" class="mt-shop">
-	<header class="mt-shop-hero<?php echo $image && 'photo' === $image['type'] ? ' has-image' : ''; ?>">
-		<?php if ($image && 'photo' === $image['type']) : ?>
-			<img class="mt-shop-hero__bg" src="<?php echo esc_url($image['url']); ?>" alt="">
-		<?php endif; ?>
-		<div class="mt-wrap mt-shop-hero__inner">
-			<?php woocommerce_breadcrumb(); ?>
-			<h1 class="mt-display"><?php echo esc_html($title); ?></h1>
-			<p><?php echo esc_html(wp_strip_all_tags($intro)); ?></p>
+	<header class="ct-top" style="--c:<?php echo esc_attr($stage['bg']); ?>;--i:<?php echo esc_attr($stage['ink']); ?>">
+		<div class="mt-wrap ct-top__in">
+			<div class="ct-top__copy">
+				<?php woocommerce_breadcrumb(); ?>
+				<h1><?php echo esc_html($title); ?></h1>
+				<?php echo mt_ar($stage['ar']); // phpcs:ignore ?>
+				<?php if ($term && $term->description) : ?><p><?php echo esc_html(wp_strip_all_tags($term->description)); ?></p><?php endif; ?>
+			</div>
+			<?php if ($stage['lead']) : ?><div class="ct-top__stage" aria-hidden="true"><?php echo mt_cutout_img($stage['lead'], 'ct-top__img', false); // phpcs:ignore ?></div><?php endif; ?>
 		</div>
 	</header>
 
 	<?php if ($brands) : ?>
 	<nav class="mt-pills" aria-label="<?php esc_attr_e('Watch houses', 'marina-time'); ?>">
 		<div class="mt-wrap mt-pills__inner">
-			<a href="<?php echo esc_url(mt_shop()); ?>" class="<?php echo !$term && !$is_offers && !$is_search ? 'is-active' : ''; ?>"><?php esc_html_e('All houses', 'marina-time'); ?></a>
+			<a href="<?php echo esc_url(mt_shop()); ?>" class="<?php echo !$term && !$is_offers && !$is_search && !mt_colour_title() ? 'is-active' : ''; ?>"><?php esc_html_e('All brands', 'marina-time'); ?></a>
 			<?php foreach ($brands as $brand) : ?>
 				<a href="<?php echo esc_url(get_term_link($brand)); ?>" class="<?php echo $term && $term->term_id === $brand->term_id ? 'is-active' : ''; ?>"><?php echo esc_html($brand->name); ?></a>
 			<?php endforeach; ?>
@@ -70,7 +70,7 @@ $total = (int) $wp_query->found_posts;
 
 			<?php if ($brands) : ?>
 			<details open>
-				<summary><?php esc_html_e('House', 'marina-time'); ?></summary>
+				<summary><?php esc_html_e('Brand', 'marina-time'); ?></summary>
 				<ul>
 					<?php foreach ($brands as $brand) : ?>
 						<li><a class="mt-check<?php echo $term && $term->term_id === $brand->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url($term && $term->term_id === $brand->term_id ? mt_shop() : get_term_link($brand)); ?>"><?php echo esc_html($brand->name); ?><small><?php echo esc_html($brand->count); ?></small></a></li>
@@ -114,7 +114,7 @@ $total = (int) $wp_query->found_posts;
 			</details>
 
 			<div class="mt-filters__help">
-				<span class="mt-eyebrow mt-eyebrow--gold"><?php esc_html_e('Need advice?', 'marina-time'); ?></span>
+				<strong><?php esc_html_e('Need advice?', 'marina-time'); ?></strong>
 				<p><?php esc_html_e('Our team can help you compare sizes, movements and straps.', 'marina-time'); ?></p>
 				<a class="mt-link" href="<?php echo esc_url(home_url('/#boutique')); ?>"><?php esc_html_e('Contact the boutique', 'marina-time'); ?></a>
 			</div>
@@ -123,7 +123,7 @@ $total = (int) $wp_query->found_posts;
 		<section class="mt-shop__results" aria-label="<?php esc_attr_e('Watches', 'marina-time'); ?>">
 			<div class="mt-toolbar">
 				<button type="button" class="mt-btn mt-btn--ghost mt-filters__open" data-open-filters aria-controls="mt-filters"><?php esc_html_e('Filters', 'marina-time'); ?></button>
-				<span class="mt-toolbar__count"><?php echo esc_html(sprintf(_n('%d timepiece', '%d timepieces', $total, 'marina-time'), $total)); ?></span>
+				<span class="mt-toolbar__count"><?php echo esc_html(sprintf(_n('%d watch', '%d watches', $total, 'marina-time'), $total)); ?></span>
 				<?php woocommerce_catalog_ordering(); ?>
 			</div>
 
@@ -145,7 +145,7 @@ $total = (int) $wp_query->found_posts;
 				<?php woocommerce_pagination(); ?>
 			<?php else : ?>
 				<div class="mt-empty-state">
-					<h2 class="mt-display"><?php esc_html_e('Nothing matches — yet.', 'marina-time'); ?></h2>
+					<h2 class="mt-display"><?php esc_html_e('No watches match these filters', 'marina-time'); ?></h2>
 					<p><?php esc_html_e('Try removing a filter, or explore the full collection.', 'marina-time'); ?></p>
 					<a class="mt-btn" href="<?php echo esc_url(mt_shop()); ?>"><?php esc_html_e('View all watches', 'marina-time'); ?></a>
 				</div>

@@ -683,4 +683,19 @@
 		});
 		document.addEventListener('click', function (e) { if (!form.contains(e.target)) { close(); } });
 	});
+
+	/* The cart page updates itself without a reload: keep the bag counters in step. */
+	window.addEventListener('load', function () {
+		var data = window.wp && window.wp.data;
+		if (!data || !data.select('wc/store/cart')) { return; }
+		var shown = null;
+		data.subscribe(function () {
+			var store = data.select('wc/store/cart');
+			if (!store.hasFinishedResolution('getCartData')) { return; }
+			var n = store.getCartData().itemsCount;
+			if (n === shown) { return; }
+			shown = n;
+			document.querySelectorAll('.mt-bag-count').forEach(function (c) { c.textContent = n; });
+		});
+	});
 })();

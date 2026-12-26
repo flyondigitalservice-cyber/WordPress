@@ -2,12 +2,11 @@
 <main id="main" class="mt-404">
 	<div>
 		<p class="mt-404__num" aria-hidden="true">404</p>
-		<span class="mt-eyebrow mt-eyebrow--gold"><?php esc_html_e('Page not found', 'marina-time'); ?></span>
-		<h1 class="mt-display"><?php esc_html_e('This moment has passed.', 'marina-time'); ?></h1>
-		<p><?php esc_html_e('The page you are looking for has moved or no longer exists. Let us guide you back to the collection.', 'marina-time'); ?></p>
+		<h1 class="mt-display"><?php esc_html_e('This page is not here', 'marina-time'); ?></h1>
+		<p><?php esc_html_e('It may have moved or been removed. Every watch is still in the shop.', 'marina-time'); ?></p>
 		<div class="mt-404__cta">
-			<a class="mt-btn mt-btn--light" href="<?php echo esc_url(mt_shop()); ?>"><?php esc_html_e('Explore the collection', 'marina-time'); ?></a>
-			<a class="mt-link mt-link--light" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Return home', 'marina-time'); ?></a>
+			<a class="mt-btn" href="<?php echo esc_url(mt_shop()); ?>"><?php esc_html_e('View all watches', 'marina-time'); ?></a>
+			<a class="mt-link" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Return home', 'marina-time'); ?></a>
 		</div>
 	</div>
 </main>

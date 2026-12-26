@@ -317,7 +317,7 @@ function mt_single_title() {
 		echo '<span class="mt-ref">' . esc_html__('Ref.', 'marina-time') . ' ' . esc_html(preg_replace('/^DEMO-/', '', $product->get_sku())) . '</span>';
 	}
 	if ($t['demo']) {
-		echo '<span class="mt-sample-note">' . esc_html__('Sample listing — illustrative price and details', 'marina-time') . '</span>';
+		echo '<span class="mt-sample-note">' . esc_html__('Sample listing: illustrative price and details', 'marina-time') . '</span>';
 	}
 	echo '</div>';
 }
@@ -410,10 +410,10 @@ function mt_attr_filter_link($attr, $slug) {
 
 function mt_price_ranges() {
 	return array(
-		array(0, 500, __('Under AED 500', 'marina-time')),
-		array(500, 2000, __('AED 500 – 2,000', 'marina-time')),
-		array(2000, 10000, __('AED 2,000 – 10,000', 'marina-time')),
-		array(10000, 0, __('AED 10,000 and above', 'marina-time')),
+		array(0, 250, __('Under AED 250', 'marina-time')),
+		array(250, 1000, __('AED 250 to 1,000', 'marina-time')),
+		array(1000, 2500, __('AED 1,000 to 2,500', 'marina-time')),
+		array(2500, 0, __('AED 2,500 and above', 'marina-time')),
 	);
 }
 
@@ -486,3 +486,4 @@ require_once get_template_directory() . '/inc/boutique.php';
 require_once get_template_directory() . '/inc/mobile.php';
 require_once get_template_directory() . '/inc/retail.php';
 require_once get_template_directory() . '/inc/colour.php';
+require_once get_template_directory() . '/inc/pages.php';

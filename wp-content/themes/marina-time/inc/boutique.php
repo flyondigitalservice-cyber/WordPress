@@ -283,7 +283,7 @@ add_filter('woocommerce_add_to_cart_redirect', 'mt_buy_now_redirect', 99);
 function mt_single_enquire() {
 	global $product;
 	$t   = mt_product_title($product);
-	$msg = sprintf(__('Hello, I am interested in %1$s %2$s — %3$s', 'marina-time'), $t['brand'] ? $t['brand']->name : '', $t['title'], $product->get_permalink());
+	$msg = sprintf(__('Hello, I am interested in %1$s %2$s: %3$s', 'marina-time'), $t['brand'] ? $t['brand']->name : '', $t['title'], $product->get_permalink());
 	$wa  = mt_whatsapp_url($msg);
 	$email = mt_mod('email');
 	if (!$wa && !$email) {
@@ -368,8 +368,8 @@ function mt_single_share() {
 	global $product;
 	$url   = $product->get_permalink();
 	$title = wp_strip_all_tags($product->get_name());
-	echo '<div class="mt-share"><span>' . esc_html__('Share', 'marina-time') . '</span>';
-	echo '<a href="' . esc_url('https://wa.me/?text=' . rawurlencode($title . ' ' . $url)) . '" target="_blank" rel="noopener">WhatsApp</a>';
+	echo '<div class="mt-share">';
+	echo '<a href="' . esc_url('https://wa.me/?text=' . rawurlencode($title . ' ' . $url)) . '" target="_blank" rel="noopener" class="mt-share__wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>' . esc_html__('Share on WhatsApp', 'marina-time') . '</a>';
 	echo '<a href="' . esc_url('mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($url)) . '">' . esc_html__('Email', 'marina-time') . '</a>';
 	echo '<button type="button" data-copy-link="' . esc_attr($url) . '">' . esc_html__('Copy link', 'marina-time') . '</button>';
 	echo '</div>';
