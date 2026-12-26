@@ -2269,3 +2269,47 @@ body { background: #fff; color: var(--ink); font-family: var(--sans); font-size:
 .mt-retail .mt-promos__grid { grid-auto-flow: row; grid-auto-columns: auto; scroll-snap-type: none; }
 .mt-carousel .mt-rail ul.products:not(:has(li:nth-child(4))) { justify-content: center; }
 @media (max-width: 760px) { .mt-carousel .mt-rail ul.products:not(:has(li:nth-child(3))) { justify-content: start; } }
+
+
+/* ==========================================================================
+   Homepage: sharper images and easier phone use
+   ========================================================================== */
+/* Offers slide: the source photo is 900px square, so show it whole instead of stretching it */
+@media (min-width: 761px) {
+	.mt-slider .mt-slide--contain .mt-slide__media { background: linear-gradient(90deg, #1b1c20, #3b3d44 50%, #1b1c20); }
+	.mt-slider .mt-slide--contain .mt-slide__media img { object-fit: contain; -webkit-mask-image: linear-gradient(90deg, transparent 29%, #000 38%, #000 62%, transparent 71%); mask-image: linear-gradient(90deg, transparent 29%, #000 38%, #000 62%, transparent 71%); }
+}
+/* Digital tile: keep the watch and its callouts, crop the left edge */
+.mt-duo__tile:last-child img { object-position: 100% 50%; }
+/* Moments: six small tiles, so the 396px photos are never enlarged */
+.mt-retail .mt-look img { width: 100%; aspect-ratio: 4 / 5; }
+@media (min-width: 1000px) {
+	.mt-mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	.mt-retail .mt-look__cap { font-size: 12px; letter-spacing: .12em; }
+}
+/* Product stories: whole watch on white */
+.mt-story-viewer.is-product .mt-story-viewer__stage img { object-fit: contain; background: #fff; padding: 24px 24px 96px; }
+.mt-story-viewer.is-product .mt-story-viewer__text { color: #111; text-shadow: none; font-size: 22px; text-align: center; }
+/* Touch screens have no hover: skip downloading each card's second photo */
+@media (hover: none) {
+	.mt-home .mt-card__img--alt { display: none; }
+}
+/* Card titles: two clean lines (WooCommerce's h3 padding let half of a third line show) */
+.woocommerce ul.products li.product .mt-card__title { display: block; min-height: 0; padding: 4px 0; }
+.mt-card .mt-card__title a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3em; padding: 0; }
+@media (max-width: 760px) {
+	.woocommerce ul.products li.product .mt-card__title { font-size: 13px; }
+}
+/* Comfortable tap targets */
+@media (max-width: 760px) {
+	.mt-utility a { min-height: 44px; }
+	.mt-card .mt-wish { top: 2px; right: 2px; width: 44px; height: 44px; }
+	.mt-card .mt-cart-icon, .woocommerce ul.products li.product .mt-cart-icon { width: 44px; height: 44px; margin-right: -10px !important; }
+	.mt-slider .mt-slide__btn { min-height: 44px; padding: 14px 0 4px; }
+	.mt-slider .mt-slider__dots button { width: 24px; height: 44px; }
+	.mt-slider .mt-slider__pause { width: 44px; height: 44px; }
+	.mt-carousel__dots button { width: 24px; height: 32px; }
+	.mt-home .mt-tabs button { min-height: 44px; }
+	.mt-home .mt-shopnow { min-height: 44px; display: inline-flex; align-items: flex-end; }
+	.mt-home .mt-duo .mt-shopnow { min-height: 0; } /* the whole tile is the link */
+}

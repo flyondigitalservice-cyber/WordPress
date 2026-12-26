@@ -83,6 +83,19 @@ function mt_img($file) {
 	return get_template_directory_uri() . '/assets/' . $file;
 }
 
+/** Campaign image at a registered size; falls back to the full file. */
+function mt_img_size($file, $size) {
+	$url = mt_img($file);
+	$ids = get_transient('mt_cache_imgids');
+	$ids = is_array($ids) ? $ids : array();
+	if (!isset($ids[$url])) {
+		$ids[$url] = attachment_url_to_postid($url);
+		set_transient('mt_cache_imgids', $ids, DAY_IN_SECONDS);
+	}
+	$sized = $ids[$url] ? wp_get_attachment_image_url($ids[$url], $size) : '';
+	return $sized ? $sized : $url;
+}
+
 function mt_shop() {
 	return function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/?s=&post_type=product');
 }

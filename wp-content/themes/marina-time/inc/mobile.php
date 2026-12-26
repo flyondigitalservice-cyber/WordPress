@@ -17,7 +17,7 @@ function mt_slides_config() {
 		3 => array('key' => 'ae1200', 'link' => 'sku:DEMO-ae-1200whd-1av', 'eyebrow' => 'Casio World Time', 'title' => 'AE-1200WHD — the world on your wrist', 'button' => 'View the watch', 'alt' => 'Casio AE-1200WHD world time digital watch'),
 		4 => array('key' => 'seiko', 'link' => 'brand:seiko', 'eyebrow' => 'Seiko', 'title' => 'Mechanical character', 'button' => 'Shop Seiko', 'alt' => 'Seiko automatic watch against a sunset sky'),
 		5 => array('key' => 'timeless', 'link' => 'brand:casio', 'eyebrow' => 'Casio', 'title' => 'Timeless love, made for two', 'button' => 'Explore Casio', 'alt' => 'Two matching Casio watches with blue dials and wedding rings'),
-		6 => array('key' => 'offers', 'link' => 'offers', 'eyebrow' => 'The Offer Edit', 'title' => 'Selected pieces, special prices', 'button' => 'Shop offers', 'alt' => 'Seiko 5 Sports automatic watch with a blue dial'),
+		6 => array('key' => 'offers', 'link' => 'offers', 'eyebrow' => 'The Offer Edit', 'title' => 'Selected pieces, special prices', 'button' => 'Shop offers', 'alt' => 'Seiko 5 Sports automatic watch with a blue dial', 'desktop' => 'srpe53-side.jpg', 'contain' => true),
 	);
 }
 
@@ -91,13 +91,14 @@ function mt_slides_v6() {
 			$title = sprintf(__('Up to %d%% off selected pieces', 'marina-time'), $max);
 		}
 		$out[] = array(
-			'desktop' => get_theme_mod("mt_s{$i}_desktop") ? get_theme_mod("mt_s{$i}_desktop") : mt_img('campaign/' . $c['key'] . '-d.jpg'),
+			'desktop' => get_theme_mod("mt_s{$i}_desktop") ? get_theme_mod("mt_s{$i}_desktop") : mt_img(isset($c['desktop']) ? $c['desktop'] : 'campaign/' . $c['key'] . '-d.jpg'),
 			'mobile'  => get_theme_mod("mt_s{$i}_mobile") ? get_theme_mod("mt_s{$i}_mobile") : mt_img('campaign/' . $c['key'] . '-m.jpg'),
 			'eyebrow' => get_theme_mod("mt_s{$i}_eyebrow", $c['eyebrow']),
 			'title'   => $title,
 			'button'  => get_theme_mod("mt_s{$i}_button", $c['button']),
 			'url'     => get_theme_mod("mt_s{$i}_url") ? get_theme_mod("mt_s{$i}_url") : mt_resolve_link($c['link']),
 			'alt'     => $c['alt'],
+			'contain' => !empty($c['contain']) && !get_theme_mod("mt_s{$i}_desktop"),
 		);
 	}
 	return $out;
@@ -126,18 +127,46 @@ add_action('customize_register', 'mt_customize_v6', 30);
 /* -------------------------------------------------------------------------
  * Stories & lookbook
  * ---------------------------------------------------------------------- */
+/** Story frames built from live products, so full-screen stories always use large product photos. */
+function mt_story_frame_data() {
+	$sets = array(
+		'new'      => array('count' => 3),
+		'digital'  => array('count' => 3, 'type' => 'digital'),
+		'elegance' => array('count' => 1, 'type' => 'analogue'),
+		'travel'   => array('count' => 2, 'type' => 'digital', 'offset' => 3),
+	);
+	$out = array();
+	foreach ($sets as $key => $set) {
+		$out[$key] = array();
+		$args      = array('post_type' => 'product', 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => $set['count'], 'offset' => isset($set['offset']) ? $set['offset'] : 0, 'no_found_rows' => true, 'meta_key' => '_thumbnail_id');
+		if (isset($set['type'])) {
+			$args['tax_query'] = array(array('taxonomy' => 'pa_display-type', 'field' => 'slug', 'terms' => $set['type']));
+		}
+		foreach (get_posts($args) as $id) {
+			$p   = function_exists('wc_get_product') ? wc_get_product($id) : null;
+			$img = $p ? wp_get_attachment_image_url($p->get_image_id(), 'large') : '';
+			if ($img) {
+				$t           = mt_product_title($p);
+				$out[$key][] = array($img, trim(($t['brand'] ? $t['brand']->name . ' ' : '') . $t['title']), $p->get_permalink());
+			}
+		}
+	}
+	return $out;
+}
+
+/**
+ * Each story: 'thumb' is the small circle, 'frames' are shown full screen.
+ * The life/ photos are only 396px wide, so they are used for circles, never for frames.
+ */
 function mt_stories() {
 	$shop   = mt_shop();
+	$live   = mt_cached('stories', 'mt_story_frame_data');
 	$s      = array();
-	$s[]    = array('id' => 'new', 'label' => __('New in', 'marina-time'), 'cta' => __('Shop new arrivals', 'marina-time'), 'url' => add_query_arg('orderby', 'date', $shop), 'frames' => array(
-		array('life/digital-5.jpg', __('Fresh arrivals, every week.', 'marina-time')),
-		array('life/digital-6.jpg', __('Made to keep up with you.', 'marina-time')),
-		array('life/pair-3.jpg', __('Polished classics, just landed.', 'marina-time')),
-	));
+	$s[]    = array('id' => 'new', 'thumb' => 'life/digital-5.jpg', 'label' => __('New in', 'marina-time'), 'cta' => __('Shop new arrivals', 'marina-time'), 'url' => add_query_arg('orderby', 'date', $shop), 'frames' => $live['new']);
 	foreach (mt_brands() as $b) {
 		$frames = array();
 		if ('casio' === $b->slug) {
-			$frames = array(array('campaign/moments-m.jpg', ''), array('campaign/ae1200-m.jpg', ''), array('life/elegance-4.jpg', __('Everyday icons, endlessly reinvented.', 'marina-time')));
+			$frames = array(array('campaign/moments-m.jpg', ''), array('campaign/ae1200-m.jpg', ''), array('campaign/timeless-m.jpg', ''));
 		} elseif ('citizen' === $b->slug) {
 			$frames = array(array('campaign/citizen-m.jpg', __('Quiet precision.', 'marina-time')), array('citizen-detail.jpg', __('Dials you can lose yourself in.', 'marina-time')), array('citizen.jpg', __('Sculpted in steel.', 'marina-time')));
 		} elseif ('seiko' === $b->slug) {
@@ -148,36 +177,39 @@ function mt_stories() {
 		}
 		$s[] = array('id' => $b->slug, 'label' => $b->name, 'cta' => sprintf(__('Shop %s', 'marina-time'), $b->name), 'url' => get_term_link($b), 'frames' => $frames);
 	}
-	$s[] = array('id' => 'digital', 'label' => __('Digital', 'marina-time'), 'cta' => __('Shop digital', 'marina-time'), 'url' => add_query_arg('filter_display-type', 'digital', $shop), 'frames' => array(
-		array('life/digital-1.jpg', __('After dark.', 'marina-time')),
-		array('life/digital-2.jpg', __('Resin, light, essential.', 'marina-time')),
-		array('life/digital-4.jpg', __('One for every mood.', 'marina-time')),
+	$s[] = array('id' => 'digital', 'thumb' => 'life/digital-1.jpg', 'label' => __('Digital', 'marina-time'), 'cta' => __('Shop digital', 'marina-time'), 'url' => add_query_arg('filter_display-type', 'digital', $shop), 'frames' => $live['digital']);
+	$s[] = array('id' => 'elegance', 'thumb' => 'life/elegance-1.jpg', 'label' => __('Elegance', 'marina-time'), 'cta' => __('Shop analogue', 'marina-time'), 'url' => add_query_arg('filter_display-type', 'analogue', $shop), 'frames' => array_merge(array(
+		array('campaign/admirably-m.jpg', ''),
+		array('campaign/crafted-m.jpg', ''),
+	), $live['elegance']));
+	$s[] = array('id' => 'gifts', 'thumb' => 'life/pair-1.jpg', 'label' => __('For two', 'marina-time'), 'cta' => __('Find a gift', 'marina-time'), 'url' => home_url('/#finder'), 'frames' => array(
+		array('campaign/timeless-m.jpg', ''),
+		array('campaign/admirably-m.jpg', ''),
 	));
-	$s[] = array('id' => 'elegance', 'label' => __('Elegance', 'marina-time'), 'cta' => __('Shop analogue', 'marina-time'), 'url' => add_query_arg('filter_display-type', 'analogue', $shop), 'frames' => array(
-		array('life/elegance-1.jpg', __('Fresh as spring.', 'marina-time')),
-		array('life/elegance-3.jpg', __('Soft tones, sharp lines.', 'marina-time')),
-		array('life/elegance-5.jpg', __('Your move.', 'marina-time')),
-	));
-	$s[] = array('id' => 'gifts', 'label' => __('For two', 'marina-time'), 'cta' => __('Find a gift', 'marina-time'), 'url' => home_url('/#finder'), 'frames' => array(
-		array('life/pair-1.jpg', __('Matching moments.', 'marina-time')),
-		array('life/pair-2.jpg', __('Green or blue? Why not both.', 'marina-time')),
-		array('life/pair-4.jpg', __('A gift that keeps time.', 'marina-time')),
-	));
-	$s[] = array('id' => 'travel', 'label' => __('Travel', 'marina-time'), 'cta' => __('Shop digital', 'marina-time'), 'url' => add_query_arg('filter_display-type', 'digital', $shop), 'frames' => array(
-		array('life/travel-3.jpg', __('Passport, ticket, watch.', 'marina-time')),
-		array('life/travel-2.jpg', __('Packed for the long way round.', 'marina-time')),
-		array('life/travel-1.jpg', __('Notes from the road.', 'marina-time')),
-	));
+	$s[] = array('id' => 'travel', 'thumb' => 'life/travel-3.jpg', 'label' => __('Travel', 'marina-time'), 'cta' => __('Shop digital', 'marina-time'), 'url' => add_query_arg('filter_display-type', 'digital', $shop), 'frames' => array_merge(array(
+		array('campaign/ae1200-m.jpg', ''),
+	), $live['travel']));
 	if (function_exists('wc_get_product_ids_on_sale') && wc_get_product_ids_on_sale()) {
 		$s[] = array('id' => 'offers', 'label' => __('Offers', 'marina-time'), 'cta' => __('Shop offers', 'marina-time'), 'url' => mt_offer_url(), 'frames' => array(
 			array('campaign/offers-m.jpg', function_exists('mt_max_discount') && mt_max_discount() ? sprintf(__('Up to %d%% off selected pieces.', 'marina-time'), mt_max_discount()) : __('Special prices on selected pieces.', 'marina-time')),
 		));
 	}
+	$s = array_values(array_filter($s, function ($story) {
+		return !empty($story['frames']);
+	}));
 	foreach ($s as &$story) {
+		$first          = isset($story['thumb']) ? $story['thumb'] : $story['frames'][0][0];
+		$story['thumb'] = 0 === strpos($first, 'http') ? $first : mt_img_size($first, 'medium');
 		foreach ($story['frames'] as &$f) {
-			$f = array('img' => 0 === strpos($f[0], 'http') ? $f[0] : mt_img($f[0]), 'text' => $f[1]);
+			$frame = array('img' => 0 === strpos($f[0], 'http') ? $f[0] : mt_img($f[0]), 'text' => $f[1]);
+			if (isset($f[2])) {
+				$frame['url'] = $f[2];
+			}
+			$f = $frame;
 		}
+		unset($f);
 	}
+	unset($story);
 	return $s;
 }
 
@@ -216,7 +248,7 @@ function mt_finder_data() {
 		return array();
 	}
 	$data = array();
-	foreach (wc_get_products(array('limit' => 300, 'status' => 'publish', 'visibility' => 'catalog')) as $p) {
+	foreach (wc_get_products(array('limit' => -1, 'status' => 'publish', 'visibility' => 'catalog')) as $p) {
 		$d          = mt_product_card_data($p);
 		$d['type']  = strtolower((string) $p->get_attribute('pa_display-type'));
 		$d['strap'] = strtolower((string) $p->get_attribute('pa_strap'));
@@ -226,6 +258,20 @@ function mt_finder_data() {
 	}
 	return $data;
 }
+
+/** The finder list is about 100 KB, so the page fetches it only when the finder is near. */
+function mt_finder_route() {
+	register_rest_route('marina-time/v1', '/finder', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			$response = rest_ensure_response(mt_cached('finder_all', 'mt_finder_data'));
+			$response->header('Cache-Control', 'public, max-age=600');
+			return $response;
+		},
+	));
+}
+add_action('rest_api_init', 'mt_finder_route');
 
 /* Heart button + data used by every product card */
 function mt_wish_button($product, $extra_class = '') {

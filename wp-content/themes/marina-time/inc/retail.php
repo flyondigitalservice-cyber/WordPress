@@ -171,6 +171,20 @@ function mt_ticker_messages() {
 	return $msgs;
 }
 
+/* Homepage cards never show wider than about 300px: 600px files cover 2x screens. */
+function mt_home_srcset_width($max) {
+	return is_front_page() ? 800 : $max;
+}
+add_filter('max_srcset_image_width', 'mt_home_srcset_width');
+
+/* The theme prints no emoji, so skip WordPress's emoji script and styles. */
+function mt_no_emoji() {
+	remove_action('wp_head', 'print_emoji_detection_script', 7);
+	remove_action('wp_print_styles', 'print_emoji_styles');
+	remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
+}
+add_action('init', 'mt_no_emoji');
+
 /** Live-search endpoint data source = WooCommerce Store API (no extra code needed). */
 function mt_search_config() {
 	echo '<script>window.MT_SEARCH=' . wp_json_encode(array('api' => esc_url_raw(rest_url('wc/store/v1/products')), 'shop' => mt_shop())) . ';</script>' . "\n";
@@ -190,7 +204,7 @@ function mt_cached($key, $callback, $ttl = HOUR_IN_SECONDS) {
 	return $val;
 }
 function mt_flush_cache() {
-	foreach (array('tiers', 'collections', 'finder', 'maxdisc') as $k) {
+	foreach (array('tiers', 'collections', 'finder_all', 'maxdisc', 'stories') as $k) {
 		delete_transient('mt_cache_' . $k);
 	}
 }

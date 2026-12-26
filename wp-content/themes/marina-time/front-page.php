@@ -37,13 +37,13 @@ function mt_shopnow($url, $label = '') {
 			<ul class="mt-stories__list">
 				<?php foreach ($stories as $i => $st) : ?>
 					<li><button type="button" class="mt-story-dot" data-story-open="<?php echo esc_attr($i); ?>" data-story-id="<?php echo esc_attr($st['id']); ?>">
-						<span class="mt-story-dot__ring"><img src="<?php echo esc_url($st['frames'][0]['img']); ?>" alt="" loading="lazy"></span>
+						<span class="mt-story-dot__ring"><img src="<?php echo esc_url($st['thumb']); ?>" alt="" width="72" height="72" decoding="async"></span>
 						<span class="mt-story-dot__label"><?php echo esc_html($st['label']); ?></span>
 					</button></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<script type="application/json" id="mt-stories-data"><?php echo wp_json_encode($stories); ?></script>
+		<script type="application/json" id="mt-stories-data"><?php echo wp_json_encode(array_map(function ($st) { unset($st['thumb']); return $st; }, $stories)); ?></script>
 	</section>
 	<?php endif; ?>
 
@@ -116,7 +116,7 @@ function mt_shopnow($url, $label = '') {
 
 	<section class="mt-rsec">
 		<div class="mt-wrap mt-duo">
-			<?php foreach (array(array(__('Analogue', 'marina-time'), 'life/elegance-4.jpg', add_query_arg('filter_display-type', 'analogue', $shop)), array(__('Digital', 'marina-time'), 'life/digital-4.jpg', add_query_arg('filter_display-type', 'digital', $shop))) as $d) : ?>
+			<?php foreach (array(array(__('Analogue', 'marina-time'), 'citizen.jpg', add_query_arg('filter_display-type', 'analogue', $shop)), array(__('Digital', 'marina-time'), 'campaign/ae1200-d.jpg', add_query_arg('filter_display-type', 'digital', $shop))) as $d) : ?>
 				<a class="mt-duo__tile reveal" href="<?php echo esc_url($d[2]); ?>">
 					<img src="<?php echo esc_url(mt_img($d[1])); ?>" alt="" loading="lazy">
 					<span class="mt-duo__box"><strong><?php echo esc_html($d[0]); ?></strong><span class="mt-shopnow"><?php esc_html_e('Shop now', 'marina-time'); ?></span></span>
@@ -210,7 +210,7 @@ function mt_shopnow($url, $label = '') {
 				</div>
 			</div>
 		</div>
-		<script type="application/json" id="mt-finder-data"><?php echo wp_json_encode(array('shop' => $shop, 'items' => mt_cached('finder', 'mt_finder_data'))); ?></script>
+		<script type="application/json" id="mt-finder-data"><?php echo wp_json_encode(array('shop' => $shop, 'api' => esc_url_raw(rest_url('marina-time/v1/finder')))); ?></script>
 	</section>
 	<?php endif; ?>
 
@@ -236,7 +236,7 @@ function mt_shopnow($url, $label = '') {
 				<p><?php esc_html_e('We bring together watchmakers we believe in — icons of everyday design alongside considered mechanical pieces — so you can compare, try and choose with confidence.', 'marina-time'); ?></p>
 				<?php echo mt_shopnow($shop, __('Explore the collection', 'marina-time')); // phpcs:ignore ?>
 			</div>
-			<a class="mt-chapter__img2 reveal" href="<?php echo esc_url(mt_offer_url()); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url(mt_img('campaign/offers-d.jpg')); ?>" alt="" loading="lazy"></a>
+			<a class="mt-chapter__img2 reveal" href="<?php echo esc_url(mt_offer_url()); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url(mt_img('srpe53-side.jpg')); ?>" alt="" loading="lazy"></a>
 		</div>
 	</section>
 

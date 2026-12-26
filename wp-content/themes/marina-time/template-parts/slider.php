@@ -13,7 +13,7 @@ $autoplay = (bool) get_theme_mod('mt_slider_autoplay', true);
 	<div class="mt-slider__frame">
 		<div class="mt-slider__track" data-slider-track>
 			<?php foreach ($slides as $i => $s) : ?>
-				<article class="mt-slide<?php echo 0 === $i ? ' is-active' : ''; ?>" data-slide aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'marina-time'), $i + 1, $count)); ?>">
+				<article class="mt-slide<?php echo 0 === $i ? ' is-active' : ''; ?><?php echo $s['contain'] ? ' mt-slide--contain' : ''; ?>" data-slide aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'marina-time'), $i + 1, $count)); ?>">
 					<a class="mt-slide__media" href="<?php echo esc_url($s['url']); ?>" tabindex="<?php echo 0 === $i ? '0' : '-1'; ?>">
 						<picture>
 							<source media="(max-width: 760px)" srcset="<?php echo esc_url($s['mobile']); ?>">

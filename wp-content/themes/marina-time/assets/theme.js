@@ -397,8 +397,9 @@
 			});
 			viewer.style.setProperty('--story-ms', ms + 'ms');
 			img.src = fr.img; text.textContent = fr.text || '';
+			viewer.classList.toggle('is-product', !!fr.url);
 			label.textContent = st.label;
-			cta.textContent = st.cta; cta.href = st.url;
+			cta.textContent = fr.url ? 'View this watch' : st.cta; cta.href = fr.url || st.url;
 			markSeen(st.id);
 			clearTimeout(timer);
 			if (!reduce && !paused) { timer = setTimeout(nextFrame, ms); }
@@ -449,7 +450,23 @@
 	var fdata = document.getElementById('mt-finder-data');
 	if (finder && fdata) {
 		var cfg = {}; try { cfg = JSON.parse(fdata.textContent) || {}; } catch (e) {}
-		var items = cfg.items || [];
+		var items = [], request = null;
+		/* The product list is large, so fetch it only when the finder is close or used */
+		var load = function () {
+			if (!request) {
+				request = fetch(cfg.api, { credentials: 'same-origin' })
+					.then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+					.then(function (list) { items = list; })
+					.catch(function (e) { request = null; throw e; });
+			}
+			return request;
+		};
+		if ('IntersectionObserver' in window) {
+			var near = new IntersectionObserver(function (en) {
+				if (en[0].isIntersecting) { near.disconnect(); load().catch(function () {}); }
+			}, { rootMargin: '300px 0px' });
+			near.observe(finder);
+		}
 		var qs = Array.prototype.slice.call(finder.querySelectorAll('[data-q]'));
 		var steps = finder.querySelectorAll('.mt-finder__steps li');
 		var result = finder.querySelector('[data-finder-result]');
@@ -461,7 +478,14 @@
 			steps.forEach(function (li, i) { li.classList.toggle('is-on', i === n || (n >= qs.length && i === qs.length - 1)); li.classList.toggle('is-done', i < n); });
 			result.hidden = n < qs.length;
 			back.hidden = n === 0;
-			if (n >= qs.length) { results(); }
+			if (n >= qs.length) {
+				var count = finder.querySelector('[data-finder-count]');
+				count.textContent = 'Finding your matches…';
+				finder.querySelector('[data-finder-list]').innerHTML = '';
+				link(false);
+				load().then(function () { if (step >= qs.length) { results(); } })
+					.catch(function () { count.textContent = 'See every watch that fits your answers.'; });
+			}
 		}
 		function match(it) {
 			if (answers.type && it.type.indexOf(answers.type) === -1) { return false; }
@@ -483,6 +507,9 @@
 				a.appendChild(el('span', 'b', it.brand)); a.appendChild(el('span', 't', it.title)); a.appendChild(el('span', 'p', it.price));
 				li.appendChild(a); list.appendChild(li);
 			});
+			link(relaxed);
+		}
+		function link(relaxed) {
 			var u = new URL(cfg.shop, location.href);
 			if (answers.type) { u.searchParams.set('filter_display-type', answers.type); }
 			if (answers.strap && !relaxed) { u.searchParams.set('filter_strap', answers.strap); }
