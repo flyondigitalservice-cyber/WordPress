@@ -9,13 +9,9 @@
 <?php wp_body_open(); ?>
 <a class="mt-skip" href="#main"><?php esc_html_e('Skip to content', 'marina-time'); ?></a>
 
-<div class="mt-utility">
-	<div class="mt-wrap mt-utility__in">
-		<div class="mt-utility__left">
-			<a href="<?php echo esc_url(home_url('/#boutique')); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><?php esc_html_e('Boutique', 'marina-time'); ?></a>
-			<a href="<?php echo esc_url(mt_mod('email') ? 'mailto:' . mt_mod('email') : home_url('/#help')); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5a1 1 0 0 1-1-1v-5ZM20 13h-3v6h2a1 1 0 0 0 1-1v-5Z"/></svg><?php esc_html_e('Support', 'marina-time'); ?></a>
-		</div>
-		<div class="mt-utility__right"><span><?php esc_html_e('United Arab Emirates', 'marina-time'); ?></span><span>AED</span></div>
+<div class="ct-news" aria-label="<?php esc_attr_e('Store news', 'marina-time'); ?>">
+	<div class="mt-wrap">
+		<?php foreach (array_slice(mt_ticker_messages(), 0, 3) as $m) : ?><a href="<?php echo esc_url($m[1]); ?>"><?php echo esc_html($m[0]); ?></a><?php endforeach; ?>
 	</div>
 </div>
 
@@ -36,7 +32,7 @@
 
 		<form class="mt-hsearch" action="<?php echo esc_url(home_url('/')); ?>" method="get" role="search" data-live-search>
 			<label for="mt-hsearch-input" class="screen-reader-text"><?php esc_html_e('Search for watches or brands', 'marina-time'); ?></label>
-			<input id="mt-hsearch-input" type="search" name="s" placeholder="<?php esc_attr_e('Search for watches or brands …', 'marina-time'); ?>" autocomplete="off" aria-autocomplete="list" aria-controls="mt-hsearch-results">
+			<input id="mt-hsearch-input" type="search" name="s" placeholder="<?php esc_attr_e('Search watches', 'marina-time'); ?>" autocomplete="off" aria-autocomplete="list" aria-controls="mt-hsearch-results">
 			<input type="hidden" name="post_type" value="product">
 			<button type="submit" aria-label="<?php esc_attr_e('Search', 'marina-time'); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
 			<div class="mt-hsearch__results" id="mt-hsearch-results" role="listbox" hidden></div>
@@ -54,16 +50,6 @@
 			<a class="mt-icon" href="<?php echo esc_url(mt_account_url()); ?>" aria-label="<?php esc_attr_e('My account', 'marina-time'); ?>">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
 			</a>
-		</div>
-	</div>
-
-	<div class="mt-wrap">
-		<div class="mt-ticker" aria-label="<?php esc_attr_e('Store news', 'marina-time'); ?>">
-			<div class="mt-ticker__track">
-				<?php $msgs = mt_ticker_messages(); for ($r = 0; $r < 2; $r++) : foreach ($msgs as $m) : ?>
-					<a href="<?php echo esc_url($m[1]); ?>" <?php echo $r ? 'aria-hidden="true" tabindex="-1"' : ''; ?>><?php echo esc_html($m[0]); ?></a>
-				<?php endforeach; endfor; ?>
-			</div>
 		</div>
 	</div>
 

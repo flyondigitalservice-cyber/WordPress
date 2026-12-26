@@ -20,6 +20,8 @@ $is_search = is_search();
 if ($is_search) {
 	/* translators: %s: search query */
 	$title = sprintf(__('Results for “%s”', 'marina-time'), get_search_query());
+} elseif (mt_colour_title()) {
+	$title = mt_colour_title();
 } elseif ($is_offers) {
 	$title = __('The Offer Edit', 'marina-time');
 } elseif ($term) {
@@ -56,6 +58,8 @@ $total = (int) $wp_query->found_posts;
 		</div>
 	</nav>
 	<?php endif; ?>
+
+	<?php mt_colour_dots(mt_current_dial()); ?>
 
 	<div class="mt-wrap mt-shop__layout">
 		<aside class="mt-filters" id="mt-filters" aria-label="<?php esc_attr_e('Filters', 'marina-time'); ?>">

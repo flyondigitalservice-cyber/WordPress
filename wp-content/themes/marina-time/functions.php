@@ -485,3 +485,4 @@ add_filter('woocommerce_get_breadcrumb', 'mt_breadcrumb_clean');
 require_once get_template_directory() . '/inc/boutique.php';
 require_once get_template_directory() . '/inc/mobile.php';
 require_once get_template_directory() . '/inc/retail.php';
+require_once get_template_directory() . '/inc/colour.php';

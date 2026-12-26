@@ -147,9 +147,8 @@ function mt_nav_v7() {
 				</ul>
 			</div></div>
 		</li>
-		<li><a href="<?php echo esc_url(add_query_arg('orderby', 'date', $shop)); ?>"><?php esc_html_e('New arrivals', 'marina-time'); ?></a></li>
+		<li><a href="<?php echo esc_url(home_url('/#colours')); ?>"><?php esc_html_e('Colours', 'marina-time'); ?></a></li>
 		<li><a href="<?php echo esc_url(home_url('/#finder')); ?>"><?php esc_html_e('Watch finder', 'marina-time'); ?></a></li>
-		<li><a href="<?php echo esc_url(home_url('/#boutique')); ?>"><?php esc_html_e('Boutique', 'marina-time'); ?></a></li>
 		<li class="mt-nav__offers"><a href="<?php echo esc_url(mt_offer_url()); ?>"><?php esc_html_e('Offers', 'marina-time'); ?></a></li>
 	</ul>
 	<?php
