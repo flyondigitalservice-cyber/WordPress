@@ -271,7 +271,7 @@ class CTSEO_Catalog {
 	 * Figures for a category, from the last refresh.
 	 *
 	 * @param WP_Term $term Category.
-	 * @return array{count:int,in_stock:int,min:float,max:float,on_sale:int,collections:array<string,int>}|null
+	 * @return array{count:int,in_stock:int,min:float,max:float,on_sale:int,collections:array<string,int>,supply:string}|null
 	 */
 	public static function stats( $term ) {
 		$all = get_option( self::STATS_OPTION, array() );
@@ -300,6 +300,7 @@ class CTSEO_Catalog {
 	private static function count_products( $products ) {
 		$prices      = array();
 		$collections = array();
+		$supply      = array();
 		$in_stock    = 0;
 		$on_sale     = 0;
 		foreach ( $products as $product ) {
@@ -308,6 +309,7 @@ class CTSEO_Catalog {
 			}
 			$in_stock += $product->is_in_stock() ? 1 : 0;
 			$on_sale  += $product->is_on_sale() ? 1 : 0;
+			$supply[]  = preg_match( '/\bsupplied through [^.]*official distribution[^.]*/i', self::plain( $product->get_description() ), $match ) ? $match[0] : '';
 			$specs     = self::specs( $product );
 			if ( ! empty( $specs['Collection'] ) ) {
 				$name                 = $specs['Collection'];
@@ -315,6 +317,7 @@ class CTSEO_Catalog {
 			}
 		}
 		arsort( $collections );
+		$supply = array_unique( $supply );
 		return array(
 			'count'       => count( $products ),
 			'in_stock'    => $in_stock,
@@ -322,6 +325,8 @@ class CTSEO_Catalog {
 			'max'         => $prices ? max( $prices ) : 0,
 			'on_sale'     => $on_sale,
 			'collections' => $collections,
+			// Said of the category only when every product page in it says the same.
+			'supply'      => 1 === count( $supply ) ? (string) reset( $supply ) : '',
 		);
 	}
 

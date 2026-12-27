@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Craft Time SEO
  * Description:       Search and AI-assistant layer for crafttimewatch.com: titles, meta descriptions, canonicals, social tags, store and collection structured data, richer WooCommerce product data, a cleaner sitemap and an accurate llms.txt.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CTSEO_VERSION', '1.0.0' );
+define( 'CTSEO_VERSION', '1.0.1' );
 define( 'CTSEO_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once CTSEO_DIR . 'includes/class-ctseo-catalog.php';

@@ -215,6 +215,9 @@ class CTSEO_LLMS {
 					$out .= self::link( CTSEO_Catalog::category_label( $child ), get_term_link( $child ), self::figures( $child_stats ) );
 				}
 			}
+			if ( ! empty( $stats['supply'] ) ) {
+				$out .= "\n" . ucfirst( $stats['supply'] ) . ".\n";
+			}
 			if ( $stats['collections'] ) {
 				$names = array();
 				foreach ( $stats['collections'] as $name => $count ) {
