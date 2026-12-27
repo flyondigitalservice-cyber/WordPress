@@ -141,7 +141,7 @@ function mt_hero_slides() {
 function mt_product_specs($product) {
 	$specs = array();
 	$html  = $product->get_description();
-	if ($html && preg_match_all('#<li[^>]*>\s*([^<:]{2,40}):\s*(.+?)</li>#is', $html, $m, PREG_SET_ORDER)) {
+	if ($html && preg_match_all('#<li[^>]*>\s*(?:<(?:strong|b)>)?\s*([^<:]{2,40}?)\s*(?:</(?:strong|b)>)?\s*:\s*(?:</(?:strong|b)>)?\s*(.+?)</li>#is', $html, $m, PREG_SET_ORDER)) {
 		foreach ($m as $row) {
 			$specs[trim(wp_strip_all_tags($row[1]))] = trim(wp_strip_all_tags($row[2]));
 		}
@@ -152,7 +152,7 @@ function mt_product_specs($product) {
 		}
 		$label = wc_attribute_label($attr->get_name());
 		$value = $attr->is_taxonomy() ? implode(', ', wc_get_product_terms($product->get_id(), $attr->get_name(), array('fields' => 'names'))) : implode(', ', $attr->get_options());
-		if (!$value || isset($specs[$label])) {
+		if (!$value || isset($specs[$label]) || ('Display type' === $label && isset($specs['Display']))) {
 			continue;
 		}
 		$dupe = false;
@@ -219,7 +219,7 @@ function mt_single_highlights() {
 		return;
 	}
 	$pick = array();
-	foreach (array('Movement', 'Display', 'Case diameter', 'Water resistance', 'Battery life', 'Power reserve', 'Bracelet', 'Strap', 'Crystal', 'Functions') as $key) {
+	foreach (array('Movement', 'Display', 'Case diameter', 'Case size', 'Water resistance', 'Battery life', 'Power reserve', 'Bracelet', 'Strap', 'Crystal', 'Functions') as $key) {
 		foreach ($specs as $label => $value) {
 			if (0 === stripos($label, $key) && !isset($pick[$label])) {
 				$pick[$label] = $value;

@@ -114,6 +114,9 @@ add_action('wp', function () {
 	if (function_exists('is_product') && is_product()) {
 		// The slide-to-zoom layer repaints on every touch move; tapping the photo still opens it large.
 		remove_theme_support('wc-product-gallery-zoom');
+		// Overview and details sit below the photo and buy buttons, so the photo never has to follow the page.
+		remove_action('woocommerce_single_product_summary', 'mt_single_accordions', 45);
+		add_action('woocommerce_after_single_product_summary', 'mt_single_accordions', 5);
 		remove_action('woocommerce_after_single_product_summary', 'mt_other_houses', 25);
 		add_action('woocommerce_after_single_product_summary', 'mt_more_in_colour', 15);
 	}
