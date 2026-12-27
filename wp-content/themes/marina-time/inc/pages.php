@@ -15,7 +15,7 @@ function mt_ar($text, $class = '') {
 }
 
 function mt_brand_ar($slug) {
-	$names = array('casio' => 'كاسيو', 'citizen' => 'سيتيزن', 'seiko' => 'سيكو');
+	$names = array('casio' => 'كاسيو', 'citizen' => 'سيتيزن', 'seiko' => 'سيكو', 'fossil' => 'فوسيل', 'edifice' => 'إديفيس');
 	return isset($names[$slug]) ? $names[$slug] : '';
 }
 
@@ -45,6 +45,8 @@ function mt_house_stage($slug) {
 		'casio'   => array('bg' => '#4fc9b8', 'soft' => '#cdeeea', 'lead' => 614),
 		'citizen' => array('bg' => '#0f7a47', 'ink' => '#ffffff', 'soft' => '#d2ecd9', 'lead' => 1252),
 		'seiko'   => array('bg' => '#f2d300', 'soft' => '#f7e9a6', 'lead' => 1464),
+		'fossil'  => array('bg' => '#b3201c', 'ink' => '#ffffff', 'soft' => '#f4d9d6', 'lead' => 1988),
+		'edifice' => array('bg' => '#1b3f8f', 'ink' => '#ffffff', 'soft' => '#d9e3f2', 'lead' => 2005),
 	);
 	return (isset($houses[$slug]) ? $houses[$slug] : array('bg' => '#d3ae5c', 'soft' => '#f3e7c9', 'lead' => 1898)) + array('ink' => '#111111');
 }

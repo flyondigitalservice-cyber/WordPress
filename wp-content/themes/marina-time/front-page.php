@@ -9,7 +9,7 @@ $shop    = mt_shop();
 $leads   = $has_wc ? mt_colour_leads() : array();
 $first   = isset($leads['orange']) ? $leads['orange'] : reset($leads);
 
-$house_watch = array('casio' => 614, 'citizen' => 1252, 'seiko' => 1677);
+$house_watch = array('casio' => 614, 'citizen' => 1252, 'seiko' => 1677, 'fossil' => 1988, 'edifice' => 2005);
 ?>
 <main id="main" class="ct-home mt-home mt-retail">
 	<?php if ($first) : ?>

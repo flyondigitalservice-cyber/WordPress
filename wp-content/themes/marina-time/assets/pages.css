@@ -207,6 +207,7 @@
 .ct-style .ct-pill:hover { background: #333; }
 .ct-seam picture { display: contents; }
 .mt-carousel__arrow:disabled { visibility: hidden; }
+@media (min-width: 761px) { .ct-houses { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; } }
 @media (min-width: 761px) { .ct-styles + .ct-seam { margin-top: clamp(56px, 7vw, 100px); } }
 
 /* An open group shows a minus: the old cross read as "remove". */
@@ -262,9 +263,10 @@
 	.ct-gifts__stage { display: none; }
 	.ct-gifts__list a { padding: 16px 14px; }
 	.ct-gifts__list b { font-size: 17px; }
-	.ct-houses { padding-top: 12px; }
+	.ct-houses { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 12px; }
 	.ct-house { padding: 12px 4px 18px; overflow: hidden; }
-	.ct-house__img { position: static; height: 130px; margin-bottom: 14px; transform: none; }
+	.ct-house:last-child:nth-child(odd) { grid-column: 1 / -1; }
+	.ct-house__img { position: static; height: 170px; margin-bottom: 14px; transform: none; }
 	.ct-house:hover .ct-house__img { transform: none; }
 
 	.ct-top__in { grid-template-columns: minmax(0, 1fr) 30%; gap: 10px; min-height: 176px; }
