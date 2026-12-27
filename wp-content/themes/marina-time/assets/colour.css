@@ -75,8 +75,8 @@ body { letter-spacing: 0; }
 /* ---------- Watches in the picked colour ---------- */
 .ct-picked { padding-top: 28px; }
 .ct-shelf { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 20px; }
-.ct-promo { position: relative; display: block; overflow: hidden; min-height: 420px; padding: 26px; border-radius: var(--r); background: var(--c); color: var(--i); transition: background-color .5s ease; }
-.ct-promo:hover { color: var(--i); }
+.ct-promo { position: relative; display: block; overflow: hidden; min-height: 420px; padding: 26px; border-radius: var(--r); background: var(--soft); color: #111; }
+.ct-promo:hover { color: #111; }
 .ct-promo strong { display: block; font: 700 34px/1.05 var(--sans); letter-spacing: -.03em; }
 .ct-promo > span:not(.ct-promo__stage) { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .ct-promo__img { position: absolute; left: 34%; bottom: -34%; height: 100%; width: auto; max-width: none; transition: opacity .2s ease, transform .4s ease; }
@@ -107,17 +107,17 @@ body { letter-spacing: 0; }
 
 /* ---------- Colour wall ---------- */
 .ct-wall-sec { padding-top: clamp(56px, 7vw, 96px); scroll-margin-top: 60px; }
-.ct-wall { display: flex; height: clamp(480px, 78vh, 640px); }
-.ct-wall a { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--c); color: var(--i); transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1); }
-.ct-wall__img { position: absolute; left: 50%; top: 45%; height: 58%; width: auto; max-width: none; transform: translate(-50%, -50%); transition: height .5s cubic-bezier(.2, .8, .2, 1); }
-.ct-wall span { position: absolute; left: 14px; bottom: 16px; font-size: 15px; line-height: 1.35; white-space: nowrap; }
+/* Calm at rest; a card fills with its own colour when pointed at. */
+.ct-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.ct-wall a { display: grid; justify-items: center; gap: 16px; padding: 26px 10px 20px; border-radius: var(--r); background: var(--soft); color: #111; text-align: center; transition: background-color .3s ease, color .2s ease; }
+.ct-wall__img { height: 210px; width: auto; max-width: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.ct-wall span { font-size: 16px; line-height: 1.35; }
 .ct-wall b { display: block; font-weight: 700; }
-.ct-wall small { font-size: 13px; opacity: 0; transition: opacity .25s ease; }
-@media (min-width: 761px) {
-	.ct-wall a:hover, .ct-wall a:focus-visible, .ct-wall:not(:hover):not(:focus-within) a:nth-child(5) { flex-grow: 3.2; }
-	.ct-wall a:hover .ct-wall__img, .ct-wall a:focus-visible .ct-wall__img, .ct-wall:not(:hover):not(:focus-within) a:nth-child(5) .ct-wall__img { height: 80%; }
-	.ct-wall a:hover small, .ct-wall a:focus-visible small, .ct-wall:not(:hover):not(:focus-within) a:nth-child(5) small { opacity: 1; }
-	.ct-wall a:focus-visible { outline-offset: -6px; box-shadow: none; }
+.ct-wall small { display: block; margin-top: 2px; font-size: 14px; color: #555; }
+@media (hover: hover) {
+	.ct-wall a:hover { background: var(--c); color: var(--i); }
+	.ct-wall a:hover small { color: inherit; }
+	.ct-wall a:hover .ct-wall__img { transform: scale(1.06); }
 }
 
 /* ---------- For him / For her: the watch sits on the seam ---------- */
@@ -126,17 +126,14 @@ body { letter-spacing: 0; }
 .ct-seam__copy { align-self: center; padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); padding-right: 190px; }
 .ct-seam h2 { font-size: clamp(60px, 8vw, 118px); font-weight: 800; line-height: .92; letter-spacing: -.05em; color: #fff; }
 .ct-seam p { margin: 22px 0 26px; max-width: 26ch; font-size: 18px; line-height: 1.45; }
-.ct-seam__field { background: #2456c9; }
+.ct-seam__field { background: #1d2a44; }
 .ct-seam__img { position: absolute; left: 50%; top: 50%; height: 88%; width: auto; max-width: none; transform: translate(-50%, -50%); filter: drop-shadow(0 20px 24px rgba(0, 0, 0, .4)); }
 .ct-seam--her .ct-seam__copy { order: 2; padding-left: 210px; padding-right: var(--gutter); }
-.ct-seam--her .ct-seam__field { background: #efb4b4; }
+.ct-seam--her .ct-seam__field { background: #f1dcdb; }
 
 /* ---------- Brands ---------- */
 .ct-houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding-top: 70px; }
 .ct-house { position: relative; display: grid; justify-items: center; padding: 200px 20px 28px; border-radius: var(--r); background: var(--soft); color: #111; text-align: center; }
-.ct-house--casio { background: #cdeeea; }
-.ct-house--citizen { background: #d2ecd9; }
-.ct-house--seiko { background: #f7e9a6; }
 .ct-house__img { position: absolute; left: 50%; top: -64px; height: 250px; width: auto; max-width: none; transform: translateX(-50%); filter: drop-shadow(14px 18px 14px rgba(20, 30, 50, .28)); transition: transform .3s ease; }
 .ct-house:hover .ct-house__img { transform: translate(-50%, -8px); }
 .ct-house strong { font: 800 30px/1 var(--sans); letter-spacing: -.03em; }
@@ -221,11 +218,11 @@ body { letter-spacing: 0; }
 	.mt-shop__results ul.products, .mt-shop__results .woocommerce ul.products { gap: 12px; }
 	.mt-tabs { overflow-x: auto; scrollbar-width: none; }
 
-	.ct-wall { display: grid; height: auto; }
-	.ct-wall a { height: 76px; }
-	.ct-wall__img { left: auto; right: 22px; top: 50%; height: 260px; transform: translateY(-50%); }
-	.ct-wall span { left: var(--gutter); bottom: auto; top: 50%; transform: translateY(-50%); font-size: 18px; }
-	.ct-wall small { opacity: 1; font-size: 14px; }
+	.ct-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+	.ct-wall a { gap: 10px; padding: 16px 4px 14px; }
+	.ct-wall__img { height: 128px; }
+	.ct-wall span { font-size: 15px; }
+	.ct-wall small { font-size: 13px; }
 
 	.ct-seam { display: block; height: 540px; }
 	.ct-seam__field { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; }

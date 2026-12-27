@@ -49,24 +49,22 @@ function mt_house_stage($slug) {
 	return (isset($houses[$slug]) ? $houses[$slug] : array('bg' => '#d3ae5c', 'soft' => '#f3e7c9', 'lead' => 1898)) + array('ink' => '#111111');
 }
 
-/** Colour, watch and Arabic title for the open catalogue page. */
+/** Colour, watch and Arabic title for the open catalogue page. Only dial-colour pages are filled with colour. */
 function mt_catalogue_stage($term) {
+	$calm = array('bg' => '#f3f5f8', 'ink' => '#111111');
 	if (is_search()) {
-		return array('bg' => '#f3f5f8', 'ink' => '#111111', 'lead' => 0, 'ar' => 'نتائج البحث');
+		return $calm + array('lead' => 0, 'ar' => 'نتائج البحث');
 	}
 	if (mt_current_dial()) {
 		return mt_colours()[mt_current_dial()];
 	}
 	if (mt_current_for()) {
-		return mt_edits()[mt_current_for()];
+		return $calm + mt_edits()[mt_current_for()];
 	}
 	if (isset($_GET['on_sale'])) {
-		return array('bg' => '#b3201c', 'ink' => '#ffffff', 'lead' => 1116, 'ar' => 'عروض');
+		return $calm + array('lead' => 1116, 'ar' => 'عروض');
 	}
-	if ($term) {
-		return mt_house_stage($term->slug) + array('ar' => mt_brand_ar($term->slug));
-	}
-	return mt_house_stage('') + array('ar' => 'كل الساعات');
+	return $calm + mt_house_stage($term ? $term->slug : '') + array('ar' => $term ? mt_brand_ar($term->slug) : 'كل الساعات');
 }
 
 /** Dial colour of a product, or an empty string. */
@@ -84,12 +82,12 @@ function mt_product_style($id) {
 	$dial = mt_product_dial($id);
 	if ($dial && !in_array($dial, array('black', 'white'), true)) {
 		$c = mt_colours()[$dial];
-		return '--c:' . $c['bg'] . ';--i:' . $c['ink'] . ';--stage:color-mix(in srgb, ' . $c['bg'] . ' 52%, #fff)';
+		return '--c:' . $c['bg'] . ';--i:' . $c['ink'] . ';--stage:color-mix(in srgb, ' . $c['bg'] . ' 16%, #fff)';
 	}
 	$p     = wc_get_product($id);
 	$brand = $p ? mt_product_brand($p) : null;
 	$h     = mt_house_stage($brand ? $brand->slug : '');
-	return '--c:' . $h['soft'] . ';--i:#111;--stage:' . $h['soft'];
+	return '--c:' . $h['soft'] . ';--i:#111;--stage:#f3f5f8';
 }
 
 /** More watches with the same dial colour, on the product page. */

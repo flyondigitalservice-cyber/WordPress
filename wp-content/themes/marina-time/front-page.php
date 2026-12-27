@@ -24,10 +24,13 @@ $house_watch = array('casio' => 614, 'citizen' => 1252, 'seiko' => 1677);
 				<a class="ct-pill" href="<?php echo esc_url($first['url']); ?>" data-c="url"><span data-c="shop"><?php echo esc_html(sprintf(__('Shop %s', 'marina-time'), mb_strtolower($first['label']))); ?></span></a>
 			</div>
 			<div class="ct-hero__stage" data-c="stage" aria-hidden="true"><?php echo mt_cutout_img($first['id'], 'ct-hero__img', false); // phpcs:ignore ?></div>
+			<div class="ct-dialbar">
+			<button type="button" class="ct-auto" data-colour-auto data-pause="<?php esc_attr_e('Pause colours', 'marina-time'); ?>" data-play="<?php esc_attr_e('Play colours', 'marina-time'); ?>" aria-label="<?php esc_attr_e('Play colours', 'marina-time'); ?>" hidden></button>
 			<div class="ct-dials" role="group" aria-label="<?php esc_attr_e('Choose a dial colour', 'marina-time'); ?>">
 				<?php foreach ($leads as $key => $l) : ?>
 					<button type="button" data-colour="<?php echo esc_attr($key); ?>" aria-pressed="<?php echo $key === $first['key'] ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr($l['label']); ?>" title="<?php echo esc_attr($l['label']); ?>" style="background-image:url('<?php echo esc_url($l['dial']); ?>')"></button>
 				<?php endforeach; ?>
+			</div>
 			</div>
 		</div>
 	</section>
@@ -54,7 +57,7 @@ $house_watch = array('casio' => 614, 'citizen' => 1252, 'seiko' => 1677);
 	</div>
 
 	<section class="ct-wall-sec" id="colours">
-		<div class="mt-wrap"><?php mt_title(__('Every dial, by colour', 'marina-time'), '', '', 'كل الألوان'); ?></div>
+		<div class="mt-wrap"><?php mt_title(__('Every dial, by colour', 'marina-time'), '', '', 'كل الألوان'); ?>
 		<div class="ct-wall">
 			<?php foreach ($leads as $key => $l) : ?>
 				<a href="<?php echo esc_url($l['url']); ?>" style="--c:<?php echo esc_attr($l['bg']); ?>;--i:<?php echo esc_attr($l['ink']); ?>">
@@ -62,6 +65,7 @@ $house_watch = array('casio' => 614, 'citizen' => 1252, 'seiko' => 1677);
 					<span><b><?php echo esc_html($l['label']); ?></b><?php echo mt_ar($l['ar']); // phpcs:ignore ?><small><?php echo esc_html(sprintf(_n('%d watch', '%d watches', $l['count'], 'marina-time'), $l['count'])); ?></small></span>
 				</a>
 			<?php endforeach; ?>
+		</div>
 		</div>
 	</section>
 	<?php endif; ?>
