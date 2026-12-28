@@ -471,6 +471,39 @@
 	const here = $('.shop-cats [aria-current]');
 	if (here) { const bar = here.closest('nav'); bar.scrollLeft = here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2; }
 
+	/* Home: style tabs above the shirt rows */
+	$$('[data-sets]').forEach((box) => {
+		const tabs = $$('[role="tab"]', box);
+		const pick = (tab) => {
+			tabs.forEach((t) => {
+				const on = t === tab;
+				t.setAttribute('aria-selected', on ? 'true' : 'false');
+				t.tabIndex = on ? 0 : -1;
+				document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+			});
+		};
+		tabs.forEach((tab, i) => {
+			tab.addEventListener('click', () => pick(tab));
+			tab.addEventListener('keydown', (event) => {
+				const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+				if (!step) return;
+				const next = tabs[(i + step + tabs.length) % tabs.length];
+				pick(next);
+				next.focus();
+			});
+		});
+	});
+
+	/* Footer: link groups fold shut on phones */
+	const folds = $$('.foot-fold');
+	if (folds.length) {
+		const wide = matchMedia('(min-width: 701px)');
+		const setFolds = () => folds.forEach((fold) => { fold.open = wide.matches; });
+		setFolds();
+		wide.addEventListener('change', setFolds);
+		folds.forEach((fold) => $('summary', fold).addEventListener('click', (event) => { if (wide.matches) event.preventDefault(); }));
+	}
+
 	paintLoves();
 	drawWishlist();
 	drawRecent();

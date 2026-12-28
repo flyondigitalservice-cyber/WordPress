@@ -24,7 +24,12 @@ $tarkey_shop = class_exists( 'WooCommerce' );
 <?php endif; ?>
 <header class="top">
 	<div class="wrap top-row">
-		<button class="icon-btn top-menu" type="button" data-open="menu" aria-label="<?php esc_attr_e( 'Open menu', 'tarkey' ); ?>"><?php echo tarkey_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+		<div class="top-left">
+			<button class="icon-btn top-menu" type="button" data-open="menu" aria-label="<?php esc_attr_e( 'Open menu', 'tarkey' ); ?>"><?php echo tarkey_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+			<?php if ( $tarkey_shop ) : ?>
+				<button class="icon-btn" type="button" data-open="search" aria-label="<?php esc_attr_e( 'Search', 'tarkey' ); ?>"><?php echo tarkey_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+			<?php endif; ?>
+		</div>
 		<a class="top-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo tarkey_logo( get_bloginfo( 'name' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 		<nav class="top-nav" aria-label="<?php esc_attr_e( 'Main', 'tarkey' ); ?>">
 			<?php

@@ -92,6 +92,28 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 	<?php endif; ?>
 </section>
 
+<?php
+$tarkey_perks = array();
+if ( $tarkey_shop && function_exists( 'tarkey_takes_cash' ) && tarkey_takes_cash() ) {
+	$tarkey_perks[] = array( 'cash', __( 'Cash on delivery', 'tarkey' ), __( 'Pay when it reaches you', 'tarkey' ) );
+}
+if ( $tarkey_shop && function_exists( 'tarkey_free_delivery_minimum' ) && tarkey_free_delivery_minimum() ) {
+	/* translators: %s: order amount */
+	$tarkey_perks[] = array( 'truck', __( 'Free delivery', 'tarkey' ), sprintf( __( 'On orders over %s', 'tarkey' ), wp_strip_all_tags( wc_price( tarkey_free_delivery_minimum() ) ) ) );
+}
+if ( tarkey_page_url( 'exchange' ) ) {
+	$tarkey_perks[] = array( 'swap', __( 'Easy exchange', 'tarkey' ), __( 'Swap for another size', 'tarkey' ) );
+}
+$tarkey_perks[] = array( 'rail', __( 'Made in Mumbai', 'tarkey' ), __( 'Cotton shirts and jeans', 'tarkey' ) );
+?>
+<section class="perks" aria-label="<?php esc_attr_e( 'Why shop with us', 'tarkey' ); ?>">
+	<ul class="wrap perks-row">
+		<?php foreach ( $tarkey_perks as $tarkey_perk ) : ?>
+			<li><?php echo tarkey_icon( $tarkey_perk[0] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><strong><?php echo esc_html( $tarkey_perk[1] ); ?></strong> <?php echo esc_html( $tarkey_perk[2] ); ?></span></li>
+		<?php endforeach; ?>
+	</ul>
+</section>
+
 <?php if ( $tarkey_shop ) : ?>
 	<?php
 	$tarkey_banners = array(
@@ -105,7 +127,7 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 	<section class="wrap range">
 		<div class="head-row">
 			<h2><?php esc_html_e( 'Shop by style', 'tarkey' ); ?></h2>
-			<a class="link" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'All shirts', 'tarkey' ); ?></a>
+			<a class="link" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'View all', 'tarkey' ); ?></a>
 		</div>
 		<ul class="banners">
 			<?php foreach ( $tarkey_banners as $tarkey_banner ) : ?>
@@ -129,16 +151,61 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 		</ul>
 	</section>
 
-	<section class="wrap picks">
-		<div class="head-row">
-			<h2><?php esc_html_e( 'Woven, not printed', 'tarkey' ); ?></h2>
-			<a class="link" href="<?php echo esc_url( tarkey_category_url( 'check-shirts' ) ); ?>"><?php esc_html_e( 'See all checks', 'tarkey' ); ?></a>
-		</div>
-		<?php tarkey_product_row( array_merge( tarkey_ids_in( 'check-shirts', 4 ), tarkey_ids_in( 'stripe-shirts', 2 ), tarkey_ids_in( 'double-pocket-shirts', 2 ) ), 'grid grid-4 swipe' ); ?>
-		<a class="btn btn-line row-end" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'See all shirts', 'tarkey' ); ?></a>
-	</section>
+	<?php
+	$tarkey_sets = array_filter(
+		array(
+			'woven'  => array( __( 'Checks and stripes', 'tarkey' ), array_merge( tarkey_ids_in( 'check-shirts', 4 ), tarkey_ids_in( 'stripe-shirts', 4 ) ), 'check-shirts' ),
+			'solid'  => array( __( 'Solids', 'tarkey' ), tarkey_ids_in( 'solid-shirts', 8 ), 'solid-shirts' ),
+			'prints' => array( __( 'Prints and pockets', 'tarkey' ), array_merge( tarkey_ids_in( 'printed-shirts', 4 ), tarkey_ids_in( 'double-pocket-shirts', 4 ) ), 'printed-shirts' ),
+		),
+		static fn( $set ) => count( $set[1] ) > 1
+	);
+	?>
+	<?php if ( $tarkey_sets ) : ?>
+		<section class="wrap picks" data-sets>
+			<div class="head-row">
+				<h2><?php esc_html_e( 'Shirts on the rail', 'tarkey' ); ?></h2>
+				<a class="link" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'View all', 'tarkey' ); ?></a>
+			</div>
+			<?php if ( count( $tarkey_sets ) > 1 ) : ?>
+				<div class="set-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Shirt styles', 'tarkey' ); ?>">
+					<?php $tarkey_on = true; foreach ( $tarkey_sets as $tarkey_key => $tarkey_set ) : ?>
+						<button type="button" role="tab" id="set-tab-<?php echo esc_attr( $tarkey_key ); ?>" aria-controls="set-<?php echo esc_attr( $tarkey_key ); ?>" aria-selected="<?php echo $tarkey_on ? 'true' : 'false'; ?>" <?php echo $tarkey_on ? '' : 'tabindex="-1"'; ?>><?php echo esc_html( $tarkey_set[0] ); ?></button>
+					<?php $tarkey_on = false; endforeach; ?>
+				</div>
+			<?php endif; ?>
+			<?php $tarkey_on = true; foreach ( $tarkey_sets as $tarkey_key => $tarkey_set ) : ?>
+				<div class="set" id="set-<?php echo esc_attr( $tarkey_key ); ?>" role="tabpanel" aria-labelledby="set-tab-<?php echo esc_attr( $tarkey_key ); ?>" <?php echo $tarkey_on ? '' : 'hidden'; ?>>
+					<?php tarkey_product_row( $tarkey_set[1], 'grid grid-4 swipe' ); ?>
+					<a class="btn btn-line row-end" href="<?php echo esc_url( tarkey_category_url( $tarkey_set[2] ) ); ?>"><?php /* translators: %s: style name */ echo esc_html( sprintf( __( 'See all %s', 'tarkey' ), strtolower( $tarkey_set[0] ) ) ); ?></a>
+				</div>
+			<?php $tarkey_on = false; endforeach; ?>
+		</section>
+	<?php endif; ?>
 
 	<?php get_template_part( 'template-parts/looks' ); ?>
+
+	<section class="story">
+		<?php echo tarkey_photo( 'stairs.webp', __( 'Man in a white shirt and dark indigo jeans on old stone steps', 'tarkey' ), array( 'sizes' => '(max-width: 800px) 100vw, 50vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<div class="story-text">
+			<p class="story-kicker"><?php esc_html_e( 'Tarkey Life Co.', 'tarkey' ); ?></p>
+			<h2><?php esc_html_e( 'Made in Mumbai. Worn everywhere.', 'tarkey' ); ?></h2>
+			<p><?php esc_html_e( 'Cotton shirts and jeans for the week, the weekend and everything in between.', 'tarkey' ); ?></p>
+			<a class="btn btn-light" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'tarkey' ); ?></a>
+		</div>
+	</section>
+<?php endif; ?>
+
+<?php if ( $tarkey_shop ) : ?>
+	<section class="denim">
+		<div class="wrap">
+			<div class="head-row">
+				<h2><?php esc_html_e( 'Jeans for the other half', 'tarkey' ); ?></h2>
+				<a class="link" href="<?php echo esc_url( tarkey_category_url( 'jeans' ) ); ?>"><?php esc_html_e( 'View all', 'tarkey' ); ?></a>
+			</div>
+			<?php tarkey_product_row( tarkey_ids_in( 'jeans', 5 ), 'grid grid-5' ); ?>
+		</div>
+	</section>
 <?php endif; ?>
 
 <section class="make">
@@ -157,18 +224,6 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 		</div>
 	</div>
 </section>
-
-<?php if ( $tarkey_shop ) : ?>
-	<section class="denim">
-		<div class="wrap">
-			<div class="head-row">
-				<h2><?php esc_html_e( 'Jeans for the other half', 'tarkey' ); ?></h2>
-				<a class="link" href="<?php echo esc_url( tarkey_category_url( 'jeans' ) ); ?>"><?php esc_html_e( 'See all jeans', 'tarkey' ); ?></a>
-			</div>
-			<?php tarkey_product_row( tarkey_ids_in( 'jeans', 5 ), 'grid grid-5' ); ?>
-		</div>
-	</section>
-<?php endif; ?>
 
 <section class="wrap floor">
 	<h2><?php esc_html_e( 'Straight from the shop floor', 'tarkey' ); ?></h2>

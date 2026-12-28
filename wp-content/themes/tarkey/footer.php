@@ -18,14 +18,18 @@ $tarkey_wa = function_exists( 'tarkey_whatsapp_url' ) ? tarkey_whatsapp_url( __(
 			<p><?php esc_html_e( 'Shirts and jeans from Mumbai.', 'tarkey' ); ?></p>
 		</div>
 		<?php if ( ! $tarkey_paying ) : ?>
-		<nav aria-label="<?php esc_attr_e( 'Shop', 'tarkey' ); ?>">
-			<h2><?php esc_html_e( 'Shop', 'tarkey' ); ?></h2>
-			<?php wp_nav_menu( array( 'theme_location' => 'footer_shop', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
-		</nav>
-		<nav aria-label="<?php esc_attr_e( 'Help', 'tarkey' ); ?>">
-			<h2><?php esc_html_e( 'Help', 'tarkey' ); ?></h2>
-			<?php wp_nav_menu( array( 'theme_location' => 'footer_help', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
-		</nav>
+		<details class="foot-fold" open>
+			<summary><h2><?php esc_html_e( 'Shop', 'tarkey' ); ?></h2></summary>
+			<nav aria-label="<?php esc_attr_e( 'Shop', 'tarkey' ); ?>">
+				<?php wp_nav_menu( array( 'theme_location' => 'footer_shop', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
+			</nav>
+		</details>
+		<details class="foot-fold" open>
+			<summary><h2><?php esc_html_e( 'Help', 'tarkey' ); ?></h2></summary>
+			<nav aria-label="<?php esc_attr_e( 'Help', 'tarkey' ); ?>">
+				<?php wp_nav_menu( array( 'theme_location' => 'footer_help', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
+			</nav>
+		</details>
 		<?php endif; ?>
 		<div>
 			<h2><?php esc_html_e( 'Talk to us', 'tarkey' ); ?></h2>
