@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Tarkey Store
- * Description:       Store features for Tarkey Life Co.: colour families, cart drawer, live search, wishlist, wholesale and contact enquiries, India checkout rules and a one-command catalogue setup.
- * Version:           1.0.0
+ * Description:       Store features for Tarkey Life Co.: colour families, cart drawer, live search, wishlist, wholesale order sheet, WhatsApp order confirmation, size exchanges, India checkout rules and a one-command catalogue setup.
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Requires Plugins:  woocommerce
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TARKEY_STORE_VERSION', '1.0.0' );
+define( 'TARKEY_STORE_VERSION', '1.1.0' );
 define( 'TARKEY_STORE_DIR', plugin_dir_path( __FILE__ ) );
 
 add_action(
@@ -39,6 +39,9 @@ add_action(
 		require_once TARKEY_STORE_DIR . 'includes/catalog.php';
 		require_once TARKEY_STORE_DIR . 'includes/ajax.php';
 		require_once TARKEY_STORE_DIR . 'includes/checkout.php';
+		require_once TARKEY_STORE_DIR . 'includes/wholesale.php';
+		require_once TARKEY_STORE_DIR . 'includes/order-confirm.php';
+		require_once TARKEY_STORE_DIR . 'includes/exchange.php';
 		require_once TARKEY_STORE_DIR . 'includes/seo.php';
 		require_once TARKEY_STORE_DIR . 'includes/setup-page.php';
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

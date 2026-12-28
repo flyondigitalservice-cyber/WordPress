@@ -314,6 +314,48 @@
 		}, { passive: true });
 	}
 
+	/* Wholesale order sheet: running totals, and a copy kept in this browser until it is sent */
+	const sheet = $('form[data-sheet]');
+	if ($('[data-sheet-sent]')) store.set('tarkey_sheet', []);
+	if (sheet) {
+		const least = Number(sheet.dataset.sheet);
+		const boxes = $$('.sheet-table input', sheet);
+		const pieces = (list) => list.reduce((sum, box) => sum + Math.max(0, Math.trunc(Number(box.value)) || 0), 0);
+		const total = () => {
+			const all = pieces(boxes);
+			$$('.sheet-table tbody tr', sheet).forEach((row) => { $('[data-sum]', row).textContent = pieces($$('input', row)) || ''; });
+			$$('[data-sheet-total]', sheet).forEach((el) => { el.textContent = all; });
+			const left = $('[data-sheet-left]', sheet);
+			const short = least - all;
+			const text = (short <= 0 ? say.sheetFull : (short === 1 ? say.sheetOne : say.sheetLeft)).replace('{left}', short).replace('{least}', least);
+			if (left && left.textContent !== text) left.textContent = text;
+			return all;
+		};
+		if (!pieces(boxes)) {
+			store.get('tarkey_sheet').forEach(([name, value]) => {
+				const box = boxes.find((item) => item.name === name);
+				if (box && !box.disabled) box.value = value;
+			});
+		}
+		sheet.addEventListener('input', (event) => {
+			if (!boxes.includes(event.target)) return;
+			total();
+			store.set('tarkey_sheet', boxes.filter((box) => Number(box.value) > 0).map((box) => [box.name, box.value]));
+		});
+		sheet.addEventListener('submit', (event) => {
+			const all = total();
+			if (all && all >= least) return;
+			event.preventDefault();
+			toast(least ? $('[data-sheet-left]', sheet).textContent : say.sheetEmpty);
+			(boxes.find((box) => !box.disabled && !box.value) || boxes[0]).focus();
+		});
+		total();
+	}
+
+	/* Order received: the panel says "confirmed" once WhatsApp has been opened */
+	const confirmPanel = $('[data-confirm]');
+	if (confirmPanel) $('form', confirmPanel).addEventListener('submit', () => setTimeout(() => confirmPanel.classList.add('is-done'), 400));
+
 	paintLoves();
 	drawWishlist();
 	drawRecent();

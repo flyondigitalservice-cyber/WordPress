@@ -33,6 +33,10 @@ add_action(
 						'saved'      => __( 'Saved to your wishlist', 'tarkey' ),
 						'removed'    => __( 'Removed from your wishlist', 'tarkey' ),
 						'noResults'  => __( 'Nothing matches that. Try a colour, or a word like check or jeans.', 'tarkey' ),
+						'sheetLeft'  => __( 'Add {left} more pieces to reach the minimum of {least}.', 'tarkey' ),
+						'sheetOne'   => __( 'Add 1 more piece to reach the minimum of {least}.', 'tarkey' ),
+						'sheetFull'  => __( 'You have reached the minimum of {least}.', 'tarkey' ),
+						'sheetEmpty' => __( 'Fill in at least one size.', 'tarkey' ),
 						'emptyLoves' => __( 'Nothing saved yet. Tap the heart on any product to keep it here.', 'tarkey' ),
 					),
 				)

@@ -154,6 +154,9 @@ do_action( 'woocommerce_before_single_product' );
 						<?php if ( tarkey_page_url( 'shipping-returns' ) ) : ?>
 							<p><a href="<?php echo esc_url( tarkey_page_url( 'shipping-returns' ) ); ?>"><?php esc_html_e( 'Read the full delivery and returns terms', 'tarkey' ); ?></a></p>
 						<?php endif; ?>
+						<?php if ( tarkey_page_url( 'exchange' ) ) : ?>
+							<p><a href="<?php echo esc_url( tarkey_page_url( 'exchange' ) ); ?>"><?php esc_html_e( 'Exchange a size', 'tarkey' ); ?></a></p>
+						<?php endif; ?>
 					</div>
 				</details>
 			</div>

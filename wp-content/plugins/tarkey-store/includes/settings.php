@@ -35,6 +35,7 @@ function tarkey_option( $key ) {
 
 /**
  * A wa.me link with a ready message, or an empty string when no number is set.
+ * Print it with esc_attr(): esc_url() drops the line breaks in the message.
  */
 function tarkey_whatsapp_url( $message = '' ) {
 	$number = preg_replace( '/\D/', '', tarkey_option( 'whatsapp' ) );

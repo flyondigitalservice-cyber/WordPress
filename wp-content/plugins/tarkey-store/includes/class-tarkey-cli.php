@@ -21,7 +21,7 @@ class Tarkey_CLI {
 	 * : Also overwrite products and pages that already exist with the starter content.
 	 *
 	 * [--only=<part>]
-	 * : Run one part: settings, terms, pages, products, menus.
+	 * : Run one part: settings, terms, pages, products, photos, menus.
 	 *
 	 * ## EXAMPLES
 	 *

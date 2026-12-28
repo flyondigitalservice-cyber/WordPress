@@ -159,8 +159,8 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 		<div class="wrap trade-row">
 			<h2><?php esc_html_e( 'Stocking a shop?', 'tarkey' ); ?></h2>
 			<div>
-				<p><?php /* translators: %s: minimum pieces */ echo esc_html( sprintf( __( 'Wholesale starts at %s pieces. Tell us the styles and sizes you want.', 'tarkey' ), tarkey_setting( 'moq' ) ? tarkey_setting( 'moq' ) : '60' ) ); ?></p>
-				<a class="btn btn-ink" href="<?php echo esc_url( tarkey_page_url( 'wholesale' ) ); ?>"><?php esc_html_e( 'Send a wholesale enquiry', 'tarkey' ); ?></a>
+				<p><?php /* translators: %s: minimum pieces */ echo esc_html( sprintf( __( 'Wholesale starts at %s pieces. Fill in the colours and sizes you want, and send it to us on WhatsApp.', 'tarkey' ), tarkey_setting( 'moq' ) ? tarkey_setting( 'moq' ) : '60' ) ); ?></p>
+				<a class="btn btn-ink" href="<?php echo esc_url( tarkey_page_url( 'wholesale' ) ); ?>"><?php esc_html_e( 'Fill in the order sheet', 'tarkey' ); ?></a>
 			</div>
 		</div>
 	</section>

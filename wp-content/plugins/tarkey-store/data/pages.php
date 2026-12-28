@@ -34,11 +34,9 @@ return array(
 	),
 	'wholesale'        => array(
 		'Wholesale',
-		$p( 'We supply shirts and jeans to shops. The minimum order is 60 pieces. Shirts come in M, L and XL.' )
-		. $p( 'Send the form with the styles you want and we will come back with prices and dates.' )
+		$p( 'We supply shirts and jeans to shops. The minimum order is 60 pieces.' )
+		. $p( 'Fill in how many you want of each and send the sheet. We reply with prices and dates.' )
 		. $sc( '[tarkey_enquiry kind="wholesale"]' ),
-		'real/floor-stripe',
-		'A full rail of Tarkey shirts with a grey stripe shirt in front',
 	),
 	'about'            => array(
 		'About Tarkey',
@@ -58,14 +56,19 @@ return array(
 		'Delivery and returns',
 		$h( 'Delivery' ) . $p( 'We deliver across India. Delivery is free on orders over ₹1,999 and costs ₹80 below that. You will see the exact charge before you pay.' )
 		. $p( 'We will message you on the mobile number you give at checkout when the parcel is on its way.' )
-		. $h( 'Cash on delivery' ) . $p( 'Choose cash on delivery at checkout and pay the courier when the parcel arrives.' )
+		. $h( 'Cash on delivery' ) . $p( 'Choose cash on delivery at checkout and pay the courier when the parcel arrives. We ask you to confirm the order on WhatsApp before we pack it.' )
 		. $h( 'Returns and exchanges' ) . $p( 'If the size is wrong or you change your mind, tell us within 7 days of delivery. The item has to be unworn, unwashed and still have its tag.' )
-		. $ul( array( 'Exchange it for another size or colour, if we have it.', 'Or send it back and we refund what you paid for the item.', 'If we sent the wrong or a damaged item, we pay for the return.' ) ),
+		. $ul( array( 'Exchange it for another size or colour, if we have it.', 'Or send it back and we refund what you paid for the item.', 'If we sent the wrong or a damaged item, we pay for the return.' ) )
+		. $p( '<a href="' . esc_url( home_url( '/exchange/' ) ) . '">Ask for an exchange</a> with your order number and mobile number.' ),
+	),
+	'exchange'         => array(
+		'Exchange a size',
+		$p( 'Tell us within 7 days of delivery. The item has to be unworn, unwashed and still have its tag.' ) . $sc( '[tarkey_exchange]' ),
 	),
 	'privacy-policy'   => array(
 		'Privacy policy',
 		$p( 'This page explains what we collect when you shop here and why.' )
-		. $h( 'What we collect' ) . $ul( array( 'Your name, address, mobile number and email, so we can deliver your order and contact you about it.', 'What you ordered and how you chose to pay.', 'If you send an enquiry, whatever you write in the form.' ) )
+		. $h( 'What we collect' ) . $ul( array( 'Your name, address, mobile number and email, so we can deliver your order and contact you about it.', 'What you ordered and how you chose to pay.', 'If you send an enquiry, a wholesale order sheet or an exchange request, whatever you write in the form.' ) )
 		. $h( 'Who sees it' ) . $p( 'We share your name, address and mobile number with the courier who delivers your parcel. We do not sell your details.' )
 		. $h( 'Cookies' ) . $p( 'The shop uses cookies to remember your cart and keep you signed in. Your wishlist is stored only in your own browser.' )
 		. $h( 'Your choices' ) . $p( 'Ask us to show, correct or delete the details we hold about you at any time through the contact page.' ),

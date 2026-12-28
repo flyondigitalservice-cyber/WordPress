@@ -307,7 +307,7 @@ class Tarkey_Setup {
 		$menus = array(
 			'primary'     => array( 'Main menu', array( $cat( 'shirts', 'Shirts' ), $cat( 'check-shirts', 'Checks' ), $cat( 'printed-shirts', 'Prints' ), $cat( 'jeans', 'Jeans' ), $page( 'wholesale', 'Wholesale' ) ) ),
 			'footer_shop' => array( 'Footer shop', array( $page( 'shop', 'Everything' ), $cat( 'solid-shirts', 'Solids' ), $cat( 'check-shirts', 'Checks' ), $cat( 'stripe-shirts', 'Stripes' ), $cat( 'double-pocket-shirts', 'Double pocket' ), $cat( 'printed-shirts', 'Prints' ), $cat( 'jeans', 'Jeans' ) ) ),
-			'footer_help' => array( 'Footer help', array( $page( 'size-guide', 'Size guide' ), $page( 'track-order', 'Track your order' ), $page( 'shipping-returns', 'Delivery and returns' ), $page( 'contact', 'Contact' ), $page( 'about', 'About Tarkey' ), $page( 'privacy-policy', 'Privacy' ), $page( 'terms', 'Terms' ) ) ),
+			'footer_help' => array( 'Footer help', array( $page( 'size-guide', 'Size guide' ), $page( 'track-order', 'Track your order' ), $page( 'shipping-returns', 'Delivery and returns' ), $page( 'exchange', 'Exchange a size' ), $page( 'contact', 'Contact' ), $page( 'about', 'About Tarkey' ), $page( 'privacy-policy', 'Privacy' ), $page( 'terms', 'Terms' ) ) ),
 		);
 		$places = (array) get_theme_mod( 'nav_menu_locations', array() );
 		foreach ( $menus as $place => $menu ) {
