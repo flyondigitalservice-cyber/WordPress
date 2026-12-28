@@ -43,6 +43,19 @@ add_action(
 /* Thumbnails in the bag, the gallery strip and the colour swatches keep the 4:5 shape. */
 add_filter( 'woocommerce_get_image_size_gallery_thumbnail', static fn() => array( 'width' => 160, 'height' => 200, 'crop' => 1 ) );
 
+/* The staff sign-in screen carries the Tarkey logo and leads back to the shop. */
+add_action(
+	'login_head',
+	static function () {
+		printf(
+			'<style>body.login h1 a{width:220px;height:120px;background:url("%s") center/contain no-repeat}</style>',
+			esc_url( get_theme_file_uri( 'assets/images/tarkey-logo.png' ) )
+		);
+	}
+);
+add_filter( 'login_headerurl', static fn() => home_url( '/' ) );
+add_filter( 'login_headertext', static fn() => get_bloginfo( 'name' ) );
+
 /* Emoji scripts are not used anywhere on this site. */
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );

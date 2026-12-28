@@ -15,7 +15,7 @@ if ( $tarkey_shop ) {
 		$tarkey_shade = tarkey_colour_of( $tarkey_id );
 		$tarkey_file  = '/assets/images/rail/' . sanitize_title( $tarkey_shade['name'] ) . '.webp';
 		if ( is_readable( get_template_directory() . $tarkey_file ) ) {
-			$tarkey_rail[] = array( 'id' => $tarkey_id, 'name' => $tarkey_shade['name'], 'src' => get_template_directory_uri() . $tarkey_file );
+			$tarkey_rail[] = array( 'id' => $tarkey_id, 'name' => $tarkey_shade['name'], 'src' => add_query_arg( 'ver', filemtime( get_template_directory() . $tarkey_file ), get_template_directory_uri() . $tarkey_file ) );
 		}
 	}
 }

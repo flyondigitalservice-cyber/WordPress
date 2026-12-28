@@ -14,7 +14,7 @@ function tarkey_logo( $label = '' ) {
 	static $printed = false;
 	$attributes = $label ? 'role="img" aria-label="' . esc_attr( $label ) . '"' : 'aria-hidden="true" focusable="false"';
 	if ( $printed ) {
-		return '<svg class="logo" viewBox="0 0 594 283" fill="currentColor" fill-rule="evenodd" ' . $attributes . '><use href="#tarkey-mark"/></svg>';
+		return '<svg class="logo" viewBox="0 0 1000 543" fill="currentColor" fill-rule="evenodd" ' . $attributes . '><use href="#tarkey-mark"/></svg>';
 	}
 	$printed = true;
 	$svg     = (string) file_get_contents( get_template_directory() . '/assets/images/tarkey-logo.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions

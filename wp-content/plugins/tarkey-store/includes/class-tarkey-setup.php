@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Tarkey_Setup {
 
-	const PARTS = array( 'settings', 'terms', 'pages', 'products', 'menus' );
+	const PARTS = array( 'settings', 'terms', 'pages', 'products', 'photos', 'menus' );
 
 	/** Photos that could not be found while running. */
 	public $missing = array();
@@ -25,9 +25,9 @@ class Tarkey_Setup {
 	 *
 	 * @param string $part   One of PARTS, or "finish".
 	 * @param bool   $update Overwrite pages and products that already exist.
-	 * @param int    $from   First product to handle.
-	 * @param int    $count  How many products to handle, 0 for all.
-	 * @return int Products left after this run.
+	 * @param int    $from   First product or photo to handle.
+	 * @param int    $count  How many of them to handle, 0 for all.
+	 * @return int Products or photos left after this run.
 	 * @throws RuntimeException When WordPress refuses to save something.
 	 */
 	public function run( $part, $update = false, $from = 0, $count = 0 ) {
@@ -39,17 +39,25 @@ class Tarkey_Setup {
 		if ( 'products' === $part ) {
 			return $this->products( $update, $from, $count );
 		}
+		if ( 'photos' === $part ) {
+			return $this->photos( $from, $count );
+		}
 		$this->{$part}( $update );
 		return 0;
 	}
 
-	/** How many products the starter catalogue holds. */
-	public function size() {
-		return count( $this->data()['products'] );
+	/** How many products or photos there are to go through. */
+	public function size( $part ) {
+		return 'photos' === $part ? count( $this->photo_ids() ) : count( $this->data()['products'] );
 	}
 
 	/** WooCommerce settings, delivery zone and payment. */
-	private function settings() {
+	private function settings( $update ) {
+		$zones = wp_list_pluck( WC_Shipping_Zones::get_zones(), 'zone_name' );
+		$ready = in_array( 'India', $zones, true );
+		if ( $ready && ! $update ) {
+			return; // Set up before: the client's own settings stay.
+		}
 		$options = array(
 			'woocommerce_default_country'                    => 'IN:MH',
 			'woocommerce_store_city'                         => 'Mumbai',
@@ -75,6 +83,7 @@ class Tarkey_Setup {
 			'woocommerce_thumbnail_cropping_custom_height'   => '5',
 			'woocommerce_email_from_name'                    => 'Tarkey Life Co.',
 			'woocommerce_email_base_color'                   => '#7a2a33',
+			'woocommerce_email_header_image_width'           => '180',
 			'woocommerce_coming_soon'                        => 'no',
 			'woocommerce_task_list_hidden'                   => 'yes',
 			'woocommerce_show_marketplace_suggestions'       => 'no',
@@ -95,10 +104,8 @@ class Tarkey_Setup {
 		}
 		update_option( 'woocommerce_permalinks', array( 'product_base' => '/product', 'category_base' => 'shop', 'tag_base' => 'product-tag', 'attribute_base' => '', 'use_verbose_page_rules' => false ) );
 
-		foreach ( WC_Shipping_Zones::get_zones() as $zone ) {
-			if ( 'India' === $zone['zone_name'] ) {
-				return;
-			}
+		if ( $ready ) {
+			return;
 		}
 		$zone = new WC_Shipping_Zone();
 		$zone->set_zone_name( 'India' );
@@ -180,10 +187,14 @@ class Tarkey_Setup {
 		if ( ! get_option( 'site_icon' ) ) {
 			update_option( 'site_icon', $this->image( 'icon', 'Tarkey icon' ) );
 		}
-		update_option( 'show_on_front', 'page' );
-		update_option( 'page_on_front', $ids['home'] );
+		if ( $update || ! get_option( 'page_on_front' ) ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $ids['home'] );
+		}
 		foreach ( array( 'shop' => 'shop', 'cart' => 'cart', 'checkout' => 'checkout', 'myaccount' => 'my-account', 'terms' => 'terms' ) as $key => $slug ) {
-			update_option( "woocommerce_{$key}_page_id", $ids[ $slug ] );
+			if ( $update || ! get_post( (int) get_option( "woocommerce_{$key}_page_id" ) ) ) {
+				update_option( "woocommerce_{$key}_page_id", $ids[ $slug ] );
+			}
 		}
 		update_option( 'wp_page_for_privacy_policy', $ids['privacy-policy'] );
 	}
@@ -252,6 +263,41 @@ class Tarkey_Setup {
 			}
 		}
 		return 0;
+	}
+
+	/** Every photo in the media library that came with this plugin. */
+	private function photo_ids() {
+		return get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC', 'meta_key' => '_tarkey_file' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	}
+
+	/** Swap starter photos for the newer ones in this plugin. Photos the client added or edited are not touched. */
+	private function photos( $from, $count ) {
+		$ids = $this->photo_ids();
+		foreach ( array_slice( $ids, $from, $count ? $count : null ) as $id ) {
+			$source = TARKEY_STORE_DIR . 'data/images/' . get_post_meta( $id, '_tarkey_file', true ) . '.webp';
+			$old    = get_attached_file( $id );
+			$edited = get_post_meta( $id, '_wp_attachment_backup_sizes', true );
+			if ( $edited || ! $old || ! is_readable( $source ) || ( is_readable( $old ) && md5_file( $old ) === md5_file( $source ) ) ) {
+				continue;
+			}
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			$meta = wp_get_attachment_metadata( $id );
+			$name = preg_replace( '/-v\d+$/', '', pathinfo( $old, PATHINFO_FILENAME ) ) . '-v' . filemtime( $source ) . '.webp';
+			$new  = trailingslashit( dirname( $old ) ) . wp_unique_filename( dirname( $old ), $name ); // A new name, so browsers do not keep showing the old photo.
+			if ( ! copy( $source, $new ) ) {
+				throw new RuntimeException( esc_html( "Could not save the photo {$name}" ) );
+			}
+			update_attached_file( $id, $new );
+			$fresh = wp_generate_attachment_metadata( $id, $new );
+			if ( ! $fresh ) {
+				update_attached_file( $id, $old );
+				wp_delete_file( $new );
+				throw new RuntimeException( esc_html( "Could not resize the photo {$name}" ) );
+			}
+			wp_update_attachment_metadata( $id, $fresh );
+			wp_delete_attachment_files( $id, $meta, array(), $old );
+		}
+		return $count ? max( 0, count( $ids ) - $from - $count ) : 0;
 	}
 
 	/** Navigation menus. */

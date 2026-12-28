@@ -89,6 +89,18 @@ function tarkey_free_delivery_minimum() {
 	return $minimum;
 }
 
+/* Order emails open with the Tarkey logo until another one is chosen in the WooCommerce email settings. */
+foreach ( array( 'option', 'default_option' ) as $tarkey_hook ) {
+	add_filter(
+		$tarkey_hook . '_woocommerce_email_header_image',
+		static function ( $image ) {
+			$logo = 'assets/images/tarkey-logo.png';
+			return ! $image && is_readable( get_theme_file_path( $logo ) ) ? get_theme_file_uri( $logo ) : $image;
+		}
+	);
+}
+unset( $tarkey_hook );
+
 /* Once delivery is free, do not also offer the paid rate. */
 add_filter(
 	'woocommerce_package_rates',

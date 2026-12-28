@@ -50,6 +50,7 @@ add_action(
 				'@type'    => 'ClothingStore',
 				'name'     => get_bloginfo( 'name' ),
 				'url'      => home_url( '/' ),
+				'logo'     => get_theme_file_uri( 'assets/images/tarkey-logo.png' ),
 				'address'  => array(
 					'@type'           => 'PostalAddress',
 					'addressLocality' => 'Mumbai',

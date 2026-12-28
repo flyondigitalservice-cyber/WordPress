@@ -2,7 +2,7 @@
 /**
  * Dashboard page that builds the shop without command line access.
  *
- * It only ever adds what is missing, so the client's own edits are never overwritten.
+ * It adds what is missing and brings the starter photos up to date. The client's own edits are never overwritten.
  *
  * @package Tarkey_Store
  */
@@ -24,7 +24,7 @@ function tarkey_setup_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Set up the Tarkey shop', 'tarkey-store' ); ?></h1>
-		<p><?php esc_html_e( 'Adds the shop settings, categories, pages, menus and the starter catalogue. Anything that is already here stays as it is.', 'tarkey-store' ); ?></p>
+		<p><?php esc_html_e( 'Adds the shop settings, categories, pages, menus and the starter catalogue. Anything that is already here stays as it is, except that the starter photos are brought up to date.', 'tarkey-store' ); ?></p>
 		<p><button class="button button-primary" type="button" id="tarkey-setup" data-nonce="<?php echo esc_attr( wp_create_nonce( 'tarkey_setup' ) ); ?>"><?php esc_html_e( 'Set up the shop', 'tarkey-store' ); ?></button></p>
 		<p id="tarkey-setup-status" role="status"></p>
 	</div>
@@ -70,16 +70,20 @@ add_action(
 		$setup = new Tarkey_Setup();
 		$batch = 2;
 		try {
-			$left = $setup->run( $part, false, $from, 'products' === $part ? $batch : 0 );
+			$left = $setup->run( $part, false, $from, in_array( $part, array( 'products', 'photos' ), true ) ? $batch : 0 );
 		} catch ( RuntimeException $problem ) {
 			wp_send_json_error( $problem->getMessage(), 500 );
 		}
 		if ( $left ) {
 			wp_send_json_success(
 				array(
-					/* translators: 1: products added, 2: total products */
-					'message' => sprintf( __( 'Adding products: %1$d of %2$d', 'tarkey-store' ), $setup->size() - $left, $setup->size() ),
-					'next'    => array( 'part' => 'products', 'from' => $from + $batch ),
+					'message' => sprintf(
+						/* translators: 1: number done, 2: total */
+						'photos' === $part ? __( 'Updating photos: %1$d of %2$d', 'tarkey-store' ) : __( 'Adding products: %1$d of %2$d', 'tarkey-store' ),
+						$setup->size( $part ) - $left,
+						$setup->size( $part )
+					),
+					'next'    => array( 'part' => $part, 'from' => $from + $batch ),
 				)
 			);
 		}
