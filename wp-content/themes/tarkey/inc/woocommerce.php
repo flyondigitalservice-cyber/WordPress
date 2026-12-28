@@ -125,6 +125,23 @@ function tarkey_size_options( $product ) {
 }
 
 /**
+ * How much cheaper a product on sale is, as a whole percent of its regular price. 0 when it is not on sale.
+ */
+function tarkey_percent_off( $product ) {
+	if ( ! $product->is_on_sale() ) {
+		return 0;
+	}
+	if ( $product->is_type( 'variable' ) ) {
+		$regular = (float) $product->get_variation_regular_price( 'min' );
+		$sale    = (float) $product->get_variation_sale_price( 'min' );
+	} else {
+		$regular = (float) $product->get_regular_price();
+		$sale    = (float) $product->get_sale_price();
+	}
+	return $regular > 0 && $sale > 0 && $sale < $regular ? (int) round( ( $regular - $sale ) / $regular * 100 ) : 0;
+}
+
+/**
  * Load everything a set of product cards needs in a few queries instead of a few per card.
  */
 function tarkey_prime_cards( $ids ) {

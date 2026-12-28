@@ -86,7 +86,7 @@
 		if (!box) return;
 		const ids = loves();
 		if (!ids.length) { box.innerHTML = ''; const p = document.createElement('p'); p.textContent = say.emptyLoves; box.append(p); return; }
-		try { box.innerHTML = `<ul class="grid grid-4">${await cards(ids)}</ul>`; paintLoves(); } catch (e) { box.textContent = say.failed; }
+		try { box.innerHTML = `<ul class="grid grid-4">${await cards(ids)}</ul>`; paintLoves(); wireTracks(box); } catch (e) { box.textContent = say.failed; }
 	};
 
 	/* Recently viewed */
@@ -99,7 +99,7 @@
 		if (seen.length < 2) return;
 		try {
 			const html = await cards(seen.slice(0, 4));
-			if (html.trim()) { $('[data-recent-list]').innerHTML = html; section.hidden = false; paintLoves(); }
+			if (html.trim()) { $('[data-recent-list]').innerHTML = html; section.hidden = false; paintLoves(); wireTracks(section); }
 		} catch (e) { /* the section stays hidden */ }
 	};
 
@@ -134,6 +134,7 @@
 			document.title = page.title;
 			if (push) history.pushState({ shop: true }, '', address);
 			paintLoves();
+			wireTracks();
 			const list = $('.shop-body', shop);
 			if (list.getBoundingClientRect().top < 0) list.scrollIntoView();
 		} catch (e) { location.href = address; }
@@ -304,7 +305,11 @@
 		shirts.forEach((shirt) => {
 			const button = $('.hang-pull', shirt);
 			button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') pull(shirt); });
-			button.addEventListener('click', () => { if (slides()) slideTo(shirts.indexOf(shirt), 'smooth'); else pull(shirt); });
+			/* A tap on the shirt that is already forward opens it; any other shirt comes forward first. */
+			button.addEventListener('click', () => {
+				if (shirt.classList.contains('is-out')) { location.href = JSON.parse(shirt.dataset.shirt).url; return; }
+				if (slides()) slideTo(shirts.indexOf(shirt), 'smooth'); else pull(shirt);
+			});
 			button.addEventListener('focus', () => { if (button.matches(':focus-visible')) pull(shirt); });
 			button.addEventListener('keydown', (event) => {
 				const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -323,7 +328,7 @@
 		const centre = () => { if (!touched && slides()) slideTo(first, 'instant'); };
 		centre();
 		addEventListener('load', centre, { once: true });
-		scroller.addEventListener('pointerdown', () => { touched = true; }, { passive: true });
+		scroller.addEventListener('pointerdown', () => { touched = true; rail.classList.add('is-touched'); }, { passive: true });
 		scroller.addEventListener('scroll', () => {
 			if (waiting) return;
 			waiting = true;
@@ -400,6 +405,25 @@
 			$$('[data-thumb]').forEach((thumb, i) => (i === index ? thumb.setAttribute('aria-current', 'true') : thumb.removeAttribute('aria-current')));
 		}, { passive: true });
 	}
+
+	/* Product cards: swipe through the photos, the pips follow; with a mouse, hovering shows the second photo. */
+	const paintPips = (track) => {
+		const pips = track.parentElement.querySelectorAll('.card-pips i');
+		if (!pips.length) return;
+		const at = Math.round(track.scrollLeft / track.clientWidth);
+		pips.forEach((pip, i) => pip.classList.toggle('is-on', i === at));
+	};
+	const wireTracks = (root = document) => $$('[data-card-track]', root).forEach((track) => {
+		if (track.dataset.wired) return;
+		track.dataset.wired = '1';
+		paintPips(track);
+		let queued = false;
+		track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paintPips(track); }); } }, { passive: true });
+		const pic = track.parentElement;
+		pic.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && track.children[1]) track.scrollTo({ left: track.clientWidth, behavior: 'smooth' }); });
+		pic.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') track.scrollTo({ left: 0, behavior: 'smooth' }); });
+	});
+	wireTracks();
 
 	/* Wholesale order sheet: running totals, and a copy kept in this browser until it is sent */
 	const sheet = $('form[data-sheet]');

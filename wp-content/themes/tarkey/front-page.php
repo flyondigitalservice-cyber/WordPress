@@ -63,16 +63,12 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 									<svg class="hook" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><path d="M20 58V30c0-5 9-7 9-15a9 9 0 0 0-18-1"/></svg>
 									<img src="<?php echo esc_url( $tarkey_shirt['src'] ); ?>" width="460" height="558" alt="<?php /* translators: %s: colour */ echo esc_attr( sprintf( __( 'Dobby cotton shirt in %s', 'tarkey' ), strtolower( $tarkey_shirt['name'] ) ) ); ?>" <?php echo $tarkey_index === $tarkey_start ? 'fetchpriority="high"' : ''; ?> decoding="async">
 								</button>
-								<div class="tag">
-									<?php echo tarkey_logo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-									<strong><?php echo esc_html( $tarkey_shirt['name'] ); ?></strong>
-									<a href="<?php echo esc_url( $tarkey_shirt['url'] ); ?>"><?php esc_html_e( 'View shirt', 'tarkey' ); ?></a>
-								</div>
 							</li>
 						<?php endforeach; ?>
 					</ul>
 				</div>
 			</div>
+			<p class="rail-hint" aria-hidden="true"><?php esc_html_e( 'Slide the rail', 'tarkey' ); ?></p>
 			<?php $tarkey_now = $tarkey_rail[ $tarkey_start ]; ?>
 			<div class="counter">
 				<div class="wrap counter-row" data-counter>
@@ -98,30 +94,37 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 
 <?php if ( $tarkey_shop ) : ?>
 	<?php
-	$tarkey_tiles = array(
-		array( 'check-shirts', __( 'Checks', 'tarkey' ), tarkey_photo( 'seawall.webp', __( 'Man in a red check shirt and blue jeans on a sea wall in Mumbai', 'tarkey' ), array( 'sizes' => '(max-width: 800px) 100vw, 50vw' ) ) ),
-		array( 'stripe-shirts', __( 'Stripes', 'tarkey' ), tarkey_photo( 'cafe.webp', __( 'Man in a grey striped shirt in a cafe', 'tarkey' ), array( 'sizes' => '(max-width: 800px) 50vw, 25vw' ) ) ),
-		array( 'double-pocket-shirts', __( 'Double pocket', 'tarkey' ), '' ),
-		array( 'printed-shirts', __( 'Prints', 'tarkey' ), '' ),
-		array( 'jeans', __( 'Jeans', 'tarkey' ), tarkey_photo( 'stairs.webp', __( 'Dark indigo jeans with white canvas shoes on concrete steps', 'tarkey' ), array( 'sizes' => '(max-width: 800px) 50vw, 25vw' ) ) ),
+	$tarkey_banners = array(
+		array( 'check-shirts', __( 'Checks', 'tarkey' ), 'seawall.webp', __( 'Man in a red check shirt and blue jeans on a sea wall in Mumbai', 'tarkey' ) ),
+		array( 'stripe-shirts', __( 'Stripes', 'tarkey' ), 'banner-stripes.webp', __( 'Man in a blue stripe shirt with a glass of chai in an old Mumbai cafe', 'tarkey' ) ),
+		array( 'printed-shirts', __( 'Prints', 'tarkey' ), 'banner-prints.webp', __( 'Man in a navy shirt with a marigold print walking by the sea', 'tarkey' ) ),
+		array( 'double-pocket-shirts', __( 'Double pocket', 'tarkey' ), 'banner-pocket.webp', __( 'Man in a sage double-pocket shirt over a white t-shirt on a Mumbai rooftop', 'tarkey' ) ),
+		array( 'jeans', __( 'Jeans', 'tarkey' ), 'banner-jeans.webp', __( 'Man in dark indigo jeans and a white shirt sitting on old stone steps', 'tarkey' ) ),
 	);
 	?>
 	<section class="wrap range">
-		<h2><?php esc_html_e( 'The rest of the rail', 'tarkey' ); ?></h2>
-		<ul class="tiles">
-			<?php foreach ( $tarkey_tiles as $tarkey_tile ) : ?>
+		<div class="head-row">
+			<h2><?php esc_html_e( 'Shop by style', 'tarkey' ); ?></h2>
+			<a class="link" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'All shirts', 'tarkey' ); ?></a>
+		</div>
+		<ul class="banners">
+			<?php foreach ( $tarkey_banners as $tarkey_banner ) : ?>
 				<?php
-				$tarkey_term = get_term_by( 'slug', $tarkey_tile[0], 'product_cat' );
-				if ( ! $tarkey_term ) {
+				$tarkey_term = get_term_by( 'slug', $tarkey_banner[0], 'product_cat' );
+				$tarkey_pic  = tarkey_photo( $tarkey_banner[2], $tarkey_banner[3], array( 'sizes' => '(max-width: 800px) 72vw, 20vw' ) );
+				if ( ! $tarkey_term || ! $tarkey_pic ) {
 					continue;
 				}
-				$tarkey_pic = $tarkey_tile[2];
-				if ( ! $tarkey_pic ) {
-					$tarkey_ids = tarkey_ids_in( $tarkey_tile[0], 1 );
-					$tarkey_pic = $tarkey_ids ? get_the_post_thumbnail( $tarkey_ids[0], 'woocommerce_single', array( 'alt' => '', 'sizes' => '(max-width: 800px) 50vw, 25vw', 'loading' => 'lazy' ) ) : '';
-				}
 				?>
-				<li><a href="<?php echo esc_url( get_term_link( $tarkey_term ) ); ?>"><span class="tile-pic"><?php echo $tarkey_pic; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span class="tile-name"><?php echo esc_html( $tarkey_tile[1] ); ?></span></a></li>
+				<li>
+					<a href="<?php echo esc_url( get_term_link( $tarkey_term ) ); ?>">
+						<?php echo $tarkey_pic; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						<span class="banner-text">
+							<strong><?php echo esc_html( $tarkey_banner[1] ); ?></strong>
+							<span><?php /* translators: %d: number of products */ echo esc_html( sprintf( _n( '%d style', '%d styles', $tarkey_term->count, 'tarkey' ), $tarkey_term->count ) ); ?> <span aria-hidden="true">&rarr;</span></span>
+						</span>
+					</a>
+				</li>
 			<?php endforeach; ?>
 		</ul>
 	</section>
@@ -131,9 +134,11 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 			<h2><?php esc_html_e( 'Woven, not printed', 'tarkey' ); ?></h2>
 			<a class="link" href="<?php echo esc_url( tarkey_category_url( 'check-shirts' ) ); ?>"><?php esc_html_e( 'See all checks', 'tarkey' ); ?></a>
 		</div>
-		<?php tarkey_product_row( array_merge( tarkey_ids_in( 'check-shirts', 4 ), tarkey_ids_in( 'stripe-shirts', 2 ), tarkey_ids_in( 'double-pocket-shirts', 2 ) ), 'grid grid-4' ); ?>
+		<?php tarkey_product_row( array_merge( tarkey_ids_in( 'check-shirts', 4 ), tarkey_ids_in( 'stripe-shirts', 2 ), tarkey_ids_in( 'double-pocket-shirts', 2 ) ), 'grid grid-4 swipe' ); ?>
 		<a class="btn btn-line row-end" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'See all shirts', 'tarkey' ); ?></a>
 	</section>
+
+	<?php get_template_part( 'template-parts/looks' ); ?>
 <?php endif; ?>
 
 <section class="make">
