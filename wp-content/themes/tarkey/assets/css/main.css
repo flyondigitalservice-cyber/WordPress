@@ -770,7 +770,7 @@ form.checkout #order_review { position: sticky; top: calc(var(--bar) + var(--spa
 	.has-tabs .toast { bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
 	.single-product .toast { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 
-	.has-tabs .rail { --w: min(58vw, 33svh, 19rem); }
+	.has-tabs .rail { --w: min(54vw, 30svh, 19rem); margin-top: var(--space-4); }
 	.counter-row { flex-wrap: nowrap; gap: var(--space-4); }
 	.counter-buy p { display: none; }
 	.counter-sizes { gap: var(--space-1); }
