@@ -18,7 +18,7 @@ do_action( 'woocommerce_before_main_content' );
 ?>
 <div class="wrap shop" data-shop>
 	<header class="shop-head">
-		<h1><?php echo esc_html( $tarkey_title ); ?></h1>
+		<h1><?php echo esc_html( $tarkey_title ); ?> <span class="shop-n" aria-hidden="true"><?php echo esc_html( $tarkey_total ); ?></span></h1>
 		<?php
 		if ( $tarkey_here && $tarkey_here->description ) {
 			echo '<div class="shop-lede">' . wp_kses_post( wpautop( $tarkey_here->description ) ) . '</div>';
@@ -34,10 +34,10 @@ do_action( 'woocommerce_before_main_content' );
 		</ul>
 	</nav>
 	<div class="shop-tools">
-		<button class="btn btn-line shop-toggle" type="button" data-filters-toggle aria-controls="filters" aria-expanded="false"><?php echo tarkey_icon( 'filter' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Filter', 'tarkey' ); ?></button>
+		<button class="btn btn-line shop-toggle" type="button" data-filters-toggle aria-haspopup="dialog"><?php echo tarkey_icon( 'filter' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php $tarkey_on = tarkey_filter_count(); /* translators: %d: number of filters switched on */ echo esc_html( $tarkey_on ? sprintf( __( 'Filter (%d)', 'tarkey' ), $tarkey_on ) : __( 'Filter', 'tarkey' ) ); ?></button>
 		<p class="shop-count" role="status"><?php /* translators: %d: number of products */ echo esc_html( sprintf( _n( '%d product', '%d products', $tarkey_total, 'tarkey' ), $tarkey_total ) ); ?></p>
 		<?php if ( $tarkey_active ) : ?>
-			<a class="link" data-filter rel="nofollow" href="<?php echo esc_url( tarkey_filter_link( array( 'color' => array(), 'size' => array(), 'fit' => array(), 'min' => '', 'max' => '', 'orderby' => $tarkey_state['orderby'], 's' => $tarkey_state['s'] ) ) ); ?>"><?php esc_html_e( 'Clear filters', 'tarkey' ); ?></a>
+			<a class="link" data-filter data-filter-clear rel="nofollow" href="<?php echo esc_url( tarkey_filter_link( array( 'color' => array(), 'size' => array(), 'fit' => array(), 'min' => '', 'max' => '', 'orderby' => $tarkey_state['orderby'], 's' => $tarkey_state['s'] ) ) ); ?>"><?php esc_html_e( 'Clear filters', 'tarkey' ); ?></a>
 		<?php endif; ?>
 		<form class="sort" data-sort action="<?php echo esc_url( tarkey_shop_base_url() ); ?>">
 			<?php wc_query_string_form_fields( null, array( 'orderby', 'submit', 'paged', 'product-page' ) ); ?>
@@ -75,6 +75,14 @@ do_action( 'woocommerce_before_main_content' );
 		</div>
 	</div>
 </div>
+<dialog class="rise" id="drawer-filters" aria-label="<?php esc_attr_e( 'Filter products', 'tarkey' ); ?>">
+	<div class="drawer-head">
+		<h2><?php esc_html_e( 'Filter', 'tarkey' ); ?></h2>
+		<button class="icon-btn" type="button" data-close aria-label="<?php esc_attr_e( 'Close filters', 'tarkey' ); ?>"><?php echo tarkey_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+	</div>
+	<div class="rise-body" data-filters-slot></div>
+	<div class="rise-foot"><button class="btn" type="button" data-close data-filters-show></button></div>
+</dialog>
 <?php
 do_action( 'woocommerce_after_main_content' );
 get_footer( 'shop' );

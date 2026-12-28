@@ -24,6 +24,7 @@ $tarkey_pairs  = $product->get_cross_sell_ids();
 if ( ! $tarkey_pairs ) {
 	$tarkey_pairs = wc_get_related_products( $tarkey_id, 4 );
 }
+tarkey_prime_cards( array_merge( $tarkey_family, array_slice( $tarkey_pairs, 0, 4 ) ) );
 $tarkey_facts = array_filter(
 	array(
 		__( 'Fabric', 'tarkey' ) => $product->get_attribute( 'fabric' ),
@@ -61,6 +62,7 @@ do_action( 'woocommerce_before_single_product' );
 				<?php endforeach; ?>
 				<?php echo $tarkey_images ? '' : wc_placeholder_img( 'woocommerce_single' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</div>
+			<button class="love gallery-love" type="button" data-love="<?php echo esc_attr( $tarkey_id ); ?>" aria-pressed="false" aria-label="<?php esc_attr_e( 'Save to wishlist', 'tarkey' ); ?>"><?php echo tarkey_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 		</div>
 
 		<div class="buy">
@@ -124,6 +126,18 @@ do_action( 'woocommerce_before_single_product' );
 			<?php endif; ?>
 			<?php do_action( 'woocommerce_after_add_to_cart_form' ); ?>
 
+			<ul class="assure">
+				<?php if ( tarkey_takes_cash() ) : ?>
+					<li><?php echo tarkey_icon( 'cash' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Pay cash when it arrives', 'tarkey' ); ?></li>
+				<?php endif; ?>
+				<?php if ( tarkey_delivery_line() ) : ?>
+					<li><?php echo tarkey_icon( 'truck' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( tarkey_delivery_line() ); ?></li>
+				<?php endif; ?>
+				<?php if ( tarkey_page_url( 'exchange' ) ) : ?>
+					<li><?php echo tarkey_icon( 'swap' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><a href="<?php echo esc_url( tarkey_page_url( 'exchange' ) ); ?>"><?php esc_html_e( 'Wrong size? Exchange it', 'tarkey' ); ?></a></li>
+				<?php endif; ?>
+			</ul>
+
 			<?php if ( $tarkey_wa ) : ?>
 				<a class="link buy-wa" href="<?php echo esc_url( $tarkey_wa ); ?>" target="_blank" rel="noopener"><?php echo tarkey_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Order or ask on WhatsApp', 'tarkey' ); ?></a>
 			<?php endif; ?>
@@ -182,13 +196,28 @@ do_action( 'woocommerce_before_single_product' );
 </div>
 
 <?php if ( $tarkey_buy ) : ?>
-	<div class="stick" data-stick hidden>
+	<div class="stick" data-stick>
 		<div class="wrap stick-row">
 			<?php echo wp_get_attachment_image( $product->get_image_id(), 'woocommerce_gallery_thumbnail', false, array( 'alt' => '' ) ); ?>
-			<p><strong><?php the_title(); ?></strong><span><?php echo $product->get_price_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></p>
+			<p><strong><?php the_title(); ?></strong><span class="stick-price"><?php echo $product->get_price_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php if ( $tarkey_sizes ) : ?><span class="stick-size" data-stick-size><?php esc_html_e( 'Pick a size', 'tarkey' ); ?></span><?php endif; ?></p>
+			<button class="btn btn-line stick-now" type="button" data-stick-now><?php esc_html_e( 'Buy now', 'tarkey' ); ?></button>
 			<button class="btn" type="button" data-stick-add><?php esc_html_e( 'Add to cart', 'tarkey' ); ?></button>
 		</div>
 	</div>
+	<?php if ( $tarkey_sizes ) : ?>
+		<dialog class="rise" id="drawer-pick" aria-label="<?php esc_attr_e( 'Pick your size', 'tarkey' ); ?>">
+			<div class="drawer-head">
+				<h2><?php echo $tarkey_jeans ? esc_html__( 'Which waist size?', 'tarkey' ) : esc_html__( 'Which size?', 'tarkey' ); ?></h2>
+				<button class="icon-btn" type="button" data-close aria-label="<?php esc_attr_e( 'Close', 'tarkey' ); ?>"><?php echo tarkey_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+			</div>
+			<ul class="pick-list">
+				<?php foreach ( $tarkey_sizes as $tarkey_size ) : ?>
+					<li><button type="button" data-pick="<?php echo esc_attr( $tarkey_size['slug'] ); ?>" <?php disabled( ! $tarkey_size['stock'] ); ?>><strong><?php echo esc_html( $tarkey_size['name'] ); ?></strong><span data-fit="<?php echo esc_attr( $tarkey_size['name'] ); ?>"><?php echo $tarkey_size['stock'] ? '' : esc_html__( 'Sold out', 'tarkey' ); ?></span></button></li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="pick-help"><button class="link" type="button" data-open="size"><?php echo tarkey_icon( 'ruler' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Size guide', 'tarkey' ); ?></button></p>
+		</dialog>
+	<?php endif; ?>
 <?php endif; ?>
 <dialog class="zoom" id="drawer-zoom" aria-label="<?php esc_attr_e( 'Larger photo', 'tarkey' ); ?>">
 	<button class="icon-btn" type="button" data-close aria-label="<?php esc_attr_e( 'Close photo', 'tarkey' ); ?>"><?php echo tarkey_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>

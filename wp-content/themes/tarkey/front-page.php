@@ -11,11 +11,22 @@ $tarkey_shop = class_exists( 'WooCommerce' );
 $tarkey_rail = array();
 if ( $tarkey_shop ) {
 	$tarkey_first = tarkey_ids_in( 'solid-shirts', 1 );
-	foreach ( $tarkey_first && function_exists( 'tarkey_siblings' ) ? tarkey_siblings( $tarkey_first[0] ) : array() as $tarkey_id ) {
+	$tarkey_group = $tarkey_first && function_exists( 'tarkey_siblings' ) ? tarkey_siblings( $tarkey_first[0] ) : array();
+	tarkey_prime_cards( $tarkey_group );
+	foreach ( $tarkey_group as $tarkey_id ) {
 		$tarkey_shade = tarkey_colour_of( $tarkey_id );
 		$tarkey_file  = '/assets/images/rail/' . sanitize_title( $tarkey_shade['name'] ) . '.webp';
 		if ( is_readable( get_template_directory() . $tarkey_file ) ) {
-			$tarkey_rail[] = array( 'id' => $tarkey_id, 'name' => $tarkey_shade['name'], 'src' => add_query_arg( 'ver', filemtime( get_template_directory() . $tarkey_file ), get_template_directory_uri() . $tarkey_file ) );
+			$tarkey_fits   = tarkey_size_rows( array( $tarkey_id ) )[ $tarkey_id ];
+			$tarkey_rail[] = array(
+				'id'    => $tarkey_id,
+				'name'  => $tarkey_shade['name'],
+				'title' => get_the_title( $tarkey_id ),
+				'url'   => get_permalink( $tarkey_id ),
+				'price' => $tarkey_fits ? html_entity_decode( wp_strip_all_tags( wc_price( min( array_column( $tarkey_fits, 'price' ) ) ) ), ENT_QUOTES, 'UTF-8' ) : '',
+				'sizes' => array_map( static fn( $fit ) => array_intersect_key( $fit, array( 'id' => 1, 'name' => 1, 'stock' => 1 ) ), $tarkey_fits ),
+				'src'   => add_query_arg( 'ver', filemtime( get_template_directory() . $tarkey_file ), get_template_directory_uri() . $tarkey_file ),
+			);
 		}
 	}
 }
@@ -28,9 +39,8 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 			<p>
 				<?php
 				if ( $tarkey_rail ) {
-					$tarkey_price = wc_get_product( $tarkey_rail[0]['id'] )->get_price();
 					/* translators: 1: number of colours, 2: price */
-					echo esc_html( sprintf( __( 'Dobby cotton shirts in %1$s colours, %2$s each.', 'tarkey' ), 11 === count( $tarkey_rail ) ? __( 'eleven', 'tarkey' ) : count( $tarkey_rail ), wp_strip_all_tags( wc_price( $tarkey_price ) ) ) );
+					echo esc_html( sprintf( __( 'Dobby cotton shirts in %1$s colours, %2$s each.', 'tarkey' ), 11 === count( $tarkey_rail ) ? __( 'eleven', 'tarkey' ) : count( $tarkey_rail ), $tarkey_rail[0]['price'] ) );
 				} else {
 					esc_html_e( 'Cotton shirts and jeans from Mumbai.', 'tarkey' );
 				}
@@ -48,7 +58,7 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 				<div class="rail-frame">
 					<ul class="rail-row" style="--n:<?php echo esc_attr( count( $tarkey_rail ) ); ?>">
 						<?php foreach ( $tarkey_rail as $tarkey_index => $tarkey_shirt ) : ?>
-							<li class="hang<?php echo $tarkey_index === $tarkey_start ? ' is-out' : ''; ?>" style="--i:<?php echo esc_attr( $tarkey_index ); ?>">
+							<li class="hang<?php echo $tarkey_index === $tarkey_start ? ' is-out' : ''; ?>" style="--i:<?php echo esc_attr( $tarkey_index ); ?>" data-shirt="<?php echo esc_attr( wp_json_encode( array_diff_key( $tarkey_shirt, array( 'src' => 1, 'name' => 1 ) ) ) ); ?>">
 								<button class="hang-pull" type="button" aria-pressed="<?php echo $tarkey_index === $tarkey_start ? 'true' : 'false'; ?>">
 									<svg class="hook" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><path d="M20 58V30c0-5 9-7 9-15a9 9 0 0 0-18-1"/></svg>
 									<img src="<?php echo esc_url( $tarkey_shirt['src'] ); ?>" width="460" height="558" alt="<?php /* translators: %s: colour */ echo esc_attr( sprintf( __( 'Dobby cotton shirt in %s', 'tarkey' ), strtolower( $tarkey_shirt['name'] ) ) ); ?>" <?php echo $tarkey_index === $tarkey_start ? 'fetchpriority="high"' : ''; ?> decoding="async">
@@ -56,11 +66,30 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 								<div class="tag">
 									<?php echo tarkey_logo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 									<strong><?php echo esc_html( $tarkey_shirt['name'] ); ?></strong>
-									<a href="<?php echo esc_url( get_permalink( $tarkey_shirt['id'] ) ); ?>"><?php esc_html_e( 'View shirt', 'tarkey' ); ?></a>
+									<a href="<?php echo esc_url( $tarkey_shirt['url'] ); ?>"><?php esc_html_e( 'View shirt', 'tarkey' ); ?></a>
 								</div>
 							</li>
 						<?php endforeach; ?>
 					</ul>
+				</div>
+			</div>
+			<?php $tarkey_now = $tarkey_rail[ $tarkey_start ]; ?>
+			<div class="counter">
+				<div class="wrap counter-row" data-counter>
+					<p class="counter-what" aria-live="polite">
+						<a href="<?php echo esc_url( $tarkey_now['url'] ); ?>" data-counter-name><?php echo esc_html( $tarkey_now['title'] ); ?></a>
+						<span data-counter-price><?php echo esc_html( $tarkey_now['price'] ); ?></span>
+					</p>
+					<?php if ( $tarkey_now['sizes'] ) : ?>
+						<div class="counter-buy">
+							<p id="counter-help"><?php esc_html_e( 'Tap a size to add it', 'tarkey' ); ?></p>
+							<div class="counter-sizes" role="group" aria-labelledby="counter-help" data-counter-sizes>
+								<?php foreach ( $tarkey_now['sizes'] as $tarkey_fit ) : ?>
+									<button type="button" data-add="<?php echo esc_attr( $tarkey_now['id'] ); ?>" data-variation="<?php echo esc_attr( $tarkey_fit['id'] ); ?>" <?php disabled( ! $tarkey_fit['stock'] ); ?>><?php echo esc_html( $tarkey_fit['name'] ); ?></button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
@@ -103,6 +132,7 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 			<a class="link" href="<?php echo esc_url( tarkey_category_url( 'check-shirts' ) ); ?>"><?php esc_html_e( 'See all checks', 'tarkey' ); ?></a>
 		</div>
 		<?php tarkey_product_row( array_merge( tarkey_ids_in( 'check-shirts', 4 ), tarkey_ids_in( 'stripe-shirts', 2 ), tarkey_ids_in( 'double-pocket-shirts', 2 ) ), 'grid grid-4' ); ?>
+		<a class="btn btn-line row-end" href="<?php echo esc_url( tarkey_category_url( 'shirts' ) ); ?>"><?php esc_html_e( 'See all shirts', 'tarkey' ); ?></a>
 	</section>
 <?php endif; ?>
 

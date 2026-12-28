@@ -27,6 +27,9 @@ add_action(
 				array(
 					'ajax' => WC_AJAX::get_endpoint( '%%endpoint%%' ),
 					'text' => array(
+						'size'       => __( 'Size {size}', 'tarkey' ),
+						'again'      => __( 'Size {size}, the same as last time', 'tarkey' ),
+						'show'       => __( 'Show {count}', 'tarkey' ),
 						'pickSize'   => __( 'Choose a size first', 'tarkey' ),
 						'added'      => __( 'Added to your cart', 'tarkey' ),
 						'failed'     => __( 'That did not work. Check your connection and try again.', 'tarkey' ),

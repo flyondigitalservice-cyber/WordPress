@@ -68,35 +68,81 @@ function tarkey_colour_of( $product_id ) {
 }
 
 /**
+ * Sizes, stock and price of many products in one query, from WooCommerce's own product lookup table.
+ */
+function tarkey_size_rows( $ids ) {
+	static $rows = array(), $terms = null;
+	$ids     = array_unique( array_filter( array_map( 'absint', $ids ) ) );
+	$missing = array_diff( $ids, array_keys( $rows ) );
+	if ( ! $missing ) {
+		return $rows;
+	}
+	if ( null === $terms ) {
+		$terms = array();
+		$found = get_terms( array( 'taxonomy' => 'pa_size', 'hide_empty' => false ) );
+		foreach ( is_wp_error( $found ) ? array() : $found as $term ) {
+			$terms[ $term->slug ] = array( $term->name, (int) get_term_meta( $term->term_id, 'order', true ) );
+		}
+	}
+	global $wpdb;
+	$rows += array_fill_keys( $missing, array() );
+	$marks = implode( ',', array_fill( 0, count( $missing ), '%d' ) );
+	// phpcs:disable WordPress.DB
+	$found = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT p.ID, p.post_parent, m.meta_value AS size, l.stock_status, l.stock_quantity, l.min_price
+			FROM {$wpdb->posts} p
+			JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = 'attribute_pa_size'
+			JOIN {$wpdb->prefix}wc_product_meta_lookup l ON l.product_id = p.ID
+			WHERE p.post_type = 'product_variation' AND p.post_status = 'publish' AND p.post_parent IN ($marks)",
+			array_values( $missing )
+		)
+	);
+	// phpcs:enable
+	foreach ( $found as $row ) {
+		$rows[ (int) $row->post_parent ][] = array(
+			'id'    => (int) $row->ID,
+			'slug'  => $row->size,
+			'name'  => $terms[ $row->size ][0] ?? $row->size,
+			'rank'  => $terms[ $row->size ][1] ?? 0,
+			'stock' => 'outofstock' !== $row->stock_status && (float) $row->min_price > 0,
+			'left'  => null === $row->stock_quantity ? null : (int) $row->stock_quantity,
+			'price' => (float) $row->min_price,
+		);
+	}
+	foreach ( $missing as $id ) {
+		usort( $rows[ $id ], static fn( $a, $b ) => $a['rank'] <=> $b['rank'] ?: strnatcmp( $a['name'], $b['name'] ) );
+	}
+	return $rows;
+}
+
+/**
  * Sizes of a variable product, in the order set for the size attribute.
  */
 function tarkey_size_options( $product ) {
-	if ( ! $product->is_type( 'variable' ) ) {
-		return array();
+	$id = $product->get_id();
+	return $product->is_type( 'variable' ) ? tarkey_size_rows( array( $id ) )[ $id ] : array();
+}
+
+/**
+ * Load everything a set of product cards needs in a few queries instead of a few per card.
+ */
+function tarkey_prime_cards( $ids ) {
+	$ids = array_filter( array_map( 'absint', $ids ) );
+	if ( ! $ids ) {
+		return;
 	}
-	$order = array();
-	$terms = get_the_terms( $product->get_id(), 'pa_size' );
-	foreach ( $terms && ! is_wp_error( $terms ) ? $terms : array() as $term ) {
-		$order[ $term->slug ] = array( 'name' => $term->name, 'rank' => (int) get_term_meta( $term->term_id, 'order', true ) );
+	_prime_post_caches( $ids );
+	$photos = array();
+	foreach ( $ids as $id ) {
+		$photos[] = get_post_meta( $id, '_thumbnail_id', true );
+		$photos   = array_merge( $photos, explode( ',', (string) get_post_meta( $id, '_product_image_gallery', true ) ) );
 	}
-	$sizes = array();
-	foreach ( $product->get_visible_children() as $child_id ) {
-		$variation = wc_get_product( $child_id );
-		if ( ! $variation ) {
-			continue;
-		}
-		$slug    = (string) $variation->get_attribute( 'pa_size' ) ? (string) $variation->get_variation_attributes()['attribute_pa_size'] : '';
-		$sizes[] = array(
-			'id'    => $child_id,
-			'slug'  => $slug,
-			'name'  => $order[ $slug ]['name'] ?? $slug,
-			'rank'  => $order[ $slug ]['rank'] ?? 0,
-			'stock' => $variation->is_in_stock() && $variation->is_purchasable(),
-			'left'  => $variation->managing_stock() ? (int) $variation->get_stock_quantity() : null,
-		);
+	$photos = array_unique( array_filter( array_map( 'absint', $photos ) ) );
+	if ( $photos ) {
+		_prime_post_caches( $photos, false );
 	}
-	usort( $sizes, static fn( $a, $b ) => $a['rank'] <=> $b['rank'] ?: strnatcmp( $a['name'], $b['name'] ) );
-	return $sizes;
+	tarkey_size_rows( $ids );
 }
 
 /**
@@ -133,6 +179,14 @@ function tarkey_filter_state() {
 	$state['s']       = isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 	// phpcs:enable
 	return $state;
+}
+
+/**
+ * How many filter values are switched on.
+ */
+function tarkey_filter_count() {
+	$state = tarkey_filter_state();
+	return count( $state['color'] ) + count( $state['size'] ) + count( $state['fit'] ) + (int) ( '' !== $state['min'] || '' !== $state['max'] );
 }
 
 /**
@@ -211,6 +265,40 @@ function tarkey_delivery_line() {
 }
 
 /**
+ * Whether cash on delivery is switched on in WooCommerce.
+ */
+function tarkey_takes_cash() {
+	$cash = get_option( 'woocommerce_cod_settings', array() );
+	return 'yes' === ( $cash['enabled'] ?? 'no' );
+}
+
+/**
+ * Categories with the photo of their first product, for the shop sheet. Only ids are kept between visits.
+ */
+function tarkey_shop_tiles() {
+	$tiles = get_transient( 'tarkey_shop_tiles' );
+	if ( ! is_array( $tiles ) ) {
+		$tiles = array();
+		foreach ( array( 'solid-shirts', 'check-shirts', 'stripe-shirts', 'double-pocket-shirts', 'printed-shirts', 'jeans' ) as $slug ) {
+			$term  = get_term_by( 'slug', $slug, 'product_cat' );
+			$first = $term ? tarkey_ids_in( $slug, 1 ) : array();
+			if ( $first ) {
+				$tiles[ $term->term_id ] = (int) get_post_thumbnail_id( $first[0] );
+			}
+		}
+		set_transient( 'tarkey_shop_tiles', $tiles );
+	}
+	return $tiles;
+}
+foreach ( array( 'save_post_product', 'deleted_post', 'edited_product_cat', 'delete_product_cat', 'created_product_cat' ) as $tarkey_hook ) {
+	add_action( $tarkey_hook, static fn() => delete_transient( 'tarkey_shop_tiles' ) );
+}
+foreach ( array( 'added_post_meta', 'updated_post_meta' ) as $tarkey_hook ) {
+	add_action( $tarkey_hook, static fn( $meta_id, $post_id, $key ) => '_thumbnail_id' === $key ? delete_transient( 'tarkey_shop_tiles' ) : null, 10, 3 );
+}
+unset( $tarkey_hook );
+
+/**
  * Print a row of product cards for a list of ids.
  */
 function tarkey_product_row( $ids, $class = 'grid' ) {
@@ -227,6 +315,7 @@ function tarkey_product_row( $ids, $class = 'grid' ) {
 			'no_found_rows'  => true,
 		)
 	);
+	tarkey_prime_cards( $ids );
 	echo '<ul class="' . esc_attr( $class ) . '">';
 	while ( $query->have_posts() ) {
 		$query->the_post();
@@ -296,5 +385,12 @@ add_action(
 
 /* Bag page and checkout: no cross-sell block between the lines and the total. */
 remove_action( 'woocommerce_cart_collaterals', 'woocommerce_cross_sell_display' );
+add_action(
+	'woocommerce_before_shop_loop',
+	static function () {
+		global $wp_query;
+		tarkey_prime_cards( wp_list_pluck( $wp_query->posts, 'ID' ) );
+	}
+);
 add_filter( 'woocommerce_order_button_text', static fn() => __( 'Place order', 'tarkey' ) );
 add_filter( 'woocommerce_return_to_shop_text', static fn() => __( 'Back to the shop', 'tarkey' ) );

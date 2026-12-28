@@ -39,7 +39,7 @@
 		return true;
 	};
 	$$('dialog').forEach((dialog) => {
-		dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+		dialog.addEventListener('close', () => { if (!$('dialog[open]')) document.documentElement.style.overflow = ''; });
 		dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 	});
 
@@ -52,10 +52,14 @@
 	};
 	let bagLoaded = false;
 	const loadBag = () => request('tarkey_cart').then((payload) => { bagLoaded = true; drawBag(payload); }).catch(() => {});
-	const addToBag = async (data, button) => {
+	/* The last size bought is kept in this browser, shirts apart from jeans, so the next product opens with it chosen. */
+	const kind = (size) => (/^\d+$/.test(size) ? 'waist' : 'shirt');
+	const keepSize = (size) => store.set('tarkey_size', [...store.get('tarkey_size').filter(([k]) => k !== kind(size)), [kind(size), size]]);
+	const addToBag = async (data, button, size) => {
 		if (button) button.setAttribute('aria-busy', 'true');
 		try {
 			drawBag(await request('tarkey_add', data));
+			if (size) keepSize(size);
 			bagLoaded = true;
 			if (document.body.classList.contains('woocommerce-cart')) { location.reload(); return; }
 			if (!open('cart')) toast(say.added);
@@ -100,23 +104,38 @@
 	};
 
 	/* Shop: filters, sorting and paging without a full page load */
+	const paintShow = () => {
+		const button = $('[data-filters-show]');
+		if (button) button.textContent = say.show.replace('{count}', $('.shop-count').textContent);
+	};
+	const filterSheet = $('#drawer-filters');
+	if (filterSheet) filterSheet.addEventListener('close', () => $('.shop-body').prepend($('.filters')));
 	const loadShop = async (address, push = true) => {
 		const shop = $('[data-shop]');
 		if (!shop) { location.href = address; return; }
-		const panelOpen = $('.filters') && $('.filters').classList.contains('is-open');
 		$('.shop-body', shop).setAttribute('aria-busy', 'true');
 		try {
 			const response = await fetch(address, { credentials: 'same-origin' });
 			if (!response.ok) throw new Error();
 			const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-			const next = $('[data-shop]', page);
-			if (!next) throw new Error();
-			shop.innerHTML = next.innerHTML;
+			if (!$('[data-shop]', page)) throw new Error();
+			/* Piece by piece: on a phone the filters are inside their own sheet, which has to stay open. */
+			['.shop-head', '.shop-cats', '.shop-tools', '.filters', '.shop-list'].forEach((part) => {
+				const old = $(part);
+				const fresh = $(part, page);
+				if (!old || !fresh) return;
+				const links = $$('a', old);
+				const at = links.indexOf(document.activeElement);
+				old.innerHTML = fresh.innerHTML;
+				if (at > -1 && $$('a', old)[at]) $$('a', old)[at].focus({ preventScroll: true });
+			});
+			$('.shop-body', shop).removeAttribute('aria-busy');
+			paintShow();
 			document.title = page.title;
 			if (push) history.pushState({ shop: true }, '', address);
-			if (panelOpen) { $('.filters').classList.add('is-open'); $('[data-filters-toggle]').setAttribute('aria-expanded', 'true'); }
 			paintLoves();
-			if (shop.getBoundingClientRect().top < -200) shop.scrollIntoView();
+			const list = $('.shop-body', shop);
+			if (list.getBoundingClientRect().top < 0) list.scrollIntoView();
 		} catch (e) { location.href = address; }
 	};
 	if ($('[data-shop]')) {
@@ -161,7 +180,7 @@
 			el.hidden = on;
 			return;
 		}
-		if ((el = hit('[data-add]'))) { addToBag({ product_id: el.dataset.add, variation_id: el.dataset.variation, quantity: 1 }, el); return; }
+		if ((el = hit('[data-add]'))) { addToBag({ product_id: el.dataset.add, variation_id: el.dataset.variation, quantity: 1 }, el, el.textContent.trim()); return; }
 		if ((el = hit('[data-qty]'))) {
 			$('[data-cart-body]').setAttribute('aria-busy', 'true');
 			request('tarkey_qty', { key: el.dataset.qty, quantity: el.dataset.to }).then(drawBag).catch((error) => { $('[data-cart-body]').removeAttribute('aria-busy'); complain(error); });
@@ -172,15 +191,11 @@
 			input.value = Math.min(99, Math.max(1, (Number(input.value) || 1) + Number(el.dataset.step)));
 			return;
 		}
-		if ((el = hit('[data-filters-toggle]'))) {
-			const on = $('.filters').classList.toggle('is-open');
-			el.setAttribute('aria-expanded', String(on));
-			return;
-		}
-		if ((el = hit('[data-shop] a[data-filter], [data-shop] .woocommerce-pagination a')) && !event.ctrlKey && !event.metaKey) { event.preventDefault(); loadShop(el.href); return; }
+		if (hit('[data-filters-toggle]')) { $('[data-filters-slot]').append($('.filters')); paintShow(); open('filters'); return; }
+		if ((el = hit('a[data-filter], [data-shop] .woocommerce-pagination a')) && !event.ctrlKey && !event.metaKey) { event.preventDefault(); loadShop(el.href); return; }
 		if ((el = hit('[data-thumb]'))) {
 			const track = $('[data-track]');
-			track.scrollTo({ left: track.clientWidth * Number(el.dataset.thumb), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+			track.scrollTo({ left: photoStep(track) * Number(el.dataset.thumb), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 			return;
 		}
 		if ((el = hit('[data-zoom]')) && !event.ctrlKey && !event.metaKey) {
@@ -192,13 +207,27 @@
 			return;
 		}
 		if ((el = hit('[data-zoom-img]'))) { el.closest('dialog').close(); return; }
-		if (hit('[data-stick-add]')) {
-			const form = $('[data-buy]');
-			form.requestSubmit($('.buy-row .btn', form));
+		if ((el = hit('[data-stick-add], [data-stick-now]'))) { buy(el.hasAttribute('data-stick-now')); return; }
+		if ((el = hit('[data-pick]'))) {
+			const choice = $(`[data-buy] [name="attribute_pa_size"][value="${el.dataset.pick}"]`);
+			choice.checked = true;
+			choice.dispatchEvent(new Event('change', { bubbles: true }));
+			el.closest('dialog').close();
+			buy(buyingNow);
 		}
 	});
+	/* The bar at the bottom of a product page: no size yet means asking for one right there, not scrolling the page away. */
+	let buyingNow = false;
+	const buy = (now) => {
+		const form = $('[data-buy]');
+		buyingNow = now;
+		if ($('[name="attribute_pa_size"]', form) && !$('[name="attribute_pa_size"]:checked', form) && open('pick')) return;
+		form.requestSubmit(now ? $('.buy-now', form) : $('.buy-row .btn', form));
+	};
+	const photoStep = (track) => (track.children[1] ? track.children[1].offsetLeft - track.children[0].offsetLeft : track.clientWidth);
 	document.addEventListener('change', (event) => {
 		if (event.target.closest('[data-sort]')) loadShop(formAddress(event.target.form));
+		if (event.target.matches('.woocommerce-cart-form .qty')) { const button = $('[name="update_cart"]'); button.disabled = false; button.click(); }
 	});
 	document.addEventListener('submit', (event) => {
 		const price = event.target.closest('[data-price]');
@@ -245,39 +274,93 @@
 	const rail = $('[data-rail]');
 	if (rail) {
 		const shirts = $$('.hang', rail);
-		const pull = (shirt) => shirts.forEach((item) => {
-			const on = item === shirt;
-			item.classList.toggle('is-out', on);
-			$('.hang-pull', item).setAttribute('aria-pressed', String(on));
-		});
+		const counter = $('[data-counter]', rail);
+		const pull = (shirt) => {
+			if (shirt.classList.contains('is-out')) return;
+			shirts.forEach((item) => {
+				const on = item === shirt;
+				item.classList.toggle('is-out', on);
+				$('.hang-pull', item).setAttribute('aria-pressed', String(on));
+			});
+			/* The counter under the rail sells whichever shirt is pulled forward. */
+			const it = JSON.parse(shirt.dataset.shirt);
+			const name = $('[data-counter-name]', counter);
+			name.textContent = it.title;
+			name.href = it.url;
+			$('[data-counter-price]', counter).textContent = it.price;
+			const sizes = $('[data-counter-sizes]', counter);
+			if (sizes) {
+				sizes.replaceChildren(...it.sizes.map((size) => {
+					const button = document.createElement('button');
+					button.type = 'button';
+					button.dataset.add = it.id;
+					button.dataset.variation = size.id;
+					button.disabled = !size.stock;
+					button.textContent = size.name;
+					return button;
+				}));
+			}
+		};
 		shirts.forEach((shirt) => {
 			const button = $('.hang-pull', shirt);
 			button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') pull(shirt); });
-			button.addEventListener('click', () => pull(shirt));
+			button.addEventListener('click', () => { if (slides()) slideTo(shirts.indexOf(shirt), 'smooth'); else pull(shirt); });
 			button.addEventListener('focus', () => { if (button.matches(':focus-visible')) pull(shirt); });
 			button.addEventListener('keydown', (event) => {
 				const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
 				const next = step && shirts[shirts.indexOf(shirt) + step];
-				if (next) { event.preventDefault(); $('.hang-pull', next).focus(); }
+				if (next) { event.preventDefault(); $('.hang-pull', next).focus({ preventScroll: true }); if (slides()) slideTo(shirts.indexOf(next), 'smooth'); }
 			});
 		});
+		/* On a phone the rail slides under the thumb and the shirt in the middle comes forward. The first and last shirts are the ends of the slide. */
 		const scroller = $('[data-rail-scroll]');
-		const start = $('.hang.is-out', rail);
-		const centre = () => { if (start && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = start.offsetLeft + start.offsetWidth / 2 - scroller.clientWidth / 2 + 24; };
+		const room = () => scroller.scrollWidth - scroller.clientWidth;
+		const slides = () => room() > 4;
+		const calm = matchMedia('(prefers-reduced-motion: reduce)');
+		const slideTo = (index, behavior) => scroller.scrollTo({ left: room() * index / (shirts.length - 1), behavior: calm.matches ? 'auto' : behavior });
+		const first = shirts.findIndex((shirt) => shirt.classList.contains('is-out'));
+		let touched = false, waiting = false;
+		const centre = () => { if (!touched && slides()) slideTo(first, 'instant'); };
 		centre();
 		addEventListener('load', centre, { once: true });
+		scroller.addEventListener('pointerdown', () => { touched = true; }, { passive: true });
+		scroller.addEventListener('scroll', () => {
+			if (waiting) return;
+			waiting = true;
+			requestAnimationFrame(() => { waiting = false; if (slides()) pull(shirts[Math.min(shirts.length - 1, Math.max(0, Math.round(scroller.scrollLeft / room() * (shirts.length - 1))))]); });
+		}, { passive: true });
 	}
 
 	/* Product page */
 	const form = $('[data-buy]');
 	if (form) {
 		const note = $('[data-size-note]', form);
+		/* What each size measures, read from the size guide on this page so there is one place to edit it. */
+		const measures = {};
+		$$('#drawer-size table').forEach((table) => {
+			const heads = $$('tr:first-child > *', table).map((cell) => cell.textContent.trim().split(','));
+			$$('tr', table).slice(1).forEach((line) => {
+				const cells = $$('th, td', line).map((cell) => cell.textContent.trim());
+				if (heads[1] && heads[1][1] && cells[1] && cells[1] !== cells[0]) measures[cells[0]] = `${heads[1][0]} ${cells[1]}${heads[1][1]}`;
+			});
+		});
+		$$('[data-fit]').forEach((el) => { if (!el.textContent) el.textContent = measures[el.dataset.fit] || ''; });
+		const stickSize = $('[data-stick-size]');
+		const sizeName = (input) => input.nextElementSibling.textContent.trim();
 		form.addEventListener('change', (event) => {
 			if (event.target.name !== 'attribute_pa_size') return;
 			const left = Number(event.target.dataset.left);
+			const name = sizeName(event.target);
 			note.className = 'size-note';
-			note.textContent = event.target.dataset.left && left > 0 && left <= 3 ? `Only ${left} left in this size` : '';
+			note.textContent = event.target.dataset.left && left > 0 && left <= 3 ? `Only ${left} left in this size` : (measures[name] || '');
+			if (stickSize) stickSize.textContent = say.size.replace('{size}', name);
 		});
+		const kept = $$('[name="attribute_pa_size"]:not(:disabled)', form).find((input) => store.get('tarkey_size').some(([, size]) => size === sizeName(input)));
+		if (kept) {
+			kept.checked = true;
+			kept.dispatchEvent(new Event('change', { bubbles: true }));
+			note.textContent = say.again.replace('{size}', sizeName(kept));
+		}
 		form.addEventListener('invalid', (event) => {
 			if (event.target.name !== 'attribute_pa_size') return;
 			event.preventDefault();
@@ -298,18 +381,22 @@
 			}
 			event.preventDefault();
 			const size = $('[name="attribute_pa_size"]:checked', form);
-			addToBag({ product_id: $('[name="add-to-cart"]', form).value, variation_id: size ? size.dataset.variation : 0, quantity: $('[name="quantity"]', form).value }, button);
+			addToBag({ product_id: $('[name="add-to-cart"]', form).value, variation_id: size ? size.dataset.variation : 0, quantity: $('[name="quantity"]', form).value }, button, size && sizeName(size));
 		});
 		const stick = $('[data-stick]');
 		const row = $('.buy-row', form);
-		if (stick && row && 'IntersectionObserver' in window) {
-			new IntersectionObserver(([entry]) => { stick.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0; }).observe(row);
+		/* Checked on scroll, not by an observer: a quick fling can jump from below the buttons to above them without ever crossing them. */
+		if (stick && row) {
+			let queued = false;
+			const place = () => { queued = false; stick.classList.toggle('is-on', row.getBoundingClientRect().bottom < 0); };
+			addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(place); } }, { passive: true });
+			place();
 		}
 	}
 	const track = $('[data-track]');
 	if (track) {
 		track.addEventListener('scroll', () => {
-			const index = Math.round(track.scrollLeft / track.clientWidth);
+			const index = track.scrollLeft + track.clientWidth > track.scrollWidth - 4 ? track.children.length - 1 : Math.round(track.scrollLeft / photoStep(track));
 			$$('[data-thumb]').forEach((thumb, i) => (i === index ? thumb.setAttribute('aria-current', 'true') : thumb.removeAttribute('aria-current')));
 		}, { passive: true });
 	}
@@ -355,6 +442,10 @@
 	/* Order received: the panel says "confirmed" once WhatsApp has been opened */
 	const confirmPanel = $('[data-confirm]');
 	if (confirmPanel) $('form', confirmPanel).addEventListener('submit', () => setTimeout(() => confirmPanel.classList.add('is-done'), 400));
+
+	/* Bring the current category into view in the row of categories */
+	const here = $('.shop-cats [aria-current]');
+	if (here) { const bar = here.closest('nav'); bar.scrollLeft = here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2; }
 
 	paintLoves();
 	drawWishlist();

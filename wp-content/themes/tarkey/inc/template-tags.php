@@ -37,6 +37,11 @@ function tarkey_icon( $name ) {
 		'chat'   => '<path d="M4 20l1.4-4.1A8 8 0 1 1 8.3 18.8L4 20Z"/>',
 		'minus'  => '<path d="M5 12h14"/>',
 		'plus'   => '<path d="M5 12h14M12 5v14"/>',
+		'home'   => '<path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4v-9.5Z"/>',
+		'rail'   => '<path d="M3 5h18M12 5v3.5"/><path d="M12 8.5 4 14.5V17h16v-2.5L12 8.5Z"/>',
+		'cash'   => '<rect x="3" y="6.5" width="18" height="11" rx="1"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+		'truck'  => '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+		'swap'   => '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',
 	);
 	return isset( $paths[ $name ] ) ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>' : '';
 }
@@ -77,14 +82,22 @@ function tarkey_announcement() {
 		/* translators: %s: order value */
 		$parts[] = sprintf( __( 'Free delivery over %s.', 'tarkey' ), wp_strip_all_tags( wc_price( tarkey_free_delivery_minimum() ) ) );
 	}
-	if ( function_exists( 'WC' ) ) {
-		$cod = get_option( 'woocommerce_cod_settings', array() );
-		if ( 'yes' === ( $cod['enabled'] ?? 'no' ) ) {
-			$parts[] = __( 'Cash on delivery across India.', 'tarkey' );
-		}
+	if ( function_exists( 'WC' ) && tarkey_takes_cash() ) {
+		$parts[] = __( 'Cash on delivery across India.', 'tarkey' );
 	}
 	return implode( ' ', $parts );
 }
+
+/**
+ * Whether this page carries the phone navigation bar. Pages with their own bar at the bottom, or an order in progress, do not.
+ */
+function tarkey_has_tabs() {
+	if ( ! class_exists( 'WooCommerce' ) || is_product() || is_cart() || is_page( 'wholesale' ) ) {
+		return false;
+	}
+	return ! is_checkout() || is_order_received_page();
+}
+add_filter( 'body_class', static fn( $classes ) => tarkey_has_tabs() ? array_merge( $classes, array( 'has-tabs' ) ) : $classes );
 
 /**
  * Theme photo with real dimensions, lazy unless told otherwise.

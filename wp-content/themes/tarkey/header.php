@@ -40,10 +40,10 @@ $tarkey_shop = class_exists( 'WooCommerce' );
 		</nav>
 		<div class="top-tools">
 			<?php if ( $tarkey_shop ) : ?>
-				<button class="icon-btn" type="button" data-open="search" aria-label="<?php esc_attr_e( 'Search', 'tarkey' ); ?>"><?php echo tarkey_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+				<button class="icon-btn top-search" type="button" data-open="search" aria-label="<?php esc_attr_e( 'Search', 'tarkey' ); ?>"><?php echo tarkey_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 				<a class="icon-btn top-account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'Your account', 'tarkey' ); ?>"><?php echo tarkey_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 				<?php if ( tarkey_page_url( 'wishlist' ) ) : ?>
-					<a class="icon-btn" href="<?php echo esc_url( tarkey_page_url( 'wishlist' ) ); ?>" aria-label="<?php esc_attr_e( 'Wishlist', 'tarkey' ); ?>"><?php echo tarkey_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="count" data-love-count hidden></span></a>
+					<a class="icon-btn top-saved" href="<?php echo esc_url( tarkey_page_url( 'wishlist' ) ); ?>" aria-label="<?php esc_attr_e( 'Wishlist', 'tarkey' ); ?>"><?php echo tarkey_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="count" data-love-count hidden></span></a>
 				<?php endif; ?>
 				<a class="icon-btn" href="<?php echo esc_url( wc_get_cart_url() ); ?>" data-open="cart" aria-label="<?php esc_attr_e( 'Your cart', 'tarkey' ); ?>"><?php echo tarkey_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="count" data-cart-count hidden></span></a>
 			<?php endif; ?>

@@ -10,11 +10,14 @@ $tarkey_wa = function_exists( 'tarkey_whatsapp_url' ) ? tarkey_whatsapp_url( __(
 ?>
 </main>
 <footer class="foot">
+	<?php /* The checkout keeps only the ways to reach the shop: nothing there leads away from the order. */ ?>
+	<?php $tarkey_paying = function_exists( 'is_checkout' ) && is_checkout() && ! is_order_received_page(); ?>
 	<div class="wrap foot-grid">
 		<div class="foot-brand">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo tarkey_logo( get_bloginfo( 'name' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			<p><?php esc_html_e( 'Shirts and jeans from Mumbai.', 'tarkey' ); ?></p>
 		</div>
+		<?php if ( ! $tarkey_paying ) : ?>
 		<nav aria-label="<?php esc_attr_e( 'Shop', 'tarkey' ); ?>">
 			<h2><?php esc_html_e( 'Shop', 'tarkey' ); ?></h2>
 			<?php wp_nav_menu( array( 'theme_location' => 'footer_shop', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
@@ -23,6 +26,7 @@ $tarkey_wa = function_exists( 'tarkey_whatsapp_url' ) ? tarkey_whatsapp_url( __(
 			<h2><?php esc_html_e( 'Help', 'tarkey' ); ?></h2>
 			<?php wp_nav_menu( array( 'theme_location' => 'footer_help', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
 		</nav>
+		<?php endif; ?>
 		<div>
 			<h2><?php esc_html_e( 'Talk to us', 'tarkey' ); ?></h2>
 			<ul class="foot-contact">
@@ -70,6 +74,10 @@ $tarkey_wa = function_exists( 'tarkey_whatsapp_url' ) ? tarkey_whatsapp_url( __(
 		</form>
 		<div class="wrap search-results" data-search-results aria-live="polite"></div>
 	</dialog>
+	<?php get_template_part( 'template-parts/shop-sheet' ); ?>
+	<?php if ( tarkey_has_tabs() ) : ?>
+		<?php get_template_part( 'template-parts/tabs' ); ?>
+	<?php endif; ?>
 	<div class="toast" data-toast role="status" aria-live="polite"></div>
 <?php endif; ?>
 <?php wp_footer(); ?>
