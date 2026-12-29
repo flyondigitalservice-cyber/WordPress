@@ -93,6 +93,33 @@ $tarkey_start = (int) floor( count( $tarkey_rail ) / 2 );
 </section>
 
 <?php
+$tarkey_ticker = array(
+	array( __( 'Cotton shirts', 'tarkey' ), 'shirts' ),
+	array( __( 'Trendy shirts', 'tarkey' ), 'shirts' ),
+	array( __( 'Check shirts', 'tarkey' ), 'check-shirts' ),
+	array( __( 'Stripe shirts', 'tarkey' ), 'stripe-shirts' ),
+	array( __( 'Colour shirts', 'tarkey' ), 'solid-shirts' ),
+	array( __( 'Printed shirts', 'tarkey' ), 'printed-shirts' ),
+	array( __( 'Double-pocket shirts', 'tarkey' ), 'double-pocket-shirts' ),
+	array( __( 'Denim jeans', 'tarkey' ), 'jeans' ),
+	array( __( 'New season 2027', 'tarkey' ), 'shirts' ),
+	array( __( 'Latest fashion', 'tarkey' ), 'shirts' ),
+	array( __( 'Made in Mumbai', 'tarkey' ), 'shirts' ),
+);
+?>
+<section class="ticker" aria-label="<?php esc_attr_e( 'Shirt styles', 'tarkey' ); ?>">
+	<div class="ticker-track">
+		<?php foreach ( array( false, true ) as $tarkey_copy ) : ?>
+			<ul class="ticker-list"<?php echo $tarkey_copy ? ' aria-hidden="true"' : ''; ?>>
+				<?php foreach ( $tarkey_ticker as $tarkey_word ) : ?>
+					<li><a href="<?php echo esc_url( tarkey_category_url( $tarkey_word[1] ) ); ?>"<?php echo $tarkey_copy ? ' tabindex="-1"' : ''; ?>><?php echo esc_html( $tarkey_word[0] ); ?></a><span class="ticker-star" aria-hidden="true">&#10022;</span></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endforeach; ?>
+	</div>
+</section>
+
+<?php
 $tarkey_perks = array();
 if ( $tarkey_shop && function_exists( 'tarkey_takes_cash' ) && tarkey_takes_cash() ) {
 	$tarkey_perks[] = array( 'cash', __( 'Cash on delivery', 'tarkey' ), __( 'Pay when it reaches you', 'tarkey' ) );
