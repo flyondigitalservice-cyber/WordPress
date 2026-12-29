@@ -210,23 +210,37 @@ $tarkey_perks[] = array( 'rail', __( 'Made in Mumbai', 'tarkey' ), __( 'Cotton s
 
 <section class="make">
 	<div class="wrap make-grid">
-		<figure class="make-tag"><?php echo tarkey_photo( 'tag.webp', __( 'White Tarkey shirt with its kraft paper tag tied to the button', 'tarkey' ), array( 'sizes' => '(max-width: 800px) 100vw, 40vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></figure>
+		<figure class="make-tag">
+			<?php echo tarkey_photo( 'tag.webp', __( 'White Tarkey shirt with its kraft paper tag tied to the button', 'tarkey' ), array( 'sizes' => '(max-width: 800px) 100vw, 40vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<figcaption><?php esc_html_e( 'The kraft paper tag on the button', 'tarkey' ); ?></figcaption>
+		</figure>
 		<div class="make-text">
+			<p class="make-kicker"><?php esc_html_e( 'What the tag stands for', 'tarkey' ); ?></p>
 			<h2><?php esc_html_e( 'Look for the brown tag', 'tarkey' ); ?></h2>
-			<dl class="make-list">
-				<div><dt><?php esc_html_e( '100% cotton', 'tarkey' ); ?></dt><dd><?php esc_html_e( 'Solid colours come in dobby, a weave with its own small texture.', 'tarkey' ); ?></dd></div>
-				<div><dt><?php esc_html_e( 'Yarn-dyed', 'tarkey' ); ?></dt><dd><?php esc_html_e( 'Checks and stripes are woven from coloured thread.', 'tarkey' ); ?></dd></div>
-				<div><dt><?php esc_html_e( 'Double shoulders', 'tarkey' ); ?></dt><dd><?php esc_html_e( 'Two layers of cloth where a shirt takes the strain.', 'tarkey' ); ?></dd></div>
-			</dl>
+			<p class="make-lead"><?php esc_html_e( 'It is how you know a shirt is ours. Here is what goes into every one.', 'tarkey' ); ?></p>
+			<ol class="make-list">
+				<li><span class="make-num" aria-hidden="true">01</span><h3><?php esc_html_e( '100% cotton', 'tarkey' ); ?></h3><p><?php esc_html_e( 'Solid colours come in dobby, a weave with its own small texture.', 'tarkey' ); ?></p></li>
+				<li><span class="make-num" aria-hidden="true">02</span><h3><?php esc_html_e( 'Yarn-dyed', 'tarkey' ); ?></h3><p><?php esc_html_e( 'Checks and stripes are woven from coloured thread.', 'tarkey' ); ?></p></li>
+				<li><span class="make-num" aria-hidden="true">03</span><h3><?php esc_html_e( 'Double shoulders', 'tarkey' ); ?></h3><p><?php esc_html_e( 'Two layers of cloth where a shirt takes the strain.', 'tarkey' ); ?></p></li>
+			</ol>
 			<?php if ( tarkey_page_url( 'size-guide' ) ) : ?>
-				<a class="btn btn-line" href="<?php echo esc_url( tarkey_page_url( 'size-guide' ) ); ?>"><?php esc_html_e( 'Find your size', 'tarkey' ); ?></a>
+				<a class="btn btn-ink" href="<?php echo esc_url( tarkey_page_url( 'size-guide' ) ); ?>"><?php esc_html_e( 'Find your size', 'tarkey' ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>
 </section>
 
 <section class="wrap floor">
-	<h2><?php esc_html_e( 'Straight from the shop floor', 'tarkey' ); ?></h2>
+	<?php
+	$tarkey_insta  = tarkey_setting( 'instagram' );
+	$tarkey_handle = $tarkey_insta ? trim( (string) wp_parse_url( $tarkey_insta, PHP_URL_PATH ), '/' ) : '';
+	?>
+	<div class="head-row">
+		<h2><?php esc_html_e( 'Straight from the shop floor', 'tarkey' ); ?></h2>
+		<?php if ( $tarkey_insta ) : ?>
+			<a class="link" href="<?php echo esc_url( $tarkey_insta ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $tarkey_handle ? '@' . $tarkey_handle : __( 'Instagram', 'tarkey' ) ); ?></a>
+		<?php endif; ?>
+	</div>
 	<ul class="floor-row">
 		<?php
 		foreach ( array(
@@ -235,12 +249,19 @@ $tarkey_perks[] = array( 'rail', __( 'Made in Mumbai', 'tarkey' ), __( 'Cotton s
 			'floor-blue.webp'   => __( 'Powder blue dobby shirt on the rail', 'tarkey' ),
 			'floor-stripe.webp' => __( 'Grey stripe shirt on the rail', 'tarkey' ),
 		) as $tarkey_file => $tarkey_alt ) :
+			$tarkey_pic = tarkey_photo( $tarkey_file, $tarkey_alt, array( 'sizes' => '(max-width: 700px) 50vw, 25vw' ) );
 			?>
-			<li><?php echo tarkey_photo( $tarkey_file, $tarkey_alt, array( 'sizes' => '(max-width: 800px) 70vw, 25vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
+			<li>
+				<?php if ( $tarkey_insta ) : ?>
+					<a href="<?php echo esc_url( $tarkey_insta ); ?>" target="_blank" rel="noopener"><?php echo $tarkey_pic; // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="floor-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></span></a>
+				<?php else : ?>
+					<?php echo $tarkey_pic; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php endif; ?>
+			</li>
 		<?php endforeach; ?>
 	</ul>
-	<?php if ( tarkey_setting( 'instagram' ) ) : ?>
-		<a class="link" href="<?php echo esc_url( tarkey_setting( 'instagram' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'More on Instagram', 'tarkey' ); ?></a>
+	<?php if ( $tarkey_insta ) : ?>
+		<p class="floor-end"><a class="btn btn-line" href="<?php echo esc_url( $tarkey_insta ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Follow us on Instagram', 'tarkey' ); ?></a></p>
 	<?php endif; ?>
 </section>
 
