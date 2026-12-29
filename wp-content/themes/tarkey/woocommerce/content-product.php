@@ -27,9 +27,10 @@ if ( $tarkey_shown && ! in_array( $tarkey_id, $tarkey_shown, true ) ) {
 	<div class="card-pic">
 		<a class="card-track" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true" data-card-track>
 			<?php
-			echo $product->get_image( 'woocommerce_single', $tarkey_image ); // phpcs:ignore WordPress.Security.EscapeOutput
-			foreach ( $tarkey_photos as $tarkey_photo ) {
-				echo wp_get_attachment_image( $tarkey_photo, 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => '', 'sizes' => $tarkey_image['sizes'] ) );
+			echo $product->get_image( 'woocommerce_single', array_merge( $tarkey_image, array( 'alt' => $product->get_name() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			foreach ( $tarkey_photos as $tarkey_index => $tarkey_photo ) {
+				/* translators: 1: product name, 2: photo number */
+				echo wp_get_attachment_image( $tarkey_photo, 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => sprintf( __( '%1$s, photo %2$d', 'tarkey' ), $product->get_name(), $tarkey_index + 2 ), 'sizes' => $tarkey_image['sizes'] ) );
 			}
 			?>
 		</a>
